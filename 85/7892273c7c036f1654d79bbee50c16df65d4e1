@@ -1,0 +1,219 @@
+bin/smoke-control-plane.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 300
+bin/smoke-redis-cluster.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-v13-hardening.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-conversion/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+bin/smoke-retry-deadline.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 133
+llmgw-idempotency/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-identity/llmgw-identity-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bench/cross-gateway/cross-gateway-benchmark.sh
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 58
+llmgw-governance/llmgw-governance-redis/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-engine/llmgw-engine-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-recording/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-mcp/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-catalog/llmgw-catalog-default/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-observability.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 10
+llmgw-persistence/llmgw-persistence-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-control/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-provider/llmgw-provider-anthropic/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-v13-extensions.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 8
+bin/smoke-jwt-auth.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 189
+Dockerfile
+  s_b378fc1e2ec1b7::t_9d3267a2330417 13
+llmgw-conversion/llmgw-conversion-responses/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-idempotency/llmgw-idempotency-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-provider/llmgw-provider-http-jdk/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-approval/llmgw-approval-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-engine/llmgw-engine-webflux/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-provider/llmgw-provider-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+llmgw-core/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-recording/llmgw-recording-local/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+CHANGELOG.md
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9-15
+bin/stress-files-container.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 162
+llmgw-tokenizer/llmgw-tokenizer-jtokkit/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-tokenizer/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-approval/llmgw-approval-sqlite/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-conversion/llmgw-conversion-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+llmgw-idempotency/llmgw-idempotency-sqlite/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-billing-recovery.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 54
+llmgw-conversion/llmgw-conversion-deepseek/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+bench/cross-gateway/compare.py
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 53
+docs/CONFIGURATION.md
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 542
+bin/smoke-billing.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 303
+bin/smoke-multi-protocol.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+docs/openapi.yaml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+docs/current-capabilities.md
+  s_b378fc1e2ec1b7::t_9d3267a2330417 47
+llmgw-identity/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-app/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-v13-platform.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 8
+llmgw-conversion/llmgw-conversion-messages/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-governance/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-mcp/llmgw-mcp-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-persistence/llmgw-persistence-sqlite/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-provider/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+bin/smoke-redis-recovery.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 12,109
+bin/build.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 5
+llmgw-tokenizer/llmgw-tokenizer-heuristic/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+docs/PRODUCTION_BEST_PRACTICES.md
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 54
+llmgw-catalog/llmgw-catalog-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-tenant-isolation.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 18
+llmgw-governance/llmgw-governance-default/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-billing/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+README.md
+  s_b378fc1e2ec1b7::t_9d3267a2330417 21,114,286,465
+docs/releases/v0.5.1.md
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 1-36
+llmgw-conversion/llmgw-conversion-module/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+llmgw-provider/llmgw-provider-openai-sdk/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+docs/USER_GUIDE.md
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 13,36,105
+llmgw-governance/llmgw-governance-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-tokenizer/llmgw-tokenizer-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-catalog/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-v13-provider.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/run-webflux.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+llmgw-control/llmgw-control-default/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/bench-matrix.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 5
+bin/smoke-admin-auth.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 94
+bin/smoke-mcp.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 261
+pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 16
+llmgw-billing/llmgw-billing-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-control/llmgw-control-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+.github/workflows/release.yml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 67,70,92,95,100-101,172-173,180
+llmgw-conversion/llmgw-conversion-gemini/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/bench-paired-ab.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 27
+.github/workflows/ci.yml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 78,82,103,106
+llmgw-mcp/llmgw-mcp-default/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-persistence/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-heartbeat-deadline.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 132
+bin/smoke-sse-line-limit.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 163
+CONTRIBUTING.md
+  s_b378fc1e2ec1b7::t_6bfbab8569a5d5 29,92-93
+llmgw-identity/llmgw-identity-default/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-engine/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-gemini.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 203
+llmgw-provider/llmgw-provider-openai/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-engine/llmgw-engine-vt/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-recording/llmgw-recording-api/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-billing/llmgw-billing-sqlite/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-provider/llmgw-provider-gemini/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/run-vt.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 4
+bin/smoke-conversion-sdk.py
+  s_b378fc1e2ec1b7::t_9d3267a2330417 20,184
+README.en.md
+  s_b378fc1e2ec1b7::t_9d3267a2330417 18,138
+bin/smoke-stream-errors.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 7
+llmgw-conversion/llmgw-conversion-chat/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 3
+llmgw-conversion/llmgw-conversion-openai-chat/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+bin/smoke-hot-reload.sh
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+llmgw-approval/pom.xml
+  s_b378fc1e2ec1b7::t_9d3267a2330417 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "857892273c7c036f1654d79bbee50c16df65d4e1",
+  "prompts": {},
+  "sessions": {
+    "s_b378fc1e2ec1b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22d4f-3c79-7d93-872f-ac5143d19535",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    }
+  }
+}
