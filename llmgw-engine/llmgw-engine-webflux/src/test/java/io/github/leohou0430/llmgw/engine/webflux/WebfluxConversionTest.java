@@ -438,10 +438,12 @@ class WebfluxConversionTest {
 
 			fixture.handler.handle(request, response).subscribe();
 
-			assertTrue(fake.prepared.closeEntered.await(5, TimeUnit.SECONDS), "conversion closes after cancellation");
+			assertTrue(fake.prepared.closed.await(5, TimeUnit.SECONDS),
+					"conversion cleanup completes after cancellation");
 			assertTrue(fixture.upstream.cancelObserved.await(5, TimeUnit.SECONDS), "cancellation reaches upstream");
 			assertEquals(1, fake.prepared.closeCalls.get());
 			assertEquals(1, fixture.upstream.cancels.get());
+			assertTrue(fixture.chain.finalized.await(5, TimeUnit.SECONDS), "request settlement completes");
 			assertEquals(List.of(false), fixture.chain.finished);
 		}
 	}
