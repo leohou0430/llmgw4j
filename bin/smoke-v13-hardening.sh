@@ -59,6 +59,12 @@ stop() {
 start() {
   local engine="$1"; shift
   stop
+  local -a cmd
+  if [[ -n "${BINARY:-}" ]]; then
+    cmd=("$BINARY")
+  else
+    cmd=(java -jar "$JAR")
+  fi
   local -a defaults=("--gateway.mock.port=$MOCK_PORT"
     "--gateway.upstream.base-url=http://127.0.0.1:$MOCK_PORT/mock/v1")
   local target="http://127.0.0.1:$MOCK_PORT/mock/v1"
@@ -69,7 +75,7 @@ start() {
   [[ -z "$target" ]] || defaults+=("--gateway.routes[0].target-url=$target")
   local state_dir
   state_dir="$(mktemp -d "$TMP/state.XXXXXX")"
-  LLMGW_CONTROL_DB="$state_dir/control.db" java -jar "$JAR" --spring.profiles.active="$engine" --server.port="$PORT" "${defaults[@]}" \
+  LLMGW_CONTROL_DB="$state_dir/control.db" "${cmd[@]}" --spring.profiles.active="$engine" --server.port="$PORT" "${defaults[@]}" \
     --gateway.admin-token-mode=migration \
     --gateway.governance.default-quota-tokens=2000000000 \
     --gateway.governance.rate-limit-tokens-per-second=2000000000 \

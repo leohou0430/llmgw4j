@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "vt",
+    "stream": false,
+    "status": 504,
+    "elapsed_ms": 5271,
+    "body": "{\"error\":{\"message\":\"upstream: attempt budget exhausted before attempt 2 (0ms remaining of the total deadline)\",\"type\":\"gateway_error\"}}"
+  },
+  {
+    "engine": "vt",
+    "stream": true,
+    "status": 502,
+    "elapsed_ms": 69,
+    "body": "{\"error\":{\"message\":\"upstream: upstream status 429: {}\",\"type\":\"gateway_error\"}}"
+  },
+  {
+    "engine": "webflux",
+    "stream": false,
+    "status": 504,
+    "elapsed_ms": 5368,
+    "body": "{\"error\":{\"message\":\"upstream: attempt budget exhausted before attempt 2 (0ms remaining of the total deadline)\",\"type\":\"gateway_error\"}}"
+  },
+  {
+    "engine": "webflux",
+    "stream": true,
+    "status": 504,
+    "elapsed_ms": 5115,
+    "body": "{\"error\":{\"message\":\"upstream: attempt budget exhausted before attempt 2 (0ms remaining of the total deadline)\",\"type\":\"gateway_error\"}}"
+  }
+]

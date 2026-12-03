@@ -5,6 +5,7 @@ import io.github.leohou0430.llmgw.billing.BillingMeter;
 import io.github.leohou0430.llmgw.billing.MeteredQuantity;
 import io.github.leohou0430.llmgw.billing.MissingPriceException;
 import io.github.leohou0430.llmgw.billing.Price;
+import io.github.leohou0430.llmgw.billing.StrictBoundRequiredException;
 import io.github.leohou0430.llmgw.billing.Unit;
 import io.github.leohou0430.llmgw.billing.UsageEvidence;
 import org.junit.jupiter.api.Test;
@@ -66,7 +67,7 @@ class BillingMeterTest {
 	void audioKindsEstimateSecondsFromRequestBytes() {
 		var priced = new Price(1, "tts", 0, 0, 0, 0, 0, 1_000_000); // 0.001 CNY/秒
 		// 320KB @32KB/s = 10 秒。
-		var speech = meter.estimate(priced, new BillingInput("speech", 0, 0, 1, 320_000));
+		var speech = meter.estimate(priced, new BillingInput("speech", 0, 0, 0, 320_000));
 		assertEquals(Unit.SECONDS, speech.unit());
 		assertEquals(10, speech.quantity());
 		assertEquals(10_000_000, speech.nano());
@@ -74,6 +75,24 @@ class BillingMeterTest {
 		var transcribed = meter.extract(priced, UsageEvidence.unknown(), 0, Unit.SECONDS);
 		assertEquals(MeteredQuantity.Quality.UNKNOWN, transcribed.quality(), "转写无权威时长证据：挂账不记零");
 		assertEquals(0, transcribed.nano());
+	}
+
+	@Test
+	void missingAuxiliaryQuantitiesRemainUnknown() {
+		var audio = new Price(1, "tts", 0, 0, 0, 0, 0, 1_000_000);
+		var image = new Price(1, "img", 0, 0, 0, 5_000_000, 0, 0);
+		assertEquals(MeteredQuantity.Quality.UNKNOWN,
+				meter.estimate(audio, new BillingInput("speech", 0, 0, 0, 0)).quality());
+		assertEquals(Unit.SECONDS, meter.extract(audio, UsageEvidence.known(0, 0), 0, Unit.SECONDS).unit());
+		assertEquals(MeteredQuantity.Quality.UNKNOWN,
+				meter.extract(audio, UsageEvidence.known(0, 0), 0, Unit.SECONDS).quality());
+		assertEquals(MeteredQuantity.Quality.UNKNOWN,
+				meter.estimate(image, new BillingInput("images", 0, 0, 0, 0)).quality());
+		assertThrows(StrictBoundRequiredException.class,
+				() -> meter.worstCase(audio, new BillingInput("speech", 0, 0, 0, 0)));
+		assertThrows(StrictBoundRequiredException.class,
+				() -> meter.worstCase(audio, new BillingInput("transcriptions", 0, 0, 0, 320_000)));
+		assertEquals(10, meter.worstCase(audio, new BillingInput("speech", 0, 0, 10, 0)).quantity());
 	}
 
 	@Test
@@ -115,6 +134,23 @@ class BillingMeterTest {
 		// 333 tokens × 1_000_000/1M = 333 nano → 取整 1000 nano。
 		var actual = meter.extract(TOKEN_PRICE, UsageEvidence.known(333, 0), 0, null);
 		assertEquals(1_000, actual.nano());
+	}
+
+	@Test
+	void oversizedTokenAmountsFailClosedInsteadOfWrapping() {
+		var input = BillingInput.tokenCallBounded("chat", 1, Long.MAX_VALUE);
+		assertThrows(ArithmeticException.class, () -> meter.worstCase(TOKEN_PRICE, input));
+		assertThrows(ArithmeticException.class, () -> meter.estimate(TOKEN_PRICE, input));
+	}
+
+	@Test
+	void oversizedNonTokenAmountsFailClosedInsteadOfWrapping() {
+		var audio = new Price(1, "tts", 0, 0, 0, 0, 0, Long.MAX_VALUE);
+		var image = new Price(1, "img", 0, 0, 0, Long.MAX_VALUE, 0, 0);
+		assertThrows(ArithmeticException.class,
+				() -> meter.estimate(audio, new BillingInput("speech", 0, 0, Long.MAX_VALUE, 0)));
+		assertThrows(ArithmeticException.class,
+				() -> meter.extract(image, UsageEvidence.known(0, 0), Long.MAX_VALUE, Unit.IMAGES));
 	}
 
 }

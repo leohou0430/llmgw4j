@@ -19,7 +19,7 @@ server:
 gateway:
   production: ${LLMGW_PRODUCTION:false}
   governance-enabled: true
-  # Empty = /admin open (local demo). Set LLMGW_ADMIN_TOKEN in any shared env.
+  # Empty = loopback-only /admin local demo. Set LLMGW_ADMIN_TOKEN in any shared env.
   admin-token: ${LLMGW_ADMIN_TOKEN:}
   # B5: read-only admin token (observability GETs; no mutations).
   admin-read-token: ${LLMGW_ADMIN_READ_TOKEN:}
@@ -66,8 +66,9 @@ gateway:
     # SSE keep-alive comment frame on idle streams (0 = off). The only bytes
     # this gateway ever fabricates; excluded from accounting and contracts.
     heartbeat-interval-ms: 0
-    # Same-route retry before the fallback chain. attempts=1 keeps v12
-    # semantics exactly; 5xx/408/429 and transport failures are retryable.
+    # Same-route retries: explicit 429 rejection or connection-stage failures
+    # proven unsent only. Ordinary 5xx/timeouts/resets stop (outcome unknown).
+    # Context-overflow rejection may skip directly to a compatible fallback.
     retry:
       attempts: 1
       backoff-base-ms: 200

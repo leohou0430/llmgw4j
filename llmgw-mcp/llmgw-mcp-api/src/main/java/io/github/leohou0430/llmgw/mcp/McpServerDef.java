@@ -10,11 +10,16 @@ package io.github.leohou0430.llmgw.mcp;
  * Modern（2026-07-28）上游
  * @param credential 上游凭证引用（Bearer 注入；空 = 匿名上游）
  */
-public record McpServerDef(String name, String url, boolean legacy, String credential) {
+public record McpServerDef(String name, String url, boolean legacy, String credential, String version) {
+	public McpServerDef(String name, String url, boolean legacy, String credential) {
+		this(name, url, legacy, credential, "");
+	}
+
 	public McpServerDef {
 		name = name == null ? "" : name.trim();
 		url = url == null ? "" : url.trim();
 		credential = credential == null ? "" : credential;
+		version = version == null ? "" : version.trim();
 		if (name.isEmpty()) {
 			throw new IllegalArgumentException("mcp server name is required");
 		}

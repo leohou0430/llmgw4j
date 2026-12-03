@@ -87,7 +87,7 @@ public interface IdempotencyStore {
 	 *
 	 * <p>
 	 * 幂等合同：重复推进同一终态是 no-op；已处于终态（完成或未知）的记录不再 被任何后续 complete 改写——摘要不匹配的陈旧回调同样忽略，旧终态回调不能
-	 * 结算已被 TTL 替换的新调用。幂等键记录不随调用结束删除（TTL 由 begin 冻结）。
+	 * 结算已被 TTL 替换的新调用。单进程存储初始化时，崩溃遗留的在途记录保守转为未知并继续防重。幂等键记录不随调用结束删除（TTL 由 begin 冻结）。
 	 * </p>
 	 * @param scopeKey 认证主体范围，非空
 	 * @param idempotencyKey 客户幂等键，非空
@@ -100,6 +100,9 @@ public interface IdempotencyStore {
 	 */
 	void complete(String scopeKey, String idempotencyKey, String requestDigest, String beginToken, String billingCallId,
 			String requestId, boolean outcomeKnown, long nowEpochMs);
+
+	/** 撤回尚未提交上游的在途占位；令牌、摘要或终态不匹配时 no-op。 */
+	void abort(String scopeKey, String idempotencyKey, String requestDigest, String beginToken);
 
 	/**
 	 * 过期清理：删除已过 TTL 的完成态行；在途与结果未知的行按 ADR-0007 不因 TTL 失去防重保护，不在此清理。实现可以惰性执行（{@link #begin}

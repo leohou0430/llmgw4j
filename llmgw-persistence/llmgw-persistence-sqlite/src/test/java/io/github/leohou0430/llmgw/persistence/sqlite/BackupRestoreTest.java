@@ -65,7 +65,7 @@ class BackupRestoreTest {
 		assertTrue(Files.exists(backupFile), "backup file must be created");
 		try (SqliteContext restored = new SqliteContext(backupFile, 1000L)) {
 			assertTrue(rowExists(restored.connection(), "resource_catalog", "r1"), "data survives into the backup");
-			assertEquals(11, new SchemaMigrator(restored).currentVersion(),
+			assertEquals(15, new SchemaMigrator(restored).currentVersion(),
 					"schema version survives into the backup (V11 payload)");
 		}
 	}

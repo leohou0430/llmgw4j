@@ -1,0 +1,81 @@
+======== v13 extensions: semantic cache + new protocols ========
+--- engine=webflux -- W4.2 semantic cache ---
+[PASS] webflux semantic: request A served
+[PASS] webflux semantic: reordered request B served
+[PASS] webflux semantic: both bodies share ONE cache entry
+[PASS] webflux different sampling has its own cache entry
+[PASS] webflux semantic: a different question gets its own entry
+--- engine=webflux -- W4.3 new protocols ---
+[PASS] webflux embeddings pass-through served
+[PASS] webflux rerank pass-through served
+[PASS] webflux speech binary pass-through (432 bytes)
+[PASS] webflux context-overflow surfaces the upstream reason
+[PASS] webflux embeddings without key -> 401
+[PASS] webflux speech without key -> 401
+[PASS] webflux embeddings metered under its protocol
+[PASS] webflux GET /v1/models catalog pass-through
+[PASS] webflux batch cancel pass-through (sticky)
+[PASS] webflux file content pass-through (528 bytes)
+[PASS] webflux cache fill before invalidation
+[PASS] webflux DELETE /admin/cache clears the store
+[PASS] webflux cacheSize is 0 after invalidation
+[PASS] webflux no-cache request never enters the store
+[PASS] webflux transcriptions multipart upload served
+[PASS] webflux transcriptions probe extracted the model field
+[PASS] webflux file upload served
+[PASS] webflux file retrieve reaches the uploading upstream
+[PASS] webflux file DELETE pass-through served
+[PASS] webflux batch create served
+[PASS] webflux batch poll is sticky-routed to the creating upstream
+[PASS] webflux unknown batch id -> 404 without upstream access
+--- engine=vt -- W4.2 semantic cache ---
+[PASS] vt semantic: request A served
+[PASS] vt semantic: reordered request B served
+[PASS] vt semantic: both bodies share ONE cache entry
+[PASS] vt different sampling has its own cache entry
+[PASS] vt semantic: a different question gets its own entry
+--- engine=vt -- W4.3 new protocols ---
+FAILED to become healthy
+[FAIL] vt embeddings pass-through served (missing: "object":"list"; got: )
+[FAIL] vt rerank pass-through served (missing: "relevance_score"; got: )
+[FAIL] vt speech expected 200 + bytes, got 000 / 432 bytes
+[FAIL] vt context-overflow surfaces the upstream reason (missing: maximum context length; got: )
+[FAIL] vt embeddings without key expected 401, got 000
+[FAIL] vt speech without key expected 401, got 000
+[FAIL] vt embeddings metered under its protocol (missing: protocol=embeddings; got: )
+[FAIL] vt GET /v1/models catalog pass-through (missing: "id":"qwen-plus"; got: )
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; print(json.load(sys.stdin)["id"])
+                           ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 306, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,
+        array_hook=array_hook, **kw)
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[FAIL] vt batch cancel pass-through (sticky) (missing: "status":"cancelled"; got: )
+[FAIL] vt file content expected 200 + bytes, got 000 / 528
+[FAIL] vt cache fill before invalidation (missing: "object":"chat.completion"; got: )
+[FAIL] vt DELETE /admin/cache clears the store (missing: "invalidated":true; got: )
+[FAIL] vt cacheSize is 0 after invalidation (missing: "cacheSize":0; got: )
+[FAIL] vt no-cache request never enters the store (missing: "cacheSize":1; got: )
+[FAIL] vt transcriptions multipart upload served (missing: "text":"mock transcript; got: )
+[FAIL] vt transcriptions probe extracted the model field (missing: "model":"whisper-1"; got: )
+[FAIL] vt file upload served (missing: "object":"file"; got: )
+[FAIL] vt file retrieve reaches the uploading upstream (missing: "id":""; got: )
+[FAIL] vt file DELETE pass-through served (missing: "deleted":true; got: )
+[FAIL] vt batch create served (missing: "object":"batch"; got: )
+[FAIL] vt batch poll is sticky-routed to the creating upstream (missing: "id":""; got: )
+[FAIL] vt unknown batch id expected 404, got 000
+=================================================
+PASS=32 FAIL=22

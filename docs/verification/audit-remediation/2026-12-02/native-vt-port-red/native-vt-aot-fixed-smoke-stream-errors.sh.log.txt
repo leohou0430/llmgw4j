@@ -1,0 +1,75 @@
+########## vt ##########
+-- normal paths (default mock upstream) --
+FAILED to become healthy
+gateway startup failed: engine=vt pid=91240
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-03T07:56:34.361+08:00  INFO 91240 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting AOT-processed LlmGatewayApplication using Java 25 with PID 91240 (/private/tmp/llmgw-remediation-20261201/llmgw-vt-final started by leo in /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway)
+2026-12-03T07:56:34.361+08:00  INFO 91240 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "vt"
+2026-12-03T07:56:34.379+08:00  INFO 91240 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 54730 (http)
+2026-12-03T07:56:34.380+08:00  INFO 91240 --- [llmgw] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T07:56:34.380+08:00  INFO 91240 --- [llmgw] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03T07:56:34.386+08:00  INFO 91240 --- [llmgw] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 23 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/private/tmp/llmgw-remediation-20261201/llmgw-vt-final)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-03T07:56:34.798+08:00  WARN 91240 --- [llmgw] [           main] s.s.c.ServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'mockUpstreamServer': Instantiation of supplied bean failed
+2026-12-03T07:56:34.801+08:00  INFO 91240 --- [llmgw] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'mockUpstreamServer': Instantiation of supplied bean failed
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.obtainFromSupplier(AbstractAutowireCapableBeanFactory.java:1248)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1185)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1225)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1191)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1121)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:994)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621)
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:131)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:744)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:433)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1353)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1342)
+	at io.github.leohou0430.llmgw.app.LlmGatewayApplication.main(LlmGatewayApplication.java:17)
+	at java.base@25/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+Caused by: java.lang.IllegalStateException: failed to start mock upstream
+	at io.github.leohou0430.llmgw.app.MockUpstreamServer.<init>(MockUpstreamServer.java:167)
+	at io.github.leohou0430.llmgw.app.MockUpstreamServer__BeanDefinitions.lambda$getMockUpstreamServerInstanceSupplier$0(MockUpstreamServer__BeanDefinitions.java:19)
+	at org.springframework.util.function.ThrowingBiFunction.apply(ThrowingBiFunction.java:68)
+	at org.springframework.util.function.ThrowingBiFunction.apply(ThrowingBiFunction.java:54)
+	at org.springframework.beans.factory.aot.BeanInstanceSupplier.lambda$get$1(BeanInstanceSupplier.java:200)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+	at org.springframework.beans.factory.aot.BeanInstanceSupplier.invokeBeanSupplier(BeanInstanceSupplier.java:231)
+	at org.springframework.beans.factory.aot.BeanInstanceSupplier.get(BeanInstanceSupplier.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.obtainInstanceFromSupplier(DefaultListableBeanFactory.java:1024)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.obtainFromSupplier(AbstractAutowireCapableBeanFactory.java:1242)
+	... 20 more
+Caused by: java.net.BindException: Address already in use
+	at java.base@25/sun.nio.ch.Net.bind0(Native Method)
+	at java.base@25/sun.nio.ch.Net.bind(Net.java:522)
+	at java.base@25/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:335)
+	at java.base@25/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:297)
+	at java.base@25/sun.nio.ch.ServerSocketAdaptor.bind(ServerSocketAdaptor.java:80)
+	at jdk.httpserver@25/sun.net.httpserver.ServerImpl.<init>(ServerImpl.java:145)
+	at jdk.httpserver@25/sun.net.httpserver.HttpServerImpl.<init>(HttpServerImpl.java:45)
+	at jdk.httpserver@25/sun.net.httpserver.DefaultHttpServerProvider.createHttpServer(DefaultHttpServerProvider.java:35)
+	at jdk.httpserver@25/com.sun.net.httpserver.HttpServer.create(HttpServer.java:152)
+	at io.github.leohou0430.llmgw.app.MockUpstreamServer.<init>(MockUpstreamServer.java:134)
+	... 30 more

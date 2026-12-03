@@ -94,7 +94,7 @@ JSON 模型别名、工具调用及扩展字段可保留；multipart 内的模�
 | `/control/routes`、`/control/routes/publish`、`/control/routes/rollback` | 平台管理员发布/回滚全局结构化路由，使用`expectedVersion` |
 | `/control/secrets`、`/control/catalog`、`/control/usage`、`/control/audit` | 加密供应商凭据、项目目录、用量与审计 |
 
-生产仍须配置非空`LLMGW_ADMIN_TOKEN`通过启动校验，使旧`/admin`退出无凭据本地演示模式；旧token访问默认禁用，迁移需显式`gateway.admin-token-mode=migration`和受限来源。`/admin/routes/reload`、`/admin/snapshot/load`不能绕过SQLite权威状态，返回409。`/admin/governance`等遗留操作仅在明确迁移模式下使用，完整契约见OpenAPI。
+生产仍须配置非空`LLMGW_ADMIN_TOKEN`通过启动校验，使旧`/admin`退出无凭据本地演示模式；未配置legacy凭据时仅直连loopback可访问旧`/admin`，远程匿名请求返回403。旧token访问默认禁用，迁移需显式`gateway.admin-token-mode=migration`和受限来源。`/admin/routes/reload`、`/admin/snapshot/load`不能绕过SQLite权威状态，返回409。`/admin/governance`等遗留操作仅在明确迁移模式下使用，完整契约见OpenAPI。
 
 用量和密钥重启直接恢复SQLite；保持`gateway.governance.snapshot-auto-restore=false`，禁止JSON覆盖累计用量或在途预留。路由通过控制面更新，不打断在途SSE；首次引导后的启动路由/配置key修改不会覆盖已发布状态。
 

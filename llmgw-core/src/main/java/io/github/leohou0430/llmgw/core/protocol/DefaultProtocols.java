@@ -48,7 +48,7 @@ public final class DefaultProtocols {
 		public ParsedRequest parse(byte[] body) {
 			String model = MultipartProbe.field(body, fieldName);
 			return new ParsedRequest("", kind, model, false, MultipartProbe.field(body, "prompt"),
-					MultipartProbe.estimateTokens(body), 1, null);
+					MultipartProbe.estimateTokens(body), kind == ProtocolKind.TRANSCRIPTIONS ? 0 : 1, null);
 		}
 
 		@Override

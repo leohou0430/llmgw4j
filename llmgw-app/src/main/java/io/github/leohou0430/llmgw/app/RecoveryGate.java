@@ -1,5 +1,8 @@
 package io.github.leohou0430.llmgw.app;
 
+import io.github.leohou0430.llmgw.engine.MaintenanceGate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -11,9 +14,19 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * 不是配置）。
  */
 @Component
-public final class RecoveryGate {
+public final class RecoveryGate implements MaintenanceGate {
 
 	private final AtomicBoolean maintenance = new AtomicBoolean(false);
+
+	public RecoveryGate() {
+	}
+
+	@Autowired
+	public RecoveryGate(@Value("${llmgw.recovery.maintenance:false}") boolean maintenance) {
+		if (maintenance) {
+			close("startup recovery maintenance");
+		}
+	}
 
 	private volatile String openReason = "";
 
@@ -36,6 +49,7 @@ public final class RecoveryGate {
 	}
 
 	/** 是否处于 maintenance（关闸）。 */
+	@Override
 	public boolean isMaintenance() {
 		return maintenance.get();
 	}

@@ -44,6 +44,9 @@ jobs:
       - name: Verify default artifact and both data planes
         run: |
           mvn -B clean verify
+          python3 bin/smoke-heartbeat-deadline.py
+          python3 bin/smoke-retry-deadline.py
+          python3 bin/smoke-sse-line-limit.py
           bash bin/smoke-stream-errors.sh
           bash bin/smoke-v13-extensions.sh
           bash bin/smoke-v13-hardening.sh
@@ -54,8 +57,43 @@ jobs:
           python3 bin/smoke-admin-auth.py
           python3 bin/smoke-jwt-auth.py
           python3 bin/smoke-control-plane.py
+          python3 bin/smoke-mcp.py
+          python3 bin/smoke-billing.py
+          python3 bin/smoke-gemini.py
+          bash bin/smoke-observability.sh
+          bash bin/smoke-hot-reload.sh webflux
+          bash bin/smoke-hot-reload.sh vt
           mkdir -p dist
           cp llmgw-app/target/llmgw-app-0.5.0.jar dist/
+      - name: Verify cross-device billing recovery on both engines
+        env:
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.0.jar
+        run: |
+          python3 -m unittest discover -s bin -p 'test_control_recovery.py'
+          BACKUP_DIR="/dev/shm/llmgw-release-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$BACKUP_DIR"
+          trap 'rm -rf "$BACKUP_DIR"' EXIT
+          python3 - "$BACKUP_DIR" <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          backup = Path(sys.argv[1])
+          if backup.stat().st_dev == Path.cwd().stat().st_dev:
+              raise SystemExit("backup directory must be on another storage device")
+          PY
+          for engine in vt webflux; do
+            python3 bin/smoke-billing-recovery.py --engine "$engine" --backup-dir "$BACKUP_DIR"
+          done
+      - name: Verify official Python SDK compatibility
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sdk-venv"
+          "$RUNNER_TEMP/sdk-venv/bin/pip" install -r bin/requirements-sdk.txt
+          "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
+            --jar llmgw-app/target/llmgw-app-0.5.0.jar \
+            --out "$RUNNER_TEMP/sdk-contracts"
+          "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
+            --jar llmgw-app/target/llmgw-app-0.5.0.jar \
+            --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify and package Redis variant
         run: |
           mvn -B -Predis clean verify
@@ -71,6 +109,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      matrix:
+        engine: [webflux, vt]
     steps:
       - uses: actions/checkout@v5
       - uses: graalvm/setup-graalvm@v1
@@ -80,19 +121,38 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install contract tools
         run: sudo apt-get update && sudo apt-get install -y lsof jq
-      - name: Build WebFlux native image
-        run: mvn -B clean -Pnative -Dllmgw.native.profile=webflux -Dllmgw.native.image=llmgw-webflux -DskipTests package
-      - name: Verify native stream contract
+      - name: Build ${{ matrix.engine }} native image
+        run: mvn -B clean -Pnative -Dllmgw.native.profile=${{ matrix.engine }} -Dllmgw.native.image=llmgw-${{ matrix.engine }} -DskipTests package
+      - name: Verify ${{ matrix.engine }} native contracts
         run: |
-          test -x llmgw-app/target/llmgw-webflux
-          BINARY="$PWD/llmgw-app/target/llmgw-webflux" bash bin/smoke-stream-errors.sh webflux
-          BINARY="$PWD/llmgw-app/target/llmgw-webflux" bash bin/smoke-multi-protocol.sh webflux
-          python3 bin/smoke-control-plane.py --binary "$PWD/llmgw-app/target/llmgw-webflux" --engine webflux
-          python3 bin/smoke-jwt-auth.py --binary "$PWD/llmgw-app/target/llmgw-webflux" --engine webflux
+          test -x "llmgw-app/target/llmgw-${{ matrix.engine }}"
+          BINARY="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" bash bin/smoke-stream-errors.sh "${{ matrix.engine }}"
+          BINARY="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" bash bin/smoke-multi-protocol.sh "${{ matrix.engine }}"
+          python3 bin/smoke-heartbeat-deadline.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          python3 bin/smoke-retry-deadline.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          python3 bin/smoke-sse-line-limit.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          BINARY="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" bash bin/smoke-observability.sh "${{ matrix.engine }}"
+          python3 bin/smoke-control-plane.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          python3 bin/smoke-jwt-auth.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          python3 bin/smoke-mcp.py --binary "$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" --engine "${{ matrix.engine }}"
+          LLMGW_TEST_JAR="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" python3 bin/smoke-gemini.py --binary --engine "${{ matrix.engine }}"
+          LLMGW_TEST_JAR="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" python3 bin/smoke-billing.py --binary --engine "${{ matrix.engine }}"
+          BACKUP_DIR="/dev/shm/llmgw-native-release-backup-${{ matrix.engine }}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$BACKUP_DIR"
+          trap 'rm -rf "$BACKUP_DIR"' EXIT
+          python3 - "$BACKUP_DIR" <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          backup = Path(sys.argv[1])
+          if backup.stat().st_dev == Path.cwd().stat().st_dev:
+              raise SystemExit("backup directory must be on another storage device")
+          PY
+          LLMGW_TEST_JAR="$PWD/llmgw-app/target/llmgw-${{ matrix.engine }}" python3 bin/smoke-billing-recovery.py --binary --engine "${{ matrix.engine }}" --backup-dir "$BACKUP_DIR"
       - uses: actions/upload-artifact@v4
         with:
-          name: release-native-linux-amd64
-          path: llmgw-app/target/llmgw-webflux
+          name: release-native-${{ matrix.engine }}-linux-amd64
+          path: llmgw-app/target/llmgw-${{ matrix.engine }}
           if-no-files-found: error
 
   publish:
@@ -110,8 +170,9 @@ jobs:
       - name: Name platform binary and calculate checksums
         run: |
           mv dist/llmgw-webflux dist/llmgw-webflux-0.5.0-linux-amd64
+          mv dist/llmgw-vt dist/llmgw-vt-0.5.0-linux-amd64
           cd dist
-          sha256sum * > SHA256SUMS
+          sha256sum -- * > SHA256SUMS
       - name: Publish complete release
         uses: softprops/action-gh-release@v2
         with:

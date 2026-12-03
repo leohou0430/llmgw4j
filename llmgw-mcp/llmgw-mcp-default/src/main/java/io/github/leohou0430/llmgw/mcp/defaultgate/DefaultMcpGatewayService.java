@@ -1,5 +1,6 @@
 package io.github.leohou0430.llmgw.mcp.defaultgate;
 
+import io.github.leohou0430.llmgw.approval.ApprovalService;
 import io.github.leohou0430.llmgw.mcp.McpAccessPolicy;
 import io.github.leohou0430.llmgw.mcp.McpGatewayService;
 import io.github.leohou0430.llmgw.mcp.McpHttpRequest;
@@ -22,6 +23,19 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.TreeMap;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+import java.net.http.HttpTimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.TimeUnit;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * MCP 网关默认实现（Chapter-9 §9.3）。四步准入在转发前全部完成：
@@ -41,7 +55,7 @@ import java.util.Map;
  * 桥接：Modern 下游 → Legacy 上游采用<b>单次交换隔离</b>——每次下游交换 内先完成上游 initialize/initialized 握手再发目标
  * RPC，会话标识不跨请求 保留（代价是重复握手，换来网关不长期持有上游协议会话）。Legacy 下游 → Modern 上游的反向路径未声明支持。
  */
-public final class DefaultMcpGatewayService implements McpGatewayService {
+public final class DefaultMcpGatewayService implements McpGatewayService, AutoCloseable {
 
 	private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
@@ -54,14 +68,30 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 
 	private final HttpClient http;
 
+	private final ApprovalService approvals;
+
+	public static final String APPROVAL_HEADER = "X-LLMGW-Approval-Id";
+
+	private final AtomicBoolean closed = new AtomicBoolean();
+
+	private final Set<CompletableFuture<?>> inFlight = ConcurrentHashMap.newKeySet();
+
 	public DefaultMcpGatewayService(McpSettings settings, McpAccessPolicy policy) {
+		this(settings, policy, null);
+	}
+
+	public DefaultMcpGatewayService(McpSettings settings, McpAccessPolicy policy, ApprovalService approvals) {
 		this.settings = settings;
 		this.policy = policy;
+		this.approvals = approvals;
 		this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 	}
 
 	@Override
 	public McpHttpResponse handle(McpHttpRequest request) {
+		if (closed.get()) {
+			return jsonRpcError(502, -32603, "mcp gateway is closed");
+		}
 		if (!"POST".equalsIgnoreCase(request.httpMethod())) {
 			return jsonRpcError(405, -32600, "MCP gateway accepts POST only");
 		}
@@ -94,11 +124,22 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 		String toolName = targetedName(method, params);
 		McpAccessPolicy.McpDecision decision = policy.check(new McpAccessPolicy.McpAccessQuery(request.subjectRef(),
 				request.tenantId(), request.projectId(), method, server.name(), toolName, params.toString()));
-		return switch (decision.type()) {
-			case DENY -> jsonRpcError(403, -32600, decision.reason());
-			case REQUIRE_APPROVAL -> approvalPending(decision.approvalTarget());
-			case ALLOW -> forward(server, request, message, method, toolName);
-		};
+		if (decision.type() == McpAccessPolicy.McpDecision.Type.DENY) {
+			return jsonRpcError(403, -32600, decision.reason());
+		}
+		String approvalId = request.firstHeader(APPROVAL_HEADER);
+		if (decision.type() == McpAccessPolicy.McpDecision.Type.REQUIRE_APPROVAL || approvalId != null) {
+			return approvedForward(server, request, message, method, toolName, approvalId);
+		}
+		return forward(server, request, message, method, toolName);
+	}
+
+	@Override
+	public void close() {
+		if (closed.compareAndSet(false, true)) {
+			inFlight.forEach(future -> future.cancel(true));
+			http.shutdownNow();
+		}
 	}
 
 	// ------------------------------------------------------------------
@@ -192,13 +233,18 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 	private McpHttpResponse forward(McpServerDef server, McpHttpRequest request, JsonNode message, String method,
 			String toolName) {
 		try {
+			long deadline = System.nanoTime()
+					+ java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(settings.upstreamTimeoutMs());
 			if (server.legacy()) {
-				return bridgeLegacy(server, request, message, method, toolName);
+				return bridgeLegacy(server, request, message, method, toolName, deadline);
 			}
-			McpHttpResponse upstream = exchange(server, MAPPER.writeValueAsBytes(message), method, toolName, null);
+			McpHttpResponse upstream = exchange(server, MAPPER.writeValueAsBytes(message), method, toolName, null,
+					deadline);
 			if (upstream.status() != 200) {
 				return upstream;
 			}
+			if (!message.has("id"))
+				return McpHttpResponse.of(202, "application/json", new byte[0]);
 			JsonNode envelope = parseUpstreamBody(upstream.body());
 			if ("tools/list".equals(method) && envelope != null && envelope.isObject()) {
 				return filterToolList(envelope, request.subjectRef(), request.tenantId(), request.projectId(),
@@ -243,7 +289,7 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 	 * RPC；上游会话标识仅在本次交换内使用，结束后丢弃。
 	 */
 	private McpHttpResponse bridgeLegacy(McpServerDef server, McpHttpRequest request, JsonNode message, String method,
-			String toolName) {
+			String toolName, long deadline) {
 		try {
 			ObjectNode initialize = MAPPER.createObjectNode();
 			initialize.put("jsonrpc", "2.0").put("id", 1).put("method", "initialize");
@@ -251,8 +297,8 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 			initParams.put("protocolVersion", LEGACY_BRIDGE_VERSION);
 			initParams.putObject("capabilities");
 			initParams.putObject("clientInfo").put("name", McpProtocol.BRIDGE_CLIENT_NAME).put("version", "0.5.0");
-			McpHttpResponse handshake = exchange(server, MAPPER.writeValueAsBytes(initialize), "initialize", null,
-					null);
+			McpHttpResponse handshake = exchange(server, MAPPER.writeValueAsBytes(initialize), "initialize", null, null,
+					deadline);
 			if (handshake.status() != 200) {
 				return jsonRpcError(502, -32603, "legacy upstream initialize failed");
 			}
@@ -260,12 +306,16 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 
 			ObjectNode initialized = MAPPER.createObjectNode();
 			initialized.put("jsonrpc", "2.0").put("method", "notifications/initialized");
-			exchange(server, MAPPER.writeValueAsBytes(initialized), "notifications/initialized", null, session);
+			exchange(server, MAPPER.writeValueAsBytes(initialized), "notifications/initialized", null, session,
+					deadline);
 
-			McpHttpResponse upstream = exchange(server, MAPPER.writeValueAsBytes(message), method, toolName, session);
+			McpHttpResponse upstream = exchange(server, MAPPER.writeValueAsBytes(message), method, toolName, session,
+					deadline);
 			if (upstream.status() != 200) {
 				return upstream;
 			}
+			if (!message.has("id"))
+				return McpHttpResponse.of(202, "application/json", new byte[0]);
 			JsonNode envelope = parseUpstreamBody(upstream.body());
 			if ("tools/list".equals(method) && envelope != null && envelope.isObject()) {
 				return filterToolList(envelope, request.subjectRef(), request.tenantId(), request.projectId(),
@@ -284,9 +334,12 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 
 	/** 重构出口请求：仅带网关生成的头与上游凭证，绝不透传下游报文细节。 */
 	private McpHttpResponse exchange(McpServerDef server, byte[] body, String method, String toolName,
-			String legacySession) throws IOException, InterruptedException {
+			String legacySession, long deadline) throws IOException, InterruptedException {
+		long remaining = deadline - System.nanoTime();
+		if (remaining <= 0)
+			throw new HttpTimeoutException("mcp exchange deadline exceeded");
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(server.url()))
-			.timeout(Duration.ofMillis(settings.upstreamTimeoutMs()))
+			.timeout(Duration.ofNanos(remaining))
 			.header("Content-Type", "application/json")
 			.header("Accept", "application/json, text/event-stream")
 			.header(McpProtocol.HEADER_PROTOCOL_VERSION,
@@ -302,35 +355,156 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 		if (legacySession != null && !legacySession.isBlank()) {
 			builder.header(McpProtocol.HEADER_LEGACY_SESSION, legacySession);
 		}
-		HttpResponse<byte[]> response = http.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
-		if (response.statusCode() >= 400) {
+		HttpResponse<byte[]> response;
+		CompletableFuture<HttpResponse<byte[]>> pending;
+		try {
+			pending = http.sendAsync(builder.build(), info -> boundedBody(settings.maxBodyBytes()));
+		}
+		catch (RuntimeException unavailable) {
+			throw new IOException("mcp transport unavailable", unavailable);
+		}
+		inFlight.add(pending);
+		try {
+			if (closed.get())
+				pending.cancel(true);
+			remaining = deadline - System.nanoTime();
+			if (remaining <= 0)
+				throw new TimeoutException();
+			response = pending.get(remaining, TimeUnit.NANOSECONDS);
+		}
+		catch (TimeoutException timeout) {
+			pending.cancel(true);
+			throw new HttpTimeoutException("mcp upstream request timed out");
+		}
+		catch (InterruptedException interrupted) {
+			pending.cancel(true);
+			throw interrupted;
+		}
+		catch (ExecutionException failure) {
+			Throwable cause = failure.getCause();
+			if (cause instanceof IOException io)
+				throw io;
+			throw new IOException("mcp upstream exchange failed", cause);
+		}
+		catch (java.util.concurrent.CancellationException cancelled) {
+			throw new IOException("mcp transport closed", cancelled);
+		}
+		finally {
+			inFlight.remove(pending);
+		}
+
+		if (response.statusCode() >= 300) {
 			return jsonRpcError(502, -32603, "mcp upstream error: HTTP " + response.statusCode());
 		}
-		// 出站响应只保留协议必需头（Content-Type 与 Legacy 会话标识）；
-		// 上游的 Cookie/内部头不下发到下游。
 		var headers = new java.util.LinkedHashMap<String, List<String>>();
 		headers.put("Content-Type", List.of("application/json"));
-		String session = response.headers().firstValue(McpProtocol.HEADER_LEGACY_SESSION).orElse(null);
-		if (session != null) {
-			headers.put(McpProtocol.HEADER_LEGACY_SESSION, List.of(session));
-		}
-		return new McpHttpResponse(200, headers, extractResult(response));
+		response.headers()
+			.firstValue(McpProtocol.HEADER_LEGACY_SESSION)
+			.ifPresent(session -> headers.put(McpProtocol.HEADER_LEGACY_SESSION, List.of(session)));
+		JsonNode expectedId = MAPPER.readTree(body).get("id");
+		return new McpHttpResponse(200, headers, extractResult(response, response.body(), expectedId));
 	}
 
-	/** 上游响应提取：application/json 直取；SSE 取最后一个 data: 帧。 */
-	private static byte[] extractResult(HttpResponse<byte[]> response) {
-		String contentType = response.headers().firstValue("Content-Type").orElse("").toLowerCase(Locale.ROOT);
-		if (contentType.contains("text/event-stream")) {
-			String text = new String(response.body(), StandardCharsets.UTF_8);
-			String lastData = null;
-			for (String line : text.split("\n")) {
-				if (line.startsWith("data:")) {
-					lastData = line.substring(5).trim();
+	private static HttpResponse.BodySubscriber<byte[]> boundedBody(long max) {
+		return new HttpResponse.BodySubscriber<>() {
+			private final HttpResponse.BodySubscriber<byte[]> delegate = HttpResponse.BodySubscribers.ofByteArray();
+
+			private java.util.concurrent.Flow.Subscription subscription;
+
+			private long bytes;
+
+			private boolean terminal;
+
+			@Override
+			public java.util.concurrent.CompletionStage<byte[]> getBody() {
+				return delegate.getBody();
+			}
+
+			@Override
+			public void onSubscribe(java.util.concurrent.Flow.Subscription value) {
+				this.subscription = value;
+				delegate.onSubscribe(value);
+			}
+
+			@Override
+			public void onNext(List<java.nio.ByteBuffer> chunks) {
+				if (terminal)
+					return;
+				for (var chunk : chunks) {
+					if (chunk.remaining() > max - bytes) {
+						terminal = true;
+						subscription.cancel();
+						delegate.onError(new IOException("mcp upstream response exceeds " + max + " bytes"));
+						return;
+					}
+					bytes += chunk.remaining();
+				}
+				delegate.onNext(chunks);
+			}
+
+			@Override
+			public void onError(Throwable error) {
+				if (!terminal) {
+					terminal = true;
+					delegate.onError(error);
 				}
 			}
-			return lastData == null ? new byte[0] : lastData.getBytes(StandardCharsets.UTF_8);
+
+			@Override
+			public void onComplete() {
+				if (!terminal) {
+					terminal = true;
+					delegate.onComplete();
+				}
+			}
+		};
+	}
+
+	/** SSE以空行分帧，同一事件的data行按换行拼接；只返回请求对应的JSON-RPC结果。 */
+	private static byte[] extractResult(HttpResponse<byte[]> response, byte[] body, JsonNode expectedId)
+			throws IOException {
+		if (expectedId == null)
+			return new byte[0];
+		String contentType = response.headers().firstValue("Content-Type").orElse("").toLowerCase(Locale.ROOT);
+		List<String> candidates = new ArrayList<>();
+		if (contentType.contains("text/event-stream")) {
+			StringBuilder event = new StringBuilder();
+			for (String line : new String(body, StandardCharsets.UTF_8).split("\r\n|\r|\n", -1)) {
+				if (line.isEmpty()) {
+					if (!event.isEmpty()) {
+						candidates.add(event.substring(0, event.length() - 1));
+						event.setLength(0);
+					}
+				}
+				else if (line.equals("data") || line.startsWith("data:")) {
+					String value = line.equals("data") ? "" : line.substring(5);
+					if (value.startsWith(" "))
+						value = value.substring(1);
+					event.append(value).append('\n');
+				}
+			}
 		}
-		return response.body();
+		else
+			candidates.add(new String(body, StandardCharsets.UTF_8));
+		JsonNode selected = null;
+		for (String candidate : candidates) {
+			JsonNode envelope;
+			try {
+				envelope = MAPPER.readTree(candidate);
+			}
+			catch (RuntimeException invalid) {
+				throw new IOException("invalid mcp upstream JSON", invalid);
+			}
+			if (envelope != null && envelope.isObject() && "2.0".equals(envelope.path("jsonrpc").asString(""))
+					&& expectedId.equals(envelope.get("id")) && envelope.has("result") != envelope.has("error")) {
+				if (selected != null)
+					throw new IOException("multiple mcp responses for request id");
+				selected = envelope;
+			}
+		}
+		if (selected == null)
+			throw new IOException("missing matching mcp response id");
+		return MAPPER.writeValueAsBytes(selected);
 	}
 
 	private JsonNode parseUpstreamBody(byte[] body) {
@@ -342,12 +516,82 @@ public final class DefaultMcpGatewayService implements McpGatewayService {
 		}
 	}
 
-	private McpHttpResponse approvalPending(String approvalTarget) {
+	private McpHttpResponse approvedForward(McpServerDef server, McpHttpRequest request, JsonNode message,
+			String method, String toolName, String approvalId) {
+		if (approvals == null)
+			return jsonRpcError(503, -32603, "approval workflow unavailable");
+		if (request.subjectRef().isBlank() || request.tenantId().isBlank() || request.projectId().isBlank())
+			return jsonRpcError(403, -32600, "approval requires an attributed subject");
+		String kind = "mcp:" + method;
+		String target = server.name() + "/" + (toolName == null ? "" : toolName);
+		String version = digest(
+				List.of(server.name(), server.url(), server.legacy(), server.credential(), server.version()));
+		String paramsDigest = digest(canonical(message.path("params")));
+		long now = System.currentTimeMillis();
+		if (approvalId == null || approvalId.isBlank()) {
+			var approval = approvals.submit(request.subjectRef(), request.tenantId(), request.projectId(), kind, target,
+					version, paramsDigest, "high", 15 * 60_000L, now);
+			return pendingApproval(approval.id(), target);
+		}
+		var binding = new ApprovalService.ExecutionRequest(approvalId, request.subjectRef(), request.tenantId(),
+				request.projectId(), kind, target, version, paramsDigest);
+		var current = approvals.get(approvalId).orElse(null);
+		if (current != null && current.state() == ApprovalService.State.PENDING && now <= current.expiresAtEpochMs()
+				&& bindingMatches(binding, current)) {
+			return pendingApproval(current.id(), target);
+		}
+		var claimed = approvals.claimExecution(binding, now);
+		if (claimed == ApprovalService.ExecutionDecision.INVALID)
+			return jsonRpcError(403, -32600, "approval is not valid for this execution");
+		if (claimed == ApprovalService.ExecutionDecision.ALREADY_CLAIMED)
+			return jsonRpcError(409, -32600, "approval execution already claimed; do not resubmit unknown outcomes");
+		return forward(server, request, message, method, toolName);
+	}
+
+	private static boolean bindingMatches(ApprovalService.ExecutionRequest binding, ApprovalService.Approval approval) {
+		return approval.subjectRef().equals(binding.subjectRef()) && approval.tenantId().equals(binding.tenantId())
+				&& approval.projectId().equals(binding.projectId())
+				&& approval.targetKind().equals(binding.targetKind())
+				&& approval.targetName().equals(binding.targetName())
+				&& approval.toolVersion().equals(binding.toolVersion())
+				&& approval.paramsDigest().equals(binding.paramsDigest());
+	}
+
+	private static McpHttpResponse pendingApproval(String id, String target) {
+		String location = "/control/approvals/" + id;
 		ObjectNode body = MAPPER.createObjectNode();
 		body.put("approvalRequired", true)
-			.put("approvalTarget", approvalTarget == null ? "" : approvalTarget)
-			.put("note", "approval pending; execution is blocked until revalidated (approval != forwarding)");
-		return McpHttpResponse.of(202, "application/json", MAPPER.writeValueAsBytes(body));
+			.put("approvalId", id)
+			.put("approvalPath", location)
+			.put("approvalTarget", target)
+			.put("note", "approval pending; resubmit with " + APPROVAL_HEADER);
+		return new McpHttpResponse(202,
+				Map.of("Content-Type", List.of("application/json"), "Location", List.of(location)),
+				MAPPER.writeValueAsBytes(body));
+	}
+
+	private static Object canonical(JsonNode node) {
+		if (node.isObject()) {
+			Map<String, Object> sorted = new TreeMap<>();
+			node.properties().forEach(entry -> sorted.put(entry.getKey(), canonical(entry.getValue())));
+			return sorted;
+		}
+		if (node.isArray()) {
+			List<Object> values = new ArrayList<>();
+			node.forEach(value -> values.add(canonical(value)));
+			return values;
+		}
+		return node;
+	}
+
+	private static String digest(Object value) {
+		try {
+			return HexFormat.of()
+				.formatHex(MessageDigest.getInstance("SHA-256").digest(MAPPER.writeValueAsBytes(value)));
+		}
+		catch (NoSuchAlgorithmException impossible) {
+			throw new IllegalStateException(impossible);
+		}
 	}
 
 	private McpServerDef resolveServer(String path) {

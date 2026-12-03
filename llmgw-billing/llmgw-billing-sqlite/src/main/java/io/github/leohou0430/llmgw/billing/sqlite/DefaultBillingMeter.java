@@ -1,5 +1,7 @@
 package io.github.leohou0430.llmgw.billing.sqlite;
 
+import java.math.BigInteger;
+
 import io.github.leohou0430.llmgw.billing.BillingInput;
 import io.github.leohou0430.llmgw.billing.BillingMeter;
 import io.github.leohou0430.llmgw.billing.MeteredQuantity;
@@ -29,7 +31,8 @@ public final class DefaultBillingMeter implements BillingMeter {
 	 */
 	@Override
 	public MeteredQuantity worstCase(Price frozen, BillingInput input) {
-		if (unitOf(input.kind()) == Unit.TOKENS && !input.outputBoundExplicit()) {
+		Unit unit = unitOf(input.kind());
+		if ((unit == Unit.TOKENS && !input.outputBoundExplicit()) || (unit == Unit.SECONDS && input.units() <= 0)) {
 			throw new StrictBoundRequiredException(frozen.model());
 		}
 		return estimate(frozen, input);
@@ -41,6 +44,22 @@ public final class DefaultBillingMeter implements BillingMeter {
 		if (unit == Unit.FREE) {
 			return new MeteredQuantity(Unit.FREE, 0, 0, MeteredQuantity.Quality.AUTHORITATIVE);
 		}
+		if (unit == Unit.SECONDS) {
+			if (frozen.nanoPerSecond() == 0) {
+				throw new MissingPriceException(frozen.model(), frozen.version());
+			}
+			if (input.units() > 0) {
+				return new MeteredQuantity(Unit.SECONDS, input.units(),
+						unitPrice(input.units(), frozen.nanoPerSecond()), MeteredQuantity.Quality.ESTIMATED);
+			}
+			if (input.bytes() <= 0) {
+				return MeteredQuantity.unknown(Unit.SECONDS);
+			}
+			long seconds = Math.max(1,
+					input.bytes() / AUDIO_BYTES_PER_SECOND + (input.bytes() % AUDIO_BYTES_PER_SECOND == 0 ? 0 : 1));
+			return new MeteredQuantity(Unit.SECONDS, seconds, unitPrice(seconds, frozen.nanoPerSecond()),
+					MeteredQuantity.Quality.ESTIMATED);
+		}
 		return switch (unit) {
 			case TOKENS -> {
 				if (frozen.inputNanoPerMillion() == 0 && frozen.outputNanoPerMillion() == 0) {
@@ -49,53 +68,50 @@ public final class DefaultBillingMeter implements BillingMeter {
 				long in = Math.max(1, input.estimatedInputTokens());
 				long out = input.estimatedOutputTokens() > 0 ? input.estimatedOutputTokens() : DEFAULT_OUTPUT_TOKENS;
 				long nano = tokensNano(frozen, in, out);
-				yield new MeteredQuantity(Unit.TOKENS, in + out, nano, MeteredQuantity.Quality.ESTIMATED);
+				yield new MeteredQuantity(Unit.TOKENS, Math.addExact(in, out), nano, MeteredQuantity.Quality.ESTIMATED);
 			}
 			case IMAGES -> {
 				if (frozen.nanoPerImage() == 0) {
 					throw new MissingPriceException(frozen.model(), frozen.version());
 				}
-				long units = Math.max(1, input.units());
-				yield new MeteredQuantity(Unit.IMAGES, units, roundMicro(units * frozen.nanoPerImage()),
-						MeteredQuantity.Quality.ESTIMATED);
+				if (input.units() <= 0) {
+					yield MeteredQuantity.unknown(Unit.IMAGES);
+				}
+				else {
+					yield new MeteredQuantity(Unit.IMAGES, input.units(),
+							unitPrice(input.units(), frozen.nanoPerImage()), MeteredQuantity.Quality.ESTIMATED);
+				}
 			}
 			case TASKS -> {
 				if (frozen.nanoPerTask() == 0) {
 					throw new MissingPriceException(frozen.model(), frozen.version());
 				}
-				yield new MeteredQuantity(Unit.TASKS, 1, roundMicro(frozen.nanoPerTask()),
+				yield new MeteredQuantity(Unit.TASKS, 1, roundMicro(BigInteger.valueOf(frozen.nanoPerTask())),
 						MeteredQuantity.Quality.ESTIMATED);
 			}
-			case SECONDS -> {
-				if (frozen.nanoPerSecond() == 0) {
-					throw new MissingPriceException(frozen.model(), frozen.version());
-				}
-				long seconds = Math.max(1, input.bytes() / AUDIO_BYTES_PER_SECOND);
-				yield new MeteredQuantity(Unit.SECONDS, seconds, roundMicro(seconds * frozen.nanoPerSecond()),
-						MeteredQuantity.Quality.ESTIMATED);
-			}
+			case SECONDS -> throw new AssertionError("seconds handled before switch");
 			case BYTES, FREE -> new MeteredQuantity(unit, 0, 0, MeteredQuantity.Quality.ESTIMATED);
 		};
 	}
 
 	@Override
 	public MeteredQuantity extract(Price frozen, UsageEvidence evidence, long auxQuantity, Unit auxUnit) {
-		if (!evidence.known()) {
-			return MeteredQuantity.unknown(Unit.TOKENS);
-		}
 		Unit unit = auxUnit == null ? Unit.TOKENS : auxUnit;
+		if (!evidence.known() || (unit != Unit.TOKENS && unit != Unit.FREE && auxQuantity <= 0)) {
+			return MeteredQuantity.unknown(unit);
+		}
 		return switch (unit) {
 			case TOKENS -> {
 				long nano = tokensNano(frozen, evidence.inputTokens(), evidence.outputTokens());
-				yield new MeteredQuantity(Unit.TOKENS, evidence.inputTokens() + evidence.outputTokens(), nano,
-						MeteredQuantity.Quality.AUTHORITATIVE);
+				yield new MeteredQuantity(Unit.TOKENS, Math.addExact(evidence.inputTokens(), evidence.outputTokens()),
+						nano, MeteredQuantity.Quality.AUTHORITATIVE);
 			}
-			case IMAGES -> new MeteredQuantity(Unit.IMAGES, auxQuantity,
-					roundMicro(auxQuantity * frozen.nanoPerImage()), MeteredQuantity.Quality.AUTHORITATIVE);
-			case TASKS -> new MeteredQuantity(Unit.TASKS, 1, roundMicro(frozen.nanoPerTask()),
+			case IMAGES -> new MeteredQuantity(Unit.IMAGES, auxQuantity, unitPrice(auxQuantity, frozen.nanoPerImage()),
+					MeteredQuantity.Quality.AUTHORITATIVE);
+			case TASKS -> new MeteredQuantity(Unit.TASKS, 1, roundMicro(BigInteger.valueOf(frozen.nanoPerTask())),
 					MeteredQuantity.Quality.AUTHORITATIVE);
 			case SECONDS -> new MeteredQuantity(Unit.SECONDS, auxQuantity,
-					roundMicro(auxQuantity * frozen.nanoPerSecond()), MeteredQuantity.Quality.AUTHORITATIVE);
+					unitPrice(auxQuantity, frozen.nanoPerSecond()), MeteredQuantity.Quality.AUTHORITATIVE);
 			case BYTES, FREE -> new MeteredQuantity(unit, auxQuantity, 0, MeteredQuantity.Quality.AUTHORITATIVE);
 		};
 	}
@@ -118,13 +134,26 @@ public final class DefaultBillingMeter implements BillingMeter {
 
 	/** token 计价：nano 对齐 whole micro（入账单位）。 */
 	private static long tokensNano(Price frozen, long inputTokens, long outputTokens) {
-		long raw = (inputTokens * frozen.inputNanoPerMillion() + outputTokens * frozen.outputNanoPerMillion() + 999_999)
-				/ 1_000_000;
+		BigInteger raw = BigInteger.valueOf(inputTokens)
+			.multiply(BigInteger.valueOf(frozen.inputNanoPerMillion()))
+			.add(BigInteger.valueOf(outputTokens).multiply(BigInteger.valueOf(frozen.outputNanoPerMillion())))
+			.add(BigInteger.valueOf(999_999))
+			.divide(BigInteger.valueOf(1_000_000));
 		return roundMicro(raw);
 	}
 
-	private static long roundMicro(long nano) {
-		return (nano + 999) / 1000 * 1000;
+	private static long unitPrice(long quantity, long nanoPerUnit) {
+		return roundMicro(BigInteger.valueOf(quantity).multiply(BigInteger.valueOf(nanoPerUnit)));
+	}
+
+	private static long roundMicro(BigInteger nano) {
+		BigInteger micro = nano.add(BigInteger.valueOf(999))
+			.divide(BigInteger.valueOf(1000))
+			.multiply(BigInteger.valueOf(1000));
+		if (micro.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+			throw new ArithmeticException("billing amount exceeds long range");
+		}
+		return micro.longValueExact();
 	}
 
 }

@@ -1,0 +1,11 @@
+PASS webflux: model path injection rejected 400 :: status=400
+PASS webflux: cross-segment injection rejected 400 :: status=400
+PASS webflux: missing price rejected 402 :: status=402 body=b'{"error":{"message":"no customer price for model \'unknown-model\' at price version 0; call rejected until a price is conf'
+PASS webflux: missing-price rejection never reached upstream
+PASS webflux: native generation succeeds with candidates passthrough :: status=200 text='ok'
+PASS webflux: route key rides x-goog-api-key :: auth=gemini-route-secret
+PASS webflux: caller key never forwarded upstream :: bearer=None
+PASS webflux: reservation settled from usageMetadata :: rows=[('settled', 1000)]
+PASS webflux: balance debited by posted micro unit :: balance=9999000
+
+9/9 checks passed

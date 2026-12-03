@@ -5,6 +5,7 @@ import io.github.leohou0430.llmgw.core.governance.*;
 import io.github.leohou0430.llmgw.core.protocol.*;
 import io.github.leohou0430.llmgw.core.routing.*;
 import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
@@ -21,8 +22,11 @@ import java.lang.reflect.Proxy;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Flow;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,6 +62,19 @@ class FilesStreamingDownloadTest {
 	}
 
 	@Test
+	void mixedCaseAuthorizationAndRequestIdAreUsedForStickyFetch() throws Exception {
+		byte[] payload = pattern(32);
+		var h = new Harness(ByteStream.ofByteArray(payload),
+				Map.of("aUtHoRiZaTiOn", "Bearer mixed-fetch", "x-ReQuEsT-iD", "mixed-fetch-request"));
+		h.tasks.bind("tenant", "files", "f", "test");
+		h.controller.handleFileContent("f", h.request, h.response);
+		assertEquals(200, h.status[0]);
+		assertEquals("Bearer mixed-fetch", h.lastToken);
+		assertEquals("mixed-fetch-request", h.responseHeaders.get(EngineHeaders.REQUEST_ID));
+		assertArrayEquals(payload, h.body.toByteArray());
+	}
+
+	@Test
 	void upstreamErrorBeforeFirstByteIs502() throws Exception {
 		ByteStream.Source failing = new ByteStream.Source() {
 			@Override
@@ -76,6 +93,50 @@ class FilesStreamingDownloadTest {
 		assertEquals(1, h.streamCalls.get());
 		assertTrue(h.body.toString(StandardCharsets.UTF_8).contains("error"),
 				"pre-commit failure renders a real 502 error envelope, not an empty 200");
+	}
+
+	@Test
+	void interruptedDownloadCancelsUpstreamExactlyOnce() throws Exception {
+		AtomicInteger cancels = new AtomicInteger();
+		AtomicInteger closes = new AtomicInteger();
+		CountDownLatch subscribed = new CountDownLatch(1);
+		Flow.Publisher<ByteBuffer> pending = subscriber -> subscriber.onSubscribe(new Flow.Subscription() {
+			@Override
+			public void request(long n) {
+				subscribed.countDown();
+			}
+
+			@Override
+			public void cancel() {
+				cancels.incrementAndGet();
+				closes.incrementAndGet();
+			}
+		});
+		var h = new Harness(pending);
+		h.tasks.bind("tenant", "files", "f", "test");
+		AtomicReference<Throwable> failure = new AtomicReference<>();
+		Thread download = new Thread(() -> {
+			try {
+				h.controller.handleFileContent("f", h.request, h.response);
+			}
+			catch (Throwable t) {
+				failure.set(t);
+			}
+		}, "vt-download-interrupt");
+		download.start();
+		try {
+			assertTrue(subscribed.await(5, TimeUnit.SECONDS), "download must reach the upstream subscription");
+			download.interrupt();
+			download.join(5000);
+			assertFalse(download.isAlive(), "interrupt must end the blocked download");
+			assertNull(failure.get(), "the controller must translate interruption into its response path");
+			assertEquals(1, cancels.get(), "interrupt must cancel the live upstream subscription exactly once");
+			assertEquals(1, closes.get(), "cancellation must release the source exactly once");
+		}
+		finally {
+			download.interrupt();
+			download.join(5000);
+		}
 	}
 
 	@Test
@@ -112,6 +173,10 @@ class FilesStreamingDownloadTest {
 
 		final ByteArrayOutputStream body = new ByteArrayOutputStream();
 
+		final Map<String, String> responseHeaders = new LinkedHashMap<>();
+
+		volatile String lastToken;
+
 		final AtomicInteger chunkWrites = new AtomicInteger();
 
 		final AtomicInteger streamCalls = new AtomicInteger();
@@ -131,13 +196,33 @@ class FilesStreamingDownloadTest {
 		volatile boolean committed;
 
 		Harness(ByteStream download) {
+			this((Flow.Publisher<ByteBuffer>) download, false);
+		}
+
+		Harness(Flow.Publisher<ByteBuffer> download) {
 			this(download, false);
 		}
 
 		Harness(ByteStream download, boolean disconnect) {
+			this((Flow.Publisher<ByteBuffer>) download, disconnect);
+		}
+
+		Harness(Flow.Publisher<ByteBuffer> download, Map<String, String> extraHeaders) {
+			this(download, false, extraHeaders);
+		}
+
+		Harness(Flow.Publisher<ByteBuffer> download, boolean disconnect) {
+			this(download, disconnect, Map.of());
+		}
+
+		Harness(Flow.Publisher<ByteBuffer> download, boolean disconnect, Map<String, String> extraHeaders) {
 			this.disconnect = disconnect;
 			Map<String, String> headers = new LinkedHashMap<>();
 			headers.put("Authorization", "Bearer test-token");
+			extraHeaders.forEach((name, value) -> {
+				headers.keySet().removeIf(existing -> existing.equalsIgnoreCase(name));
+				headers.put(name, value);
+			});
 			var servletIn = new ServletInputStream() {
 				final ByteArrayInputStream in = new ByteArrayInputStream(new byte[0]);
 
@@ -194,6 +279,10 @@ class FilesStreamingDownloadTest {
 							yield null;
 						}
 						case "getStatus" -> status[0];
+						case "setHeader" -> {
+							responseHeaders.put((String) args[0], (String) args[1]);
+							yield null;
+						}
 						case "setContentType" -> {
 							contentType[0] = (String) args[0];
 							yield null;
@@ -227,6 +316,7 @@ class FilesStreamingDownloadTest {
 			};
 			var chain = new GovernanceChain() {
 				public GatewayDecision enter(String token, ParsedRequest req, Route target) {
+					lastToken = token;
 					return GatewayDecision.allow("tenant", req, target);
 				}
 

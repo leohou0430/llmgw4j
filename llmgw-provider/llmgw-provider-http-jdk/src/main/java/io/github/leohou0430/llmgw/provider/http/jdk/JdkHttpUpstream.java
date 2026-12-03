@@ -163,7 +163,11 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 		 */
 		private final AtomicBoolean successStream = new AtomicBoolean();
 
-		private final AtomicLong lastActivity = new AtomicLong(System.nanoTime());
+		private final AtomicLong lastReadActivity = new AtomicLong(System.nanoTime());
+
+		private final AtomicLong lastOutputActivity = new AtomicLong(System.nanoTime());
+
+		private final AtomicBoolean awaitingDataPayload = new AtomicBoolean();
 
 		private final AtomicReference<CompletableFuture<?>> future = new AtomicReference<>();
 
@@ -247,15 +251,6 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 			synchronized (signals) {
 				if (terminated.get())
 					return;
-				// Chapter-9 §9.2.5: transport liveness (SSE comment/heartbeat frames
-				// and their blank event separators) and output progress are
-				// DIFFERENT measurements. A heartbeat proves the upstream is alive;
-				// only a DATA line proves generation is moving. None of them may
-				// refresh the idle-read budget, or a pure-heartbeat stream can
-				// stall forever without tripping the idle timeout.
-				String trimmed = line.strip();
-				if (!trimmed.isEmpty() && !trimmed.startsWith(":"))
-					lastActivity.set(System.nanoTime());
 				try {
 					downstream.onNext(line + "\n");
 				}
@@ -310,7 +305,9 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 				};
 				int idleMs = properties.getUpstream().getIdleReadTimeoutMs();
 				HttpResponse.BodyHandler<String> handler = info -> {
-					lastActivity.set(System.nanoTime());
+					long now = System.nanoTime();
+					lastReadActivity.set(now);
+					lastOutputActivity.set(now);
 					headersArrived.set(true);
 					if (info.statusCode() < 300) {
 						// Chapter-9 §9.2.5: idle-read governs the success stream only.
@@ -321,10 +318,13 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 							? HttpResponse.BodySubscribers.limiting(
 									HttpResponse.BodySubscribers.ofString(StandardCharsets.UTF_8),
 									properties.getMaxResponseBytes())
-							// SSE: line-level refresh only (see next() -- heartbeats do
-							// not count as output progress).
+							// SSE: the decoder tracks raw reads separately from
+							// data-field output
+							// progress, including bytes in an unfinished line.
 							: new SseLineLimitSubscriber<>(
-									HttpResponse.BodySubscribers.mapping(new SseLineDecoder(lines), ignored -> ""),
+									HttpResponse.BodySubscribers.mapping(new SseLineDecoder(lines,
+											lastReadActivity::set, lastOutputActivity::set, awaitingDataPayload),
+											ignored -> ""),
 									properties.getUpstream().getMaxSseLineBytes(),
 									properties.getUpstream().getMaxStreamBytes());
 					return body;
@@ -354,8 +354,18 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 				}
 				if (idleMs > 0 && watchdog != null) {
 					watch(watchdog.scheduleAtFixedRate(() -> {
+						long now = System.nanoTime();
+						long idleNanos = TimeUnit.MILLISECONDS.toNanos(idleMs);
+						// Heartbeats may advance raw reads, but only data-field payload
+						// bytes
+						// advance output. Until a data payload starts, raw reads prevent
+						// a slow
+						// field prefix or separator from looking like stalled output.
+						long outputActivity = lastOutputActivity.get();
+						if (awaitingDataPayload.get())
+							outputActivity = Math.max(outputActivity, lastReadActivity.get());
 						if (headersArrived.get() && successStream.get()
-								&& System.nanoTime() - lastActivity.get() > TimeUnit.MILLISECONDS.toNanos(idleMs)) {
+								&& (now - lastReadActivity.get() > idleNanos || now - outputActivity > idleNanos)) {
 							timeout(new UpstreamTimeoutException("upstream idle read timeout"));
 						}
 					}, idleMs, Math.max(50, idleMs / 2), TimeUnit.MILLISECONDS));
@@ -376,7 +386,9 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 		int idleMs = properties.getUpstream().getIdleReadTimeoutMs();
 		AtomicBoolean headersArrived = new AtomicBoolean(false);
 		AtomicBoolean successStream = new AtomicBoolean(false);
-		AtomicLong lastActivity = new AtomicLong(System.nanoTime());
+		AtomicLong lastReadActivity = new AtomicLong(System.nanoTime());
+		AtomicLong lastOutputActivity = new AtomicLong(System.nanoTime());
+		AtomicBoolean awaitingDataPayload = new AtomicBoolean();
 		var deadline = new BlockingDeadline(request.timeoutMs());
 		try (deadline) {
 			if (watchdog != null && firstByteMs > 0) {
@@ -392,15 +404,22 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 					// idle-read governs the SUCCESS stream only: an error-body drain
 					// is bounded by the overall deadline, and its stall must surface
 					// the upstream's own status, not a synthetic timeout that erases
-					// the 4xx/5xx semantics.
+					// the 4xx/5xx semantics. Raw reads cannot mask missing SSE output,
+					// except while a data-field payload has not started.
+					long now = System.nanoTime();
+					long outputActivity = lastOutputActivity.get();
+					if (awaitingDataPayload.get())
+						outputActivity = Math.max(outputActivity, lastReadActivity.get());
 					if (headersArrived.get() && successStream.get()
-							&& System.nanoTime() - lastActivity.get() > idleNanos) {
+							&& (now - lastReadActivity.get() > idleNanos || now - outputActivity > idleNanos)) {
 						deadline.expire("upstream idle read timeout");
 					}
 				}, idleMs, Math.max(50, idleMs / 2), TimeUnit.MILLISECONDS));
 			}
 			HttpResponse<Stream<String>> response = client.send(http, info -> {
-				lastActivity.set(System.nanoTime());
+				long now = System.nanoTime();
+				lastReadActivity.set(now);
+				lastOutputActivity.set(now);
 				headersArrived.set(true);
 				if (info.statusCode() < 300) {
 					successStream.set(true);
@@ -409,9 +428,11 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 						? HttpResponse.BodySubscribers.mapping(HttpResponse.BodySubscribers.limiting(
 								HttpResponse.BodySubscribers.ofString(StandardCharsets.UTF_8),
 								properties.getMaxResponseBytes()), Stream::of)
-						// SSE: line-level refresh only (see lines.forEach below --
-						// heartbeats do not count as output progress).
-						: new SseLineLimitSubscriber<>(new BlockingSseBodySubscriber(heartbeatMs, sink),
+						// SSE: the decoder tracks raw reads separately from data-field
+						// output progress, including bytes in an unfinished line.
+						: new SseLineLimitSubscriber<>(
+								new BlockingSseBodySubscriber(heartbeatMs, sink, lastReadActivity::set,
+										lastOutputActivity::set, awaitingDataPayload),
 								properties.getUpstream().getMaxSseLineBytes(),
 								properties.getUpstream().getMaxStreamBytes());
 				return body;
@@ -426,16 +447,7 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 					String detail = lines.collect(Collectors.joining("\n"));
 					throw new UpstreamStatusException(response.statusCode(), detail, retryAfterMs(response));
 				}
-				lines.forEach(line -> {
-					// Chapter-9 §9.2.5: heartbeat/comment lines AND the blank SSE
-					// event separators that ride with them prove transport liveness,
-					// NOT output progress -- none of them refresh the idle-read
-					// budget (same rule as the async path above).
-					String trimmed = line.strip();
-					if (!trimmed.isEmpty() && !trimmed.startsWith(":"))
-						lastActivity.set(System.nanoTime());
-					sink.onChunk(line + "\n");
-				});
+				lines.forEach(line -> sink.onChunk(line + "\n"));
 			}
 			sink.onDone();
 		}
@@ -493,8 +505,11 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 			return reason != null;
 		}
 
-		synchronized IllegalStateException failure(Throwable error) {
-			return reason != null ? new UpstreamTimeoutException(reason) : new IllegalStateException(error);
+		synchronized RuntimeException failure(Throwable error) {
+			if (reason != null) {
+				return new UpstreamTimeoutException(reason);
+			}
+			return error instanceof RuntimeException runtime ? runtime : new IllegalStateException(error);
 		}
 
 		@Override
@@ -531,6 +546,25 @@ public class JdkHttpUpstream implements UpstreamProvider, AutoCloseable {
 				request.timeoutMs());
 		listener.onHeaders(response.statusCode(), response.headers().map());
 		return bodyOrThrow(response);
+	}
+
+	@Override
+	public byte[] completeRawBytes(UpstreamRequest request, HeaderListener listener) {
+		HttpResponse<byte[]> response = sendBlocking(build(request, false), HttpResponse.BodyHandlers
+			.limiting(HttpResponse.BodyHandlers.ofByteArray(), properties.getMaxResponseBytes()), request.timeoutMs());
+		listener.onHeaders(response.statusCode(), response.headers().map());
+		return bytesOrThrow(response);
+	}
+
+	@Override
+	public CompletableFuture<byte[]> completeRawBytesAsync(UpstreamRequest request, HeaderListener listener) {
+		return mapResponse(withDeadline(
+				client.sendAsync(build(request, false), HttpResponse.BodyHandlers
+					.limiting(HttpResponse.BodyHandlers.ofByteArray(), properties.getMaxResponseBytes())),
+				request.timeoutMs()), response -> {
+					listener.onHeaders(response.statusCode(), response.headers().map());
+					return bytesOrThrow(response);
+				});
 	}
 
 	/** Blocking GET: bounded bytes, with a deadline that includes the response body. */

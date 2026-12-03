@@ -43,6 +43,7 @@ import io.github.leohou0430.llmgw.provider.UpstreamProvider;
 import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
 import io.github.leohou0430.llmgw.engine.BillableAttempt;
 import io.github.leohou0430.llmgw.engine.BillableCall;
+import io.github.leohou0430.llmgw.engine.CallLifecycle;
 import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.engine.EngineProfiles;
 import io.github.leohou0430.llmgw.engine.EngineReasons;
@@ -289,78 +290,7 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 	/** JSON in, BINARY out: same byte-faithful path as video content. */
 	@PostMapping("/v1/audio/speech")
 	public void handleSpeech(HttpServletRequest request, HttpServletResponse response) throws IOException {
-		handleBinaryKind(ProtocolKind.SPEECH, "audio/mpeg", request, response);
-	}
-
-	/**
-	 * W4.3 binary-response kind (speech): full governance, then a byte-for-byte
-	 * pass-through. The bytes never round-trip a String.
-	 */
-	private void handleBinaryKind(ProtocolKind kind, String contentType, HttpServletRequest request,
-			HttpServletResponse response) throws IOException {
-		if (!requestSlots.tryAcquire()) {
-			writeError(response, GatewayDecision.deny(503, EngineReasons.CAPACITY_EXCEEDED));
-			return;
-		}
-		try {
-			handleBinaryKindWithinCapacity(kind, contentType, request, response);
-		}
-		finally {
-			requestSlots.release();
-		}
-	}
-
-	private void handleBinaryKindWithinCapacity(ProtocolKind kind, String contentType, HttpServletRequest request,
-			HttpServletResponse response) throws IOException {
-		long arrived = System.nanoTime();
-		long max = Math.max(1, properties.getMaxRequestBytes());
-		int cap = (int) Math.min(max, Integer.MAX_VALUE - 1) + 1;
-		byte[] bytes = request.getInputStream().readNBytes(cap);
-		if (bytes.length > max) {
-			writeError(response, GatewayDecision.deny(413, EngineReasons.REQUEST_TOO_LARGE));
-			return;
-		}
-		String rawJson = new String(bytes, StandardCharsets.UTF_8);
-		if (rawJson.isBlank()) {
-			rawJson = "{}";
-		}
-		Map<String, String> clientHeaders = firstValues(request);
-		String requestId = GatewayPipeline.requestId(request.getHeader(EngineHeaders.REQUEST_ID));
-		response.setHeader(EngineHeaders.REQUEST_ID, requestId);
-		GatewayDecision decision = GatewayPipeline.enter(chain, router, kind, request.getHeader("Authorization"),
-				rawJson);
-		if (!decision.allowed()) {
-			writeError(response, decision);
-			return;
-		}
-		GatewayContext context = GatewayPipeline.context(decision, requestId, arrived);
-		Route route = decision.route();
-		Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
-		boolean success = false;
-		try {
-			if (!breaker.allow(route)) {
-				throw new CircuitOpenException(route.id());
-			}
-			context.markUpstreamStart();
-			byte[] body = provider.fetchRaw(EngineRoutes.postBytes(rawJson, decision.parsed(), route,
-					properties.getUpstream().getTimeoutMs(), pass));
-			breaker.recordSuccess(route);
-			context.markUpstreamEnd();
-			response.setHeader(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
-			response.setStatus(200);
-			response.setContentType(contentType);
-			response.getOutputStream().write(body);
-			response.flushBuffer();
-			success = true;
-		}
-		catch (Exception e) {
-			if (!response.isCommitted()) {
-				writeError(response, errorDecision(e));
-			}
-		}
-		finally {
-			GatewayPipeline.finish(chain, context, success);
-		}
+		handleKind(ProtocolKind.SPEECH, request, response);
 	}
 
 	@GetMapping("/v1/videos/{id}")
@@ -488,7 +418,8 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			rawJson = "{}";
 		}
 		Map<String, String> clientHeaders = firstValues(request);
-		String requestId = GatewayPipeline.requestId(request.getHeader(EngineHeaders.REQUEST_ID));
+		String requestId = GatewayPipeline.requestId(firstValueIgnoreCase(clientHeaders, EngineHeaders.REQUEST_ID));
+		String authorization = firstValueIgnoreCase(clientHeaders, "Authorization");
 		response.setHeader(EngineHeaders.REQUEST_ID, requestId);
 		GatewayDecision decision;
 		if (pathModel != null) {
@@ -504,10 +435,10 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			}
 			ParsedRequest preParsed = new ParsedRequest(rawJson, kind, pathModel, forceStream, probe.promptText(),
 					probe.estimatedTokens(), 1, null);
-			decision = GatewayPipeline.enter(chain, router, preParsed, request.getHeader("Authorization"));
+			decision = GatewayPipeline.enter(chain, router, preParsed, authorization);
 		}
 		else {
-			decision = GatewayPipeline.enter(chain, router, kind, request.getHeader("Authorization"), rawJson);
+			decision = GatewayPipeline.enter(chain, router, kind, authorization, rawJson);
 		}
 		if (!decision.allowed()) {
 			writeError(response, decision);
@@ -540,6 +471,9 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 				? EngineRoutes.ownsReferencedFiles(parsed, decision.keyId(), decision.route(), taskRoutes)
 				: requestResources.ownsFiles(parsed, decision.keyId(), decision.route()))) {
 			GatewayPipeline.finish(chain, context, false);
+			if (idem != null) {
+				idem.abort();
+			}
 			writeError(response, GatewayDecision.deny(404, "referenced file not found on this route"));
 			return;
 		}
@@ -558,200 +492,328 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 					strictBilling);
 		}
 		catch (MissingPriceException missing) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			writeError(response, GatewayDecision.deny(402, missing.getMessage()));
 			return;
 		}
 		catch (StrictBoundRequiredException strict) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			writeError(response,
 					GatewayDecision.deny(400, "strict_budget_requires_output_bound: " + strict.getMessage()));
 			return;
 		}
+		catch (ArithmeticException overflow) {
+			if (idem != null) {
+				idem.abort();
+			}
+			GatewayPipeline.finish(chain, context, false);
+			writeError(response, GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
+			return;
+		}
 		if (billable == null) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
 			return;
 		}
 		context.setBillingCallId(billable.billingCallId());
 		// Task-5 事件旁路：请求正文消毒记录；终态由响应路径推进，finally 兜底 INCOMPLETE。
-		io.github.leohou0430.llmgw.recording.RecordingHandle record = recordingStore == null ? null
-				: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
-						decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
-		if (record != null) {
-			record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
-				.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST, rawJson));
-		}
-		Route route = decision.route();
-		int timeout = properties.getUpstream().getTimeoutMs();
-		ForwardingPolicy.RetryConfig retry = retryConfig;
-		Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
-		HeaderListener egress = egressListener(response);
-		// Chapter-9 §9.2.4 跨 attempt 截止时间：配置的 total-deadline-ms 与客户端
-		// X-LLMGW-Deadline（绝对 epoch-ms）取较早者。解析失败或已过期的客户端头
-		// 被忽略记 0——不可信的头部永远不能成为立即击杀开关。每个 attempt 的
-		// 超时被截断到剩余预算；预算耗尽以可解释的 504 停止计划。
-		ForwardingPolicy.AttemptBudget budget = ForwardingPolicy.AttemptBudget.of(
-				properties.getUpstream().getTotalDeadlineMs(),
-				parseDeadlineEpochMs(firstValueIgnoreCase(clientHeaders, EngineHeaders.DEADLINE)),
-				System.currentTimeMillis(), arrived);
-		// Chapter-9 §9.2.4：每个真实上游尝试一个独立计费 attempt；holder 记录
-		// 最后一个句柄，供外层 catch 兜底终态（递归循环以数组参数传递）。
+		io.github.leohou0430.llmgw.recording.RecordingHandle record = null;
+		PreparedConversion conversionHandle = null;
 		BillableAttempt[] lastAttempt = new BillableAttempt[1];
-		// T1.12 protocol conversion: prepare BEFORE any upstream request is built, so a
-		// capability
-		// violation fails pre-header with the entry error shape instead of touching the
-		// upstream.
-		PreparedConversion prepared = null;
-		if (conversion != null && conversion.applies(route)) {
-			try {
-				// Stage-1 degenerate mapping: tenantId = projectId = decision.keyId().
-				// The chain guarantees non-blank tenant/project in production and
-				// monetary-billing modes; keyId is only the demo-profile fallback.
-				DegradationGrant grant = DegradationGrant.parse(degradationGrantValue(clientHeaders));
-				prepared = conversion.prepare(parsed, route,
-						decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), grant);
-			}
-			catch (CapabilityException | UpstreamException error) {
-				GatewayPipeline.finish(chain, context, false);
-				writeConversionError(response, kind, error);
-				return;
-			}
-		}
-		final PreparedConversion conversionHandle = prepared;
-		// Matrix §11 security invariant: the degradation grant is gateway-only; strip it
-		// from the
-		// upstream pass headers unconditionally, regardless of the configured whitelist.
-		final Map<String, String> upstreamPass = withoutDegradation(pass);
 		boolean success = false;
 		try {
+			record = recordingStore == null ? null
+					: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
+			if (record != null) {
+				response.setHeader(EngineHeaders.CALL_ID, record.callId());
+				record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
+					.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST, rawJson));
+			}
+			Route route = decision.route();
+			int timeout = properties.getUpstream().getTimeoutMs();
+			ForwardingPolicy.RetryConfig retry = retryConfig;
+			Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
+			HeaderListener egress = egressListener(response);
+			// Chapter-9 §9.2.4 跨 attempt 截止时间：配置的 total-deadline-ms 与客户端
+			// X-LLMGW-Deadline（绝对 epoch-ms）取较早者。解析失败或已过期的客户端头
+			// 被忽略记 0——不可信的头部永远不能成为立即击杀开关。每个 attempt 的
+			// 超时被截断到剩余预算；预算耗尽以可解释的 504 停止计划。
+			ForwardingPolicy.AttemptBudget budget = ForwardingPolicy.AttemptBudget.of(
+					properties.getUpstream().getTotalDeadlineMs(),
+					parseDeadlineEpochMs(firstValueIgnoreCase(clientHeaders, EngineHeaders.DEADLINE)),
+					System.currentTimeMillis(), arrived);
+			// T1.12 protocol conversion: prepare BEFORE any upstream request is built, so
+			// a
+			// capability
+			// violation fails pre-header with the entry error shape instead of touching
+			// the
+			// upstream.
+			PreparedConversion prepared = null;
+			if (conversion != null && conversion.applies(route)) {
+				try {
+					// Stage-1 degenerate mapping: tenantId = projectId =
+					// decision.keyId().
+					// The chain guarantees non-blank tenant/project in production and
+					// monetary-billing modes; keyId is only the demo-profile fallback.
+					DegradationGrant grant = DegradationGrant.parse(degradationGrantValue(clientHeaders));
+					prepared = conversion.prepare(parsed, route,
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), grant);
+				}
+				catch (CapabilityException | UpstreamException error) {
+					boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+							"conversion rejected before upstream");
+					if (idem != null) {
+						if (released)
+							idem.abort();
+						else
+							idem.complete(false, billable.billingCallId());
+					}
+					writeConversionError(response, kind, error);
+					return;
+				}
+			}
+			conversionHandle = prepared;
+			// Matrix §11 security invariant: the degradation grant is gateway-only; strip
+			// it
+			// from the
+			// upstream pass headers unconditionally, regardless of the configured
+			// whitelist.
+			final Map<String, String> upstreamPass = withoutDegradation(pass);
 			if (parsed.stream()) {
 				success = handleStream(kind, response, rawJson, parsed, route, timeout, context, upstreamPass,
 						conversionHandle, billable, lastAttempt, budget, idem);
 			}
 			else {
-				boolean cacheBypass = "1".equals(clientHeaders.get("x-llmgw-no-cache"));
-				Optional<String> cached = cacheBypass ? Optional.empty() : chain.lookupCache(decision.keyId(), parsed);
-				String body;
+				boolean cacheBypass = "1".equals(firstValueIgnoreCase(clientHeaders, "x-llmgw-no-cache"));
+				Optional<String> cached = cacheBypass || kind == ProtocolKind.SPEECH ? Optional.empty()
+						: chain.lookupCache(decision.keyId(), parsed);
+				byte[] responseBytes;
 				Route winning = route;
 				if (cached.isPresent()) {
 					context.markCached();
-					body = cached.get();
+					responseBytes = cached.get().getBytes(StandardCharsets.UTF_8);
 					// 缓存命中没有上游成本：撤回金额预留（终态后重复撤回是 no-op）。
-					billable.releaseUnsubmitted("cache hit");
-					if (idem != null)
-						idem.complete(true, null);
+					try {
+						billable.releaseUnsubmitted("cache hit");
+						if (idem != null)
+							idem.complete(billable.terminalKnown(), billable.billingCallId());
+					}
+					catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+						if (idem != null)
+							idem.complete(false, billable.billingCallId());
+						throw terminalFailure;
+					}
 				}
 				else {
 					Completed completed = completeWithPlan(EngineRoutes.forwardPlan(router, route, retry, parsed), 0,
 							rawJson, parsed, timeout, context, upstreamPass, egress, 0, conversionHandle, billable,
 							lastAttempt, budget);
-					body = completed.body();
+					responseBytes = completed.body();
 					winning = completed.route();
 					context.markUpstreamEnd();
-					// T1.12: transcode the upstream body into the ENTRY body BEFORE
-					// accounting,
-					// cache, taskId binding and the write. A cache HIT is already
-					// entry-shaped.
-					if (conversionHandle != null) {
-						body = conversionHandle.transcodeResponse(body);
-					}
 				}
-				// Single parse: token count AND cacheability come from the
-				// same tree (the body previously went through readTree twice).
-				JsonNode root = ProtocolCodec.tryParse(body);
-				JsonNode authoritativeUsage = root.path("usage");
-				if (authoritativeUsage.isMissingNode())
-					authoritativeUsage = root.path("response").path("usage");
-				// Gemini names its authoritative frame usageMetadata
-				// (candidatesTokenCount);
-				// OpenAI-shaped kinds report "usage". Both are evidence of known usage.
-				boolean usageKnown = (!authoritativeUsage.isMissingNode() && authoritativeUsage.isObject()
-						&& authoritativeUsage.size() > 0)
-						|| (kind == ProtocolKind.GEMINI && !root.path("usageMetadata").isMissingNode()
-								&& root.path("usageMetadata").isObject() && root.path("usageMetadata").size() > 0);
-				if (authoritativeUsage.has("prompt_tokens") || authoritativeUsage.has("input_tokens")) {
-					context.setPromptTokens(
-							authoritativeUsage.has("prompt_tokens") ? authoritativeUsage.path("prompt_tokens").asInt()
-									: authoritativeUsage.path("input_tokens").asInt());
-				}
-				context.setCompletionTokensIfAbsent(ProtocolCodec.completionTokensFromResponse(kind, root));
-				if (cached.isEmpty() && !cacheBypass) {
-					chain.cache(decision.keyId(), parsed, body, ProtocolCodec.isCacheableResponse(kind, root));
-				}
-				// A video job lives on the upstream that created it: pin the
-				// task id (async-job protocols only) to the route that
-				// actually served the create call.
-				String taskId = cached.isEmpty() ? Protocols.of(kind).taskId(root) : "";
-				if (!taskId.isEmpty()) {
-					context.setTaskId(taskId);
-					taskRoutes.bind(decision.keyId(), kind.wireName(), taskId, winning.id());
-					if (requestResources != null)
-						requestResources.created(decision.keyId(), kind, winning, body);
-				}
-				// ADR-0007 结算：上游真实调用按权威 usage 帧经计量器入账（终态 CAS
-				// 仅一次；证据缺席不记零，挂账待核验）。§9.2.4：结算使用循环内
-				// 最终成功 attempt 的句柄；holder 为空（全部未提交）则撤回预留。
-				if (cached.isEmpty()) {
+				if (kind == ProtocolKind.SPEECH) {
 					BillableAttempt finalAttempt = lastAttempt[0];
 					if (finalAttempt != null) {
-						billWithExtract(billable, finalAttempt, kind, parsed,
-								usageKnown ? UsageEvidence.known(Math.max(0, context.promptTokens()),
-										Math.max(0, context.completionTokens())) : UsageEvidence.unknown());
-						// 幂等终态：已知用量=known；证据缺席（挂账）=unknown 不自动重发。
-						if (idem != null)
-							idem.complete(usageKnown, billable.billingCallId());
+						try {
+							billWithExtract(billable, finalAttempt, kind, parsed, UsageEvidence.unknown());
+							if (idem != null)
+								idem.complete(!billable.enabled() || (billable.finished() && billable.terminalKnown()),
+										billable.billingCallId());
+						}
+						catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+							if (idem != null)
+								idem.complete(false, billable.billingCallId());
+							throw terminalFailure;
+						}
 					}
 					else {
-						billable.releaseUnsubmitted("upstream finished without a billable attempt");
-						if (idem != null)
-							idem.complete(true, null);
+						try {
+							billable.releaseUnsubmitted("speech finished without a billable attempt");
+							if (idem != null)
+								idem.complete(billable.terminalKnown(), billable.billingCallId());
+						}
+						catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+							if (idem != null)
+								idem.complete(false, billable.billingCallId());
+							throw terminalFailure;
+						}
 					}
+					response.setHeader(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
+					response.setStatus(200);
+					response.setContentType("audio/mpeg");
+					if (record != null) {
+						record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+								io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
+								"{\"bytes\":" + responseBytes.length + "}"));
+					}
+					response.getOutputStream().write(responseBytes);
+					response.flushBuffer();
+					success = true;
 				}
-				String upstream = EngineTimings.upstreamOrNull(context);
-				if (upstream != null) {
-					response.setHeader(EngineHeaders.UPSTREAM_MS, upstream);
+				else {
+					String body = new String(responseBytes, StandardCharsets.UTF_8);
+					if (conversionHandle != null && cached.isEmpty()) {
+						body = conversionHandle.transcodeResponse(body);
+					}
+					// Single parse: token count AND cacheability come from the
+					// same tree (the body previously went through readTree twice).
+					JsonNode root = ProtocolCodec.tryParse(body);
+					JsonNode authoritativeUsage = root.path("usage");
+					if (authoritativeUsage.isMissingNode())
+						authoritativeUsage = root.path("response").path("usage");
+					// Gemini names its authoritative frame usageMetadata
+					// (candidatesTokenCount);
+					// OpenAI-shaped kinds report "usage". Both are evidence of known
+					// usage.
+					boolean usageKnown = (!authoritativeUsage.isMissingNode() && authoritativeUsage.isObject()
+							&& authoritativeUsage.size() > 0)
+							|| (kind == ProtocolKind.GEMINI && !root.path("usageMetadata").isMissingNode()
+									&& root.path("usageMetadata").isObject() && root.path("usageMetadata").size() > 0);
+					if (authoritativeUsage.has("prompt_tokens") || authoritativeUsage.has("input_tokens")) {
+						context.setPromptTokens(authoritativeUsage.has("prompt_tokens")
+								? authoritativeUsage.path("prompt_tokens").asInt()
+								: authoritativeUsage.path("input_tokens").asInt());
+					}
+					context.setCompletionTokensIfAbsent(ProtocolCodec.completionTokensFromResponse(kind, root));
+					if (cached.isEmpty() && !cacheBypass) {
+						chain.cache(decision.keyId(), parsed, body, ProtocolCodec.isCacheableResponse(kind, root));
+					}
+					// A video job lives on the upstream that created it: pin the
+					// task id (async-job protocols only) to the route that
+					// actually served the create call.
+					String taskId = cached.isEmpty() ? Protocols.of(kind).taskId(root) : "";
+					if (!taskId.isEmpty()) {
+						context.setTaskId(taskId);
+						taskRoutes.bind(decision.keyId(), kind.wireName(), taskId, winning.id());
+						if (requestResources != null)
+							requestResources.created(decision.keyId(), kind, winning, body);
+					}
+					// ADR-0007 结算：上游真实调用按权威 usage 帧经计量器入账（终态 CAS
+					// 仅一次；证据缺席不记零，挂账待核验）。§9.2.4：结算使用循环内
+					// 最终成功 attempt 的句柄；holder 为空（全部未提交）则撤回预留。
+					if (cached.isEmpty()) {
+						BillableAttempt finalAttempt = lastAttempt[0];
+						if (finalAttempt != null) {
+							try {
+								billWithExtract(billable, finalAttempt, kind, parsed,
+										usageKnown
+												? UsageEvidence.known(Math.max(0, context.promptTokens()),
+														Math.max(0, context.completionTokens()))
+												: UsageEvidence.unknown());
+								// 幂等终态：已知用量=known；证据缺席（挂账）=unknown 不自动重发。
+								if (idem != null)
+									idem.complete(
+											!billable.enabled()
+													|| (billable.finished() ? billable.terminalKnown() : usageKnown),
+											billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+						else {
+							try {
+								billable.releaseUnsubmitted("upstream finished without a billable attempt");
+								if (idem != null)
+									idem.complete(billable.terminalKnown(), billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+					}
+					String upstream = EngineTimings.upstreamOrNull(context);
+					if (upstream != null) {
+						response.setHeader(EngineHeaders.UPSTREAM_MS, upstream);
+					}
+					response.setHeader(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
+					if (!context.sessionId().isEmpty()) {
+						// Chapter-9 §9.4.5：把权威 session 回写给调用方，保证两端
+						// 关联标识一致（缺失不编造）。
+						response.setHeader(EngineHeaders.SESSION_ID, context.sessionId());
+					}
+					response.setStatus(200);
+					response.setContentType(EngineHeaders.APPLICATION_JSON);
+					if (record != null) {
+						record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
+							.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE, body));
+					}
+					response.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
+					response.flushBuffer();
+					success = true;
 				}
-				response.setHeader(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
-				if (!context.sessionId().isEmpty()) {
-					// Chapter-9 §9.4.5：把权威 session 回写给调用方，保证两端
-					// 关联标识一致（缺失不编造）。
-					response.setHeader(EngineHeaders.SESSION_ID, context.sessionId());
-				}
-				response.setStatus(200);
-				response.setContentType(EngineHeaders.APPLICATION_JSON);
-				if (record != null) {
-					record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
-						.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE, body));
-					record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
-				}
-				response.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
-				response.flushBuffer();
-				success = true;
 			}
 		}
-		catch (Exception e) {
-			BillableAttempt finalAttempt = lastAttempt[0];
-			if (e instanceof CircuitOpenException) {
-				billable.releaseUnsubmitted("circuit open before upstream commit");
+		catch (
+
+		Exception e) {
+			BillableAttempt submitted = billable.lastSubmittedAttempt();
+			if (!billable.finished() && ForwardingPolicy.provenNotDelivered(e)) {
+				BillableAttempt latest = lastAttempt[0];
+				if (latest != null) {
+					latest.markNotSubmitted();
+				}
+				BillableAttempt earlier = billable.lastSubmittedAttempt();
+				if (earlier != null) {
+					BillableCall.attemptTerminal(() -> earlier
+						.markUnknown("earlier upstream attempt may have been delivered: " + e.getMessage()));
+				}
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+						"upstream failure proven not delivered");
 				if (idem != null)
-					idem.complete(true, null);
+					idem.complete(billable.finished() ? billable.terminalKnown() : released, billable.billingCallId());
 			}
-			else if (e instanceof ForwardingPolicy.DeadlineExceededException) {
-				// §9.2.4：预算在真正发起上游尝试前耗尽——证实未提交，撤回预留；
-				// 已提交的流式失败不会走到这里（chunkSent 直接上抛，不进下一 attempt）。
-				billable.releaseUnsubmitted(e.getMessage());
-				if (idem != null)
-					idem.complete(true, null);
-			}
-			else if (billable.enabled() && finalAttempt != null) {
-				// 提交状态未知：保守挂账待核验（宁挂账不漏收；终态后幂等 no-op）。
-				// §9.2.4：兜底用最后一个 attempt 的句柄，前序未提交 attempt 不推进终态。
-				finalAttempt.markUnknown("upstream failure, submit state unknown: " + e.getMessage());
+			else if (!billable.finished() && submitted != null) {
+				BillableCall.attemptTerminal(
+						() -> submitted.markUnknown("upstream failure, submit state unknown: " + e.getMessage()));
 				if (idem != null)
 					idem.complete(false, billable.billingCallId());
+			}
+			else if (!billable.finished() && e instanceof CircuitOpenException) {
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+						"circuit open before upstream commit");
+				if (idem != null)
+					idem.complete(billable.finished() ? billable.terminalKnown() : released, billable.billingCallId());
+			}
+			else if (!billable.finished() && e instanceof ForwardingPolicy.DeadlineExceededException) {
+				// §9.2.4：预算在真正发起上游尝试前耗尽——证实未提交，撤回预留；
+				// 已提交的流式失败不会走到这里（chunkSent 直接上抛，不进下一 attempt）。
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable, e.getMessage());
+				if (idem != null)
+					idem.complete(billable.finished() ? billable.terminalKnown() : released, billable.billingCallId());
+			}
+			else if (!billable.finished()) {
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+						"request setup failed before upstream commit");
+				if (idem != null) {
+					if (released)
+						idem.abort();
+					else
+						idem.complete(billable.finished() ? billable.terminalKnown() : false, billable.billingCallId());
+				}
+				if (!billable.finished() && e instanceof RuntimeException failure) {
+					throw failure;
+				}
+			}
+			else if (idem != null) {
+				idem.complete(billable.terminalKnown(), billable.billingCallId());
 			}
 			if (!response.isCommitted()) {
 				if (e instanceof CapabilityException || e instanceof UpstreamException) {
@@ -763,17 +825,38 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			}
 		}
 		finally {
-			// 兜底撤回：任何终态已推进的路径这里是幂等 no-op。
-			billable.releaseUnsubmitted("request ended without billing terminal");
-			if (idem != null)
-				idem.complete(true, null);
-			if (record != null) {
-				record.close(); // 终态已推进时幂等 no-op；否则记 INCOMPLETE
+			try {
+				// 兜底撤回：任何终态已推进的路径这里是幂等 no-op。
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+						"request ended without billing terminal");
+				if (idem != null) {
+					if (released)
+						idem.abort();
+					else
+						idem.complete(billable.finished() ? billable.terminalKnown() : false,
+								billable.finished() ? billable.billingCallId() : null);
+				}
 			}
-			if (conversionHandle != null) {
-				conversionHandle.close();
+			finally {
+				try {
+					if (record != null) {
+						if (success) {
+							record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+						}
+						record.close();
+					}
+				}
+				finally {
+					try {
+						if (conversionHandle != null) {
+							conversionHandle.close();
+						}
+					}
+					finally {
+						GatewayPipeline.finish(chain, context, success);
+					}
+				}
 			}
-			GatewayPipeline.finish(chain, context, success);
 		}
 	}
 
@@ -808,7 +891,7 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			throws IOException {
 		long arrived = System.nanoTime();
 		Map<String, String> clientHeaders = firstValues(request);
-		String requestId = GatewayPipeline.requestId(request.getHeader(EngineHeaders.REQUEST_ID));
+		String requestId = GatewayPipeline.requestId(firstValueIgnoreCase(clientHeaders, EngineHeaders.REQUEST_ID));
 		response.setHeader(EngineHeaders.REQUEST_ID, requestId);
 
 		String boundary = multipartBoundary(request.getContentType());
@@ -840,15 +923,20 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 		}
 
 		boolean success = false;
+		ByteStream replayBody = null;
+		String requestDigest = null;
 		GatewayContext context = null;
+		IdempotencyGate idem = null;
+		BillableCall billable = null;
+		io.github.leohou0430.llmgw.recording.RecordingHandle record = null;
 		try {
 			// Mirror DefaultProtocols.Multipart routing: FILES keys on "purpose",
 			// TRANSCRIPTIONS on "model"; the prompt field rides as probe text.
 			String routingField = kind == ProtocolKind.FILES ? "purpose" : "model";
 			ParsedRequest parsed = new ParsedRequest("", kind, prepared.fields().getOrDefault(routingField, ""), false,
-					prepared.fields().getOrDefault("prompt", ""), (int) Math.max(1L, prepared.totalBytes() / 4), 1,
-					null);
-			GatewayDecision decision = chain.enter(request.getHeader("Authorization"), parsed,
+					prepared.fields().getOrDefault("prompt", ""), (int) Math.max(1L, prepared.totalBytes() / 4),
+					kind == ProtocolKind.TRANSCRIPTIONS ? 0 : 1, null);
+			GatewayDecision decision = chain.enter(firstValueIgnoreCase(clientHeaders, "Authorization"), parsed,
 					router.resolve(kind, parsed.model()));
 			if (!decision.allowed()) {
 				writeError(response, decision);
@@ -856,17 +944,130 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			}
 			var requestResources = resources == null ? null : resources.scoped(decision);
 			context = GatewayPipeline.context(decision, requestId, arrived);
-			Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
+			if (kind == ProtocolKind.TRANSCRIPTIONS) {
+				try {
+					requestDigest = prepared.sha256();
+				}
+				catch (IOException e) {
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response, GatewayDecision.deny(400, "cannot digest multipart body: " + e.getMessage()));
+					return;
+				}
+				idem = IdempotencyGate.enter(idempotencyStore,
+						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
+						firstValueIgnoreCase(clientHeaders, "Idempotency-Key"),
+						IdempotencyGate.digest(kind.wireName(), decision.model(), kind.upstreamPath(), requestDigest),
+						requestId);
+				if (idem != null && idem.isDuplicate()) {
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response,
+							GatewayDecision.deny(409,
+									"idempotent_request_exists: state=" + idem.result().status().name() + " call="
+											+ idem.result().billingCallId() + " request=" + idem.result().requestId()));
+					return;
+				}
+				if (conversion != null && conversion.applies(decision.route())) {
+					if (idem != null)
+						idem.abort();
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response, GatewayDecision.deny(400, "multipart protocol conversion is unavailable"));
+					return;
+				}
+				boolean strict = properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget();
+				try {
+					billable = BillableCall.open(billingLedger, billingPrices, billingMeter,
+							new BillingInput(kind.wireName(), Math.max(1, parsed.estimatedTokens()), 0, 0,
+									prepared.fileBytes()),
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), decision.model(),
+							strict);
+				}
+				catch (MissingPriceException e) {
+					if (idem != null)
+						idem.abort();
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response, GatewayDecision.deny(402, e.getMessage()));
+					return;
+				}
+				catch (StrictBoundRequiredException e) {
+					if (idem != null)
+						idem.abort();
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response,
+							GatewayDecision.deny(400, "strict_budget_requires_duration_bound: " + e.getMessage()));
+					return;
+				}
+				catch (ArithmeticException overflow) {
+					if (idem != null)
+						idem.abort();
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response,
+							GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
+					return;
+				}
+				if (billable == null) {
+					if (idem != null)
+						idem.abort();
+					GatewayPipeline.finish(chain, context, false);
+					writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
+					return;
+				}
+				context.setBillingCallId(billable.billingCallId());
+			}
+			record = recordingStore == null ? null
+					: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
+			if (record != null) {
+				response.setHeader(EngineHeaders.CALL_ID, record.callId());
+				if (kind == ProtocolKind.TRANSCRIPTIONS) {
+					record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+							io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST,
+							"{\"file_bytes\":" + prepared.fileBytes() + ",\"sha256\":\"" + requestDigest + "\"}"));
+				}
+				else {
+					record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+							io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST,
+							"{\"file_bytes\":" + prepared.fileBytes() + "}"));
+				}
+			}
+			Map<String, String> pass = withoutDegradation(headerPolicy.toUpstream(kind, clientHeaders));
+			BillableAttempt attempt = null;
 			try {
 				if (!breaker.allow(decision.route())) {
 					throw new CircuitOpenException(decision.route().id());
 				}
-				context.markUpstreamStart();
-				byte[] upstreamBody = provider
-					.fetchRaw(EngineRoutes.postRawBytes(prepared.body(), prepared.bodyLength(), parsed,
-							decision.route(), properties.getUpstream().getTimeoutMs(), pass));
+				attempt = kind == ProtocolKind.TRANSCRIPTIONS
+						? CallLifecycle.beginAttempt(billable, decision.route().id(), context) : null;
+				replayBody = prepared.body();
+				UpstreamRequest upstreamRequest = EngineRoutes.postRawBytes(replayBody, prepared.bodyLength(), parsed,
+						decision.route(), properties.getUpstream().getTimeoutMs(), pass);
+				if (attempt == null)
+					context.markUpstreamStart();
+				if (attempt != null)
+					attempt.markSubmitted(null);
+				byte[] upstreamBody = provider.fetchRaw(upstreamRequest);
 				breaker.recordSuccess(decision.route());
 				context.markUpstreamEnd();
+				if (kind == ProtocolKind.TRANSCRIPTIONS) {
+					CallLifecycle.selectFinalAttempt(billable, attempt, decision.route(), context);
+					try {
+						billWithExtract(billable, attempt, kind, parsed, UsageEvidence.unknown());
+						if (idem != null)
+							idem.complete(!billable.enabled() || (billable.finished() && billable.terminalKnown()),
+									billable.billingCallId());
+					}
+					catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+						if (idem != null)
+							idem.complete(false, billable.billingCallId());
+						throw terminalFailure;
+					}
+				}
+				if (record != null) {
+					record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+							io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
+							new String(upstreamBody, StandardCharsets.UTF_8)));
+				}
 				if (kind == ProtocolKind.FILES) {
 					String resourceId = ProtocolCodec.tryParse(new String(upstreamBody, StandardCharsets.UTF_8))
 						.path("id")
@@ -886,17 +1087,101 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 				success = true;
 			}
 			catch (Exception e) {
+				if (attempt != null && !billable.finished()) {
+					if (attempt.submitted()) {
+						if (ForwardingPolicy.provenNotDelivered(e)) {
+							attempt.markNotSubmitted();
+							boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+									"transcription upstream proven not delivered");
+							if (idem != null)
+								idem.complete(billable.finished() ? billable.terminalKnown() : released,
+										billable.billingCallId());
+						}
+						else {
+							BillableAttempt terminalAttempt = attempt;
+							String failureReason = "transcription upstream outcome unknown: " + e.getMessage();
+							BillableCall.attemptTerminal(() -> terminalAttempt.markUnknown(failureReason));
+							if (idem != null)
+								idem.complete(false, billable.billingCallId());
+						}
+					}
+					else {
+						boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+								"transcription request setup failed before upstream commit");
+						if (idem != null) {
+							if (released)
+								idem.abort();
+							else
+								idem.complete(billable.finished() ? billable.terminalKnown() : false,
+										billable.billingCallId());
+						}
+					}
+				}
+				else if (billable != null && !billable.finished() && e instanceof CircuitOpenException) {
+					boolean released = BillableCall.attemptReleaseUnsubmitted(billable, "circuit open before upstream");
+					if (idem != null)
+						idem.complete(billable.finished() ? billable.terminalKnown() : released,
+								billable.billingCallId());
+				}
+				else if (billable != null && !billable.finished()) {
+					boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+							"transcription failed before upstream commit");
+					if (idem != null) {
+						if (released)
+							idem.abort();
+						else
+							idem.complete(false, billable.billingCallId());
+					}
+				}
+				else if (idem != null && billable != null) {
+					idem.complete(billable.terminalKnown(), billable.billingCallId());
+				}
 				if (!response.isCommitted()) {
 					writeError(response, errorDecision(e));
 				}
 			}
 		}
 		finally {
-			// Every terminal path (success, governance reject, upstream error,
-			// cancel) releases the spool exactly once; Prepared.close is idempotent.
-			prepared.close();
-			if (context != null) {
-				GatewayPipeline.finish(chain, context, success);
+			try {
+				if (replayBody != null) {
+					replayBody.close();
+				}
+			}
+			finally {
+				try {
+					boolean released = billable != null && BillableCall.attemptReleaseUnsubmitted(billable,
+							"upload ended without billing terminal");
+					if (idem != null && billable != null) {
+						if (released)
+							idem.abort();
+						else
+							idem.complete(billable.finished() && billable.terminalKnown(), billable.billingCallId());
+					}
+				}
+				finally {
+					try {
+						if (record != null) {
+							if (success) {
+								record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+							}
+							record.close();
+						}
+					}
+					finally {
+						try {
+							// Every terminal path (success, governance reject, upstream
+							// error,
+							// cancel) releases the spool exactly once; Prepared.close is
+							// idempotent.
+							prepared.close();
+						}
+						finally {
+							if (context != null) {
+								GatewayPipeline.finish(chain, context, success);
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -978,10 +1263,12 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			String taskId, UpstreamMethod method, HttpServletRequest request, HttpServletResponse response)
 			throws IOException {
 		long arrived = System.nanoTime();
-		String requestId = GatewayPipeline.requestId(request.getHeader(EngineHeaders.REQUEST_ID));
+		Map<String, String> clientHeaders = firstValues(request);
+		String requestId = GatewayPipeline.requestId(firstValueIgnoreCase(clientHeaders, EngineHeaders.REQUEST_ID));
 		response.setHeader(EngineHeaders.REQUEST_ID, requestId);
 		ParsedRequest parsed = ParsedRequest.bodyless(kind);
-		GatewayDecision decision = chain.enter(request.getHeader("Authorization"), parsed, router.resolve(kind, "*"));
+		GatewayDecision decision = chain.enter(firstValueIgnoreCase(clientHeaders, "Authorization"), parsed,
+				router.resolve(kind, "*"));
 		if (!decision.allowed()) {
 			writeError(response, decision);
 			return;
@@ -1155,6 +1442,10 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 				done.await();
 			}
 			catch (InterruptedException e) {
+				Flow.Subscription subscription = sub;
+				if (subscription != null) {
+					subscription.cancel();
+				}
 				Thread.currentThread().interrupt();
 				throw new IOException("download interrupted", e);
 			}
@@ -1196,23 +1487,32 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			// A clean EOF is NOT proof of completion. Only an explicit upstream
 			// terminator frame is. Do not fabricate one here.
 			if (!sink.isComplete()) {
-				boolean known = billOnStreamFailure(billable, lastAttempt[0], sink, kind, parsed, context,
-						"stream truncated before protocol terminator");
-				if (idem != null)
-					idem.complete(known, billable.billingCallId());
+				boolean known;
+				try {
+					known = billOnStreamFailure(billable, kind, parsed, context,
+							"stream truncated before protocol terminator");
+				}
+				catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+					known = false;
+				}
+				completeStreamIdempotency(idem, billable, known);
 				return handleFailure(response, sink, EngineReasons.truncated(kind), kind, prepared);
 			}
 			BillableAttempt finalAttempt = lastAttempt[0];
 			if (finalAttempt != null) {
-				// markSubmitted/selectFinal 已在循环内成功提交上游后完成，此处结算。
-				billStreamUsage(billable, finalAttempt, kind, parsed, context);
-				if (idem != null)
-					idem.complete(true, billable.billingCallId());
+				boolean known;
+				try {
+					known = billStreamUsage(billable, finalAttempt, kind, parsed, context);
+				}
+				catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+					known = false;
+				}
+				completeStreamIdempotency(idem, billable, known);
 			}
 			else {
-				billable.releaseUnsubmitted("stream completed without a billable attempt");
-				if (idem != null)
-					idem.complete(true, null);
+				boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+						"stream completed without a billable attempt");
+				completeStreamIdempotency(idem, billable, billable.finished() ? billable.terminalKnown() : released);
 			}
 			return true;
 		}
@@ -1222,22 +1522,31 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 				// not a failure and must not append a spurious error event.
 				BillableAttempt finalAttempt = lastAttempt[0];
 				if (finalAttempt != null) {
-					finalAttempt.markSubmitted(null);
-					billStreamUsage(billable, finalAttempt, kind, parsed, context);
-					if (idem != null)
-						idem.complete(true, billable.billingCallId());
+					boolean known;
+					try {
+						known = billStreamUsage(billable, finalAttempt, kind, parsed, context);
+					}
+					catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+						known = false;
+					}
+					completeStreamIdempotency(idem, billable, known);
 				}
 				else {
-					billable.releaseUnsubmitted("stream completed without a billable attempt");
-					if (idem != null)
-						idem.complete(true, null);
+					boolean released = BillableCall.attemptReleaseUnsubmitted(billable,
+							"stream completed without a billable attempt");
+					completeStreamIdempotency(idem, billable,
+							billable.finished() ? billable.terminalKnown() : released);
 				}
 				return true;
 			}
-			boolean known = billOnStreamFailure(billable, lastAttempt[0], sink, kind, parsed, context,
-					"stream failed: " + e.getMessage());
-			if (idem != null)
-				idem.complete(known, billable.billingCallId());
+			boolean known;
+			try {
+				known = billOnStreamFailure(billable, kind, parsed, context, "stream failed: " + e.getMessage());
+			}
+			catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+				known = false;
+			}
+			completeStreamIdempotency(idem, billable, known);
 			int status = e instanceof ForwardingPolicy.DeadlineExceededException ? 504 : 502;
 			return handleFailure(response, sink, EngineReasons.upstream(e), status, kind, prepared);
 		}
@@ -1250,58 +1559,29 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 		}
 	}
 
-	/** 统一结算：计量器提取 → 金额结算；证据未知挂账（complete 内部处理）。 */
 	private void billWithExtract(BillableCall billable, BillableAttempt attempt, ProtocolKind kind,
 			ParsedRequest parsed, UsageEvidence evidence) {
-		if (!billable.enabled() || billable.finished()) {
-			return;
-		}
-		if (billingMeter == null) {
-			attempt.complete(evidence, BillableCall.OUTCOME_SETTLED);
-			return;
-		}
-		io.github.leohou0430.llmgw.billing.MeteredQuantity actual = billingMeter.extract(billable.frozenPrice(),
-				evidence, Math.max(1, parsed.units()), billingMeter.unitFor(kind.wireName()));
-		if (actual.quality() == io.github.leohou0430.llmgw.billing.MeteredQuantity.Quality.UNKNOWN) {
-			attempt.complete(UsageEvidence.unknown(), BillableCall.OUTCOME_SETTLED);
-		}
-		else {
-			attempt.completeNano(actual.nano(), BillableCall.OUTCOME_SETTLED);
-		}
+		CallLifecycle.completeMeasured(billable, billingMeter, attempt, kind, parsed, evidence);
 	}
 
 	/**
 	 * 流式终态推进：上游已发过 usage 帧 → 按已知量结算（取消也收已知部分）； 已提交但用量未知 → 挂账待核验；从未提交 → 撤回预留。终态幂等。
 	 * @return true = 结果已知（结算或撤回）；false = 结果未知（挂账，幂等 终态以 unknown 收口，不自动重发）
 	 */
-	private boolean billOnStreamFailure(BillableCall billable, BillableAttempt attempt, StreamSink sink,
-			ProtocolKind kind, ParsedRequest parsed, GatewayContext context, String reason) {
-		if (!billable.enabled()) {
-			return true;
-		}
-		if (sink.chunkSent || sink.disconnected) {
-			if (attempt == null) {
-				// 防御：有数据送达却没有可用的 attempt 句柄，保守撤回（终态幂等）。
-				billable.releaseUnsubmitted(reason);
-				return true;
-			}
-			if (context.reportedPromptTokensRaw() >= 0 && context.reportedCompletionTokensRaw() >= 0) {
-				billWithExtract(billable, attempt, kind, parsed,
-						UsageEvidence.known(context.reportedPromptTokensRaw(), context.reportedCompletionTokensRaw()));
-				return true;
-			}
-			attempt.markUnknown(reason);
-			return false;
-		}
-		billable.releaseUnsubmitted(reason);
-		return true;
+	private boolean billOnStreamFailure(BillableCall billable, ProtocolKind kind, ParsedRequest parsed,
+			GatewayContext context, String reason) {
+		return CallLifecycle.finishStream(billable, billingMeter, kind, parsed, context, false, reason);
 	}
 
-	/** 正常终止的流式结算：SSE accounting 已记录权威用量。 */
-	private void billStreamUsage(BillableCall billable, BillableAttempt attempt, ProtocolKind kind,
+	private boolean billStreamUsage(BillableCall billable, BillableAttempt attempt, ProtocolKind kind,
 			ParsedRequest parsed, GatewayContext context) {
-		billWithExtract(billable, attempt, kind, parsed,
-				UsageEvidence.known(Math.max(0, context.promptTokens()), Math.max(0, context.completionTokens())));
+		return CallLifecycle.finishStream(billable, billingMeter, kind, parsed, context, true, "stream completed");
+	}
+
+	private static void completeStreamIdempotency(IdempotencyGate idem, BillableCall billable, boolean known) {
+		if (idem != null) {
+			idem.complete(billable.finished() ? billable.terminalKnown() : known, billable.billingCallId());
+		}
 	}
 
 	/** Shared terminal handling for thrown errors and silent truncation (default 502). */
@@ -1367,7 +1647,7 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			throw new IllegalStateException(EngineReasons.NO_UPSTREAM_ROUTE);
 		}
 		ForwardingPolicy.Attempt attempt = plan.get(from);
-		sleepBefore(attempt, extraDelayMs);
+		sleepBefore(extraDelayMs, budget, from + 1);
 		// §9.2.4: no attempt may start on an exhausted budget — an explainable
 		// 504 instead of a per-attempt timeout multiplied by the plan length.
 		budget.checkBeforeAttempt(from + 1);
@@ -1382,28 +1662,26 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 					ForwardingPolicy.effectiveDelayMs(plan, from, next, open), prepared, billable, lastAttempt, budget);
 			return;
 		}
-		BillableAttempt attemptHandle = beginBillableAttempt(billable, attempt.route().id(), lastAttempt);
-		context.incrementAttemptCount();
+		BillableAttempt attemptHandle = beginBillableAttempt(billable, attempt.route().id(), lastAttempt, context);
+
 		try {
-			context.markUpstreamStart();
+
 			UpstreamRequest request = prepared == null
 					? EngineRoutes.request(withStreamUsageInjection(rawJson, parsed, attempt.route()), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass)
 					: EngineRoutes.convertedRequest(prepared.upstreamJson(), prepared.upstreamPath(), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass);
+			if (attemptHandle != null) {
+				attemptHandle.markSubmitted(null);
+			}
 			provider.streamRawBlocking(request, sink);
 			breaker.recordSuccess(attempt.route());
 			// §9.2.2 对账契约：记录实际服务的上游模型（targetModel 重写后）——
 			// 与计费句柄无关（billing 关闭时同样记录）。
-			context.setServedModel(EngineRoutes.servedModel(attempt.route(), parsed.model()));
-			if (attemptHandle != null) {
-				// §9.2.4：上游已提交——本 attempt 成为 call 的最终结算 attempt。
-				attemptHandle.markSubmitted(null);
-				billable.selectFinalAttempt(attemptHandle.attemptId());
-				context.setFinalAttemptId(attemptHandle.attemptId());
-			}
+			CallLifecycle.selectFinalAttempt(billable, attemptHandle, attempt.route(), context);
 		}
 		catch (RuntimeException e) {
+			CallLifecycle.failedAttempt(attemptHandle, e);
 			// A failed client write says nothing about upstream health; retrying only
 			// wastes work.
 			if (sink.disconnected)
@@ -1429,7 +1707,7 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 		}
 	}
 
-	private record Completed(String body, Route route) {
+	private record Completed(byte[] body, Route route) {
 	}
 
 	/**
@@ -1452,7 +1730,7 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			throw new IllegalStateException(EngineReasons.NO_UPSTREAM_ROUTE);
 		}
 		ForwardingPolicy.Attempt attempt = plan.get(from);
-		sleepBefore(attempt, extraDelayMs);
+		sleepBefore(extraDelayMs, budget, from + 1);
 		// §9.2.4: no attempt may start on an exhausted budget.
 		budget.checkBeforeAttempt(from + 1);
 		if (!breaker.allow(attempt.route())) {
@@ -1464,28 +1742,27 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			return completeWithPlan(plan, next, rawJson, parsed, timeout, context, pass, egress,
 					ForwardingPolicy.effectiveDelayMs(plan, from, next, open), prepared, billable, lastAttempt, budget);
 		}
-		BillableAttempt attemptHandle = beginBillableAttempt(billable, attempt.route().id(), lastAttempt);
-		context.incrementAttemptCount();
+		BillableAttempt attemptHandle = beginBillableAttempt(billable, attempt.route().id(), lastAttempt, context);
+
 		try {
-			context.markUpstreamStart();
+
 			UpstreamRequest request = prepared == null
 					? EngineRoutes.request(withStreamUsageInjection(rawJson, parsed, attempt.route()), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass)
 					: EngineRoutes.convertedRequest(prepared.upstreamJson(), prepared.upstreamPath(), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass);
-			String body = provider.completeRaw(request, egress);
+			if (attemptHandle != null) {
+				attemptHandle.markSubmitted(null);
+			}
+			byte[] body = provider.completeRawBytes(request, egress);
 			breaker.recordSuccess(attempt.route());
 			// §9.2.2 对账契约：记录实际服务的上游模型（targetModel 重写后）——
 			// 与计费句柄无关（billing 关闭时同样记录）。
-			context.setServedModel(EngineRoutes.servedModel(attempt.route(), parsed.model()));
-			if (attemptHandle != null) {
-				attemptHandle.markSubmitted(null);
-				billable.selectFinalAttempt(attemptHandle.attemptId());
-				context.setFinalAttemptId(attemptHandle.attemptId());
-			}
+			CallLifecycle.selectFinalAttempt(billable, attemptHandle, attempt.route(), context);
 			return new Completed(body, attempt.route());
 		}
 		catch (RuntimeException e) {
+			CallLifecycle.failedAttempt(attemptHandle, e);
 			breaker.recordFailure(attempt.route());
 			int next = ForwardingPolicy.nextViable(plan, from, e);
 			if (next < 0) {
@@ -1496,11 +1773,11 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 		}
 	}
 
-	private static void sleepBefore(ForwardingPolicy.Attempt attempt, long extraDelayMs) {
-		long total = attempt.delayBeforeMs() + Math.max(0, extraDelayMs);
-		if (total > 0) {
+	private static void sleepBefore(long delayMs, ForwardingPolicy.AttemptBudget budget, int nextOrdinal) {
+		budget.checkDelayBeforeAttempt(delayMs, nextOrdinal);
+		if (delayMs > 0) {
 			try {
-				Thread.sleep(total);
+				Thread.sleep(delayMs);
 			}
 			catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
@@ -1577,12 +1854,12 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 	}
 
 	/**
-	 * §9.2.4: one billing attempt per REAL upstream try; billing-disabled calls skip the
-	 * handle but still count the attempt through the caller.
+	 * §9.2.4: one attempt handle per REAL upstream try, including billing-disabled calls
+	 * whose submission state still drives idempotency.
 	 */
 	private static BillableAttempt beginBillableAttempt(BillableCall billable, String routeId,
-			BillableAttempt[] lastAttempt) {
-		BillableAttempt handle = billable.enabled() ? billable.beginAttempt(routeId, "") : null;
+			BillableAttempt[] lastAttempt, GatewayContext context) {
+		BillableAttempt handle = CallLifecycle.beginAttempt(billable, routeId, context);
 		lastAttempt[0] = handle;
 		return handle;
 	}
@@ -1598,8 +1875,10 @@ public class VirtualThreadGatewayController implements AutoCloseable {
 			return BillingInput.tokenCallBounded(kind.wireName(), Math.max(1, parsed.estimatedTokens()),
 					bound.getAsLong());
 		}
+		boolean audio = kind == ProtocolKind.SPEECH || kind == ProtocolKind.TRANSCRIPTIONS;
 		return new BillingInput(kind.wireName(), Math.max(1, parsed.estimatedTokens()), 1024,
-				Math.max(1, parsed.units()), rawJson.length());
+				audio ? parsed.units() : Math.max(1, parsed.units()),
+				kind == ProtocolKind.SPEECH ? 0 : rawJson.length());
 	}
 
 	/** Metered-by-token protocols subject to the strict output bound. */

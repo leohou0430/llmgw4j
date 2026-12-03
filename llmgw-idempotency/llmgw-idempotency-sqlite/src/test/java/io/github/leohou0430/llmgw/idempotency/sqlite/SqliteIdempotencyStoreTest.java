@@ -53,6 +53,21 @@ class SqliteIdempotencyStoreTest {
 	}
 
 	@Test
+	void abortReleasesOnlyTheMatchingInflightClaim() throws Exception {
+		var store = store(directory.resolve("i-abort.db"));
+		var first = store.begin("p1", "key-1", "digest-A", 60_000, 1_000);
+		store.abort("p1", "key-1", "digest-A", "idt-forged");
+		assertEquals(IdempotencyStore.Status.EXISTING_INFLIGHT,
+				store.begin("p1", "key-1", "digest-A", 60_000, 2_000).status());
+		store.abort("p1", "key-1", "digest-A", first.beginToken());
+		var retry = store.begin("p1", "key-1", "digest-A", 60_000, 3_000);
+		assertEquals(IdempotencyStore.Status.FRESH, retry.status());
+		store.abort("p1", "key-1", "digest-A", first.beginToken());
+		assertEquals(IdempotencyStore.Status.EXISTING_INFLIGHT,
+				store.begin("p1", "key-1", "digest-A", 60_000, 4_000).status());
+	}
+
+	@Test
 	void observerWithoutTokenCannotComplete() throws Exception {
 		var store = store(directory.resolve("i2.db"));
 		store.begin("p1", "key-1", "digest-A", 60_000, 1_000);
@@ -167,6 +182,22 @@ class SqliteIdempotencyStoreTest {
 		var store = store(directory.resolve("i11.db"));
 		assertThrows(IllegalArgumentException.class, () -> store.begin("", "k", "d", 1_000, 1));
 		assertThrows(IllegalArgumentException.class, () -> store.begin("p1", "k", "d", 0, 1));
+	}
+
+	@Test
+	void restartTurnsInterruptedInflightIntoUnknownWithoutAllowingReplay() throws Exception {
+		Path file = directory.resolve("i-interrupted.db");
+		var interrupted = store(file);
+		var begin = interrupted.begin("p1", "key-1", "digest-A", 60_000, 1_000);
+
+		var restarted = store(file);
+		var recovered = restarted.begin("p1", "key-1", "digest-A", 60_000, 2_000);
+		assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN, recovered.status());
+		assertNull(recovered.beginToken());
+		restarted.complete("p1", "key-1", "digest-A", begin.beginToken(), "late-call", "late-req", true, 3_000);
+		assertNull(restarted.begin("p1", "key-1", "digest-A", 60_000, 4_000).billingCallId());
+		assertEquals(IdempotencyStore.Status.MISMATCH,
+				restarted.begin("p1", "key-1", "digest-B", 60_000, 5_000).status());
 	}
 
 	@Test

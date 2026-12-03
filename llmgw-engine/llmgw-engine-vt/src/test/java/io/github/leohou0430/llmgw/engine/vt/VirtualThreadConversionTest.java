@@ -20,7 +20,11 @@ import io.github.leohou0430.llmgw.core.upstream.CircuitBreaker;
 import io.github.leohou0430.llmgw.core.upstream.HeaderListener;
 import io.github.leohou0430.llmgw.core.upstream.HeaderPolicy;
 import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
+import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
+import io.github.leohou0430.llmgw.recording.RecordingHandle;
+import io.github.leohou0430.llmgw.recording.RecordingStart;
+import io.github.leohou0430.llmgw.recording.RecordingStore;
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.ServletOutputStream;
@@ -43,6 +47,7 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Flow;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -72,6 +77,40 @@ class VirtualThreadConversionTest {
 	static final String ENTRY_DELTA = "data: {\"id\":\"e\",\"object\":\"chat.completion.chunk\","
 			+ "\"choices\":[{\"index\":0,\"delta\":{\"content\":\"hi\"}}]}";
 	static final String UPSTREAM_DELTA = "data: {\"choices\":[{\"delta\":{\"content\":\"hello\"}}]}\n";
+
+	@Test
+	void recordingResponseUsesServerCallIdAndKeepsClientRequestIdAsCorrelation() throws Exception {
+		var started = new AtomicReference<RecordingStart>();
+		var harness = new Harness(CHAT_BODY, null, Map.of(EngineHeaders.REQUEST_ID, "client-request"));
+		harness.controller.recordingStore(recordingStore("rec-server", started));
+		harness.upstream.nonStreamBody = UPSTREAM_BODY;
+		harness.dispatch();
+		assertEquals("rec-server", harness.responseHeaders.get(EngineHeaders.CALL_ID));
+		assertEquals("client-request", started.get().requestId());
+	}
+
+	@Test
+	void mixedCaseAuthorizationAndRequestIdAreUsedForChat() throws Exception {
+		var harness = new Harness(CHAT_BODY, null,
+				Map.of("aUtHoRiZaTiOn", "Bearer mixed-case", "x-ReQuEsT-iD", "mixed-chat-request"));
+		harness.upstream.nonStreamBody = UPSTREAM_BODY;
+		harness.dispatch();
+		assertEquals(200, harness.status[0]);
+		assertEquals("Bearer mixed-case", harness.chain.lastToken);
+		assertEquals("mixed-chat-request", harness.responseHeaders.get(EngineHeaders.REQUEST_ID));
+	}
+
+	@Test
+	void mixedCaseAuthorizationAndRequestIdAreUsedForGemini() throws Exception {
+		var fake = new FakeConversion(true);
+		fake.prepareFailure = new CapabilityException(CapabilityException.INVALID_VALUE, 400, "model", "bad");
+		var harness = new Harness("{\"contents\":[{\"parts\":[{\"text\":\"hi\"}]}]}", fake,
+				Map.of("AUTHORIZATION", "Bearer mixed-gemini", "X-REQUEST-ID", "mixed-gemini-request"));
+		harness.controller.handleGeminiGenerate(CALLER_MODEL, harness.request, harness.response);
+		assertEquals(400, harness.status[0]);
+		assertEquals("Bearer mixed-gemini", harness.chain.lastToken);
+		assertEquals("mixed-gemini-request", harness.responseHeaders.get(EngineHeaders.REQUEST_ID));
+	}
 
 	@Test
 	void nonStreamConversionSendsThePreparedPayloadAndReturnsTheEntryBody() throws Exception {
@@ -238,6 +277,18 @@ class VirtualThreadConversionTest {
 		assertEquals(UPSTREAM_BODY, harness.body.toString(StandardCharsets.UTF_8));
 		assertEquals(0, fake.prepareCalls.get());
 		assertTrue(harness.upstream.last().rawJson().contains("deepseek-chat"));
+	}
+
+	@Test
+	void mixedCaseNoCacheHeaderBypassesLookupAndCacheWrite() throws Exception {
+		var harness = new Harness(CHAT_BODY, null, Map.of("X-lLmGw-No-CaChE", "1"));
+		harness.chain.cacheHit = Optional.of(ENTRY_BODY);
+		harness.upstream.nonStreamBody = UPSTREAM_BODY;
+		harness.dispatch();
+		assertEquals(200, harness.status[0]);
+		assertEquals(UPSTREAM_BODY, harness.body.toString(StandardCharsets.UTF_8));
+		assertEquals(1, harness.upstream.requests.size());
+		assertTrue(harness.chain.cached.isEmpty());
 	}
 
 	@Test
@@ -508,7 +559,10 @@ class VirtualThreadConversionTest {
 
 		volatile Optional<String> cacheHit = Optional.empty();
 
+		volatile String lastToken;
+
 		public GatewayDecision enter(String token, ParsedRequest request, Route target) {
+			lastToken = token;
 			return GatewayDecision.allow("tenant", request, target).withScope("tenant", "tenant");
 		}
 
@@ -530,9 +584,36 @@ class VirtualThreadConversionTest {
 
 	}
 
+	private static RecordingStore recordingStore(String callId, AtomicReference<RecordingStart> started) {
+		return (RecordingStore) Proxy.newProxyInstance(VirtualThreadConversionTest.class.getClassLoader(),
+				new Class<?>[] { RecordingStore.class }, (proxy, method, args) -> switch (method.getName()) {
+					case "open" -> {
+						started.set((RecordingStart) args[0]);
+						yield new RecordingHandle() {
+							public String callId() {
+								return callId;
+							}
+
+							public void append(io.github.leohou0430.llmgw.recording.RecordedEvent event) {
+							}
+
+							public void finish(io.github.leohou0430.llmgw.recording.RecordingOutcome outcome) {
+							}
+
+							public void close() {
+							}
+						};
+					}
+					case "find", "read" -> Optional.empty();
+					default -> throw new UnsupportedOperationException(method.getName());
+				});
+	}
+
 	static final class Harness {
 
 		final int[] status = { 0 };
+
+		final Map<String, String> responseHeaders = new LinkedHashMap<>();
 
 		final ByteArrayOutputStream body = new ByteArrayOutputStream();
 
@@ -560,7 +641,10 @@ class VirtualThreadConversionTest {
 			Map<String, String> headers = new LinkedHashMap<>();
 			headers.put("Authorization", "Bearer test-token");
 			headers.put("Content-Type", "application/json");
-			headers.putAll(extraHeaders);
+			extraHeaders.forEach((name, value) -> {
+				headers.keySet().removeIf(existing -> existing.equalsIgnoreCase(name));
+				headers.put(name, value);
+			});
 
 			var servletIn = new ServletInputStream() {
 				final ByteArrayInputStream in = new ByteArrayInputStream(bytes);
@@ -607,6 +691,10 @@ class VirtualThreadConversionTest {
 							yield null;
 						}
 						case "getStatus" -> status[0];
+						case "setHeader" -> {
+							responseHeaders.put((String) args[0], (String) args[1]);
+							yield null;
+						}
 						case "getOutputStream" -> servletOut;
 						case "isCommitted" -> false;
 						default -> defaultValue(method.getReturnType());

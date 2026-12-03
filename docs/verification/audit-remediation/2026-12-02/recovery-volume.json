@@ -1,0 +1,6 @@
+{
+  "workspace_st_dev": 16777220,
+  "backup_st_dev": 16777234,
+  "backup_path": "/tmp/llmgw-remediation-20261201/recovery-domain",
+  "domain": "independent logical APFS disk image; same physical host"
+}

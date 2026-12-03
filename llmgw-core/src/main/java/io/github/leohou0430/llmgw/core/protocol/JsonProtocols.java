@@ -43,8 +43,8 @@ public final class JsonProtocols {
 			}
 		}
 		String extracted = text.toString();
-		return new ParsedRequest(rawJson, kind, model, false, extracted, ProtocolCodec.estimateTokens(extracted), 1,
-				null);
+		return new ParsedRequest(rawJson, kind, model, false, extracted, ProtocolCodec.estimateTokens(extracted),
+				kind == ProtocolKind.SPEECH ? 0 : 1, null);
 	}
 
 	private static void collectArrayStrings(JsonParser p, StringBuilder text) {

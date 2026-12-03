@@ -1,14 +1,25 @@
 package io.github.leohou0430.llmgw.engine.webflux;
 
+import io.github.leohou0430.llmgw.conversion.DegradationGrant;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
 import io.github.leohou0430.llmgw.core.governance.*;
 import io.github.leohou0430.llmgw.core.protocol.*;
 import io.github.leohou0430.llmgw.core.routing.*;
 import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
+import io.github.leohou0430.llmgw.recording.RecordedEvent;
+import io.github.leohou0430.llmgw.recording.RecordingEntry;
+import io.github.leohou0430.llmgw.recording.RecordingHandle;
+import io.github.leohou0430.llmgw.recording.RecordingOutcome;
+import io.github.leohou0430.llmgw.recording.RecordingOwner;
+import io.github.leohou0430.llmgw.recording.RecordingStart;
+import io.github.leohou0430.llmgw.recording.RecordingStore;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufAllocator;
 import org.junit.jupiter.api.Test;
+import org.reactivestreams.Subscription;
+import reactor.core.Disposable;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.buffer.DataBuffer;
@@ -21,16 +32,26 @@ import org.springframework.mock.http.server.reactive.MockServerHttpRequest;
 import org.springframework.mock.http.server.reactive.MockServerHttpResponse;
 import org.springframework.web.reactive.config.WebFluxConfigurationSupport;
 import org.springframework.web.server.adapter.WebHttpHandlerBuilder;
+import reactor.core.publisher.BaseSubscriber;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import reactor.core.publisher.Sinks;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -67,6 +88,45 @@ class FilesStreamingUploadTest {
 			b[i] = (byte) (i % 251);
 		}
 		return b;
+	}
+
+	@Test
+	void cancellingDuringMultipartScanClosesSourceAndRemovesSpool() throws Exception {
+		try (var fixture = new Fixture(4 << 20, null, false)) {
+			var alloc = new NettyDataBufferFactory(ByteBufAllocator.DEFAULT);
+			Sinks.Many<DataBuffer> body = Sinks.many().unicast().onBackpressureBuffer();
+			var cancelled = new CountDownLatch(1);
+			byte[] partial = ("--" + B + "\r\n"
+					+ "Content-Disposition: form-data; name=\"file\"; filename=\"a.bin\"\r\n\r\npartial")
+				.getBytes(StandardCharsets.UTF_8);
+			assertEquals(Sinks.EmitResult.OK, body.tryEmitNext(alloc.wrap(partial)));
+			Flux<DataBuffer> source = body.asFlux().doOnCancel(cancelled::countDown);
+			var request = MockServerHttpRequest.post("/v1/files")
+				.header("Authorization", "Bearer test-token")
+				.header("Content-Type", "multipart/form-data; boundary=" + B)
+				.body(source);
+			var response = new MockServerHttpResponse();
+			Disposable subscription = fixture.handler.handle(request, response).subscribe();
+			try {
+				awaitSpoolState(fixture, true);
+				subscription.dispose();
+				assertTrue(cancelled.await(5, TimeUnit.SECONDS), "cancel must close the client body source");
+				awaitSpoolState(fixture, false);
+				assertEquals(0, fixture.provider.rawCalls.get(), "an incomplete upload must not reach upstream");
+			}
+			finally {
+				body.tryEmitComplete();
+				subscription.dispose();
+			}
+		}
+	}
+
+	private static void awaitSpoolState(Fixture fixture, boolean expected) throws Exception {
+		long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+		while (fixture.hasSpoolFiles() != expected && System.nanoTime() < deadline) {
+			Thread.sleep(10);
+		}
+		assertEquals(expected, fixture.hasSpoolFiles(), "unexpected spool state");
 	}
 
 	@Test
@@ -109,11 +169,15 @@ class FilesStreamingUploadTest {
 	}
 
 	@Test
-	void upstreamErrorIs502() {
+	void upstreamErrorIs502() throws Exception {
 		try (var fixture = new Fixture(4 << 20, null, true)) {
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
 			var response = fixture.post(multipart(pattern(10)), "multipart/form-data; boundary=" + B);
 			assertEquals(HttpStatus.BAD_GATEWAY, response.getStatusCode());
 			assertTrue(response.getBodyAsString().block(Duration.ofSeconds(5)).contains("error"));
+			assertTrue(recording.closed.await(5, TimeUnit.SECONDS), "file recording closes after upstream failure");
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
 		}
 	}
 
@@ -124,6 +188,104 @@ class FilesStreamingUploadTest {
 			assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
 			assertEquals(0, fixture.provider.rawCalls.get());
 		}
+	}
+
+	@Test
+	void synchronousGovernanceFailureStillReleasesTheUploadSpool() throws Exception {
+		var failure = new IllegalStateException("governance unavailable");
+		try (var fixture = new Fixture(4 << 20, null, false, Map.of(), failure)) {
+			fixture.post(multipart(pattern(1024)), "multipart/form-data; boundary=" + B);
+			awaitSpoolState(fixture, false);
+			assertEquals(0, fixture.provider.rawCalls.get());
+		}
+	}
+
+	@Test
+	void filesUploadStripsDegradationGrantEvenWhenTheCustomPolicyPassesIt() {
+		try (var fixture = new Fixture(4 << 20, null, false, Map.of(DegradationGrant.HEADER, "thinking.display_raw"),
+				null)) {
+			var response = fixture.post(multipart(pattern(1024)), "multipart/form-data; boundary=" + B,
+					Map.of(DegradationGrant.HEADER, "thinking.display_raw"));
+
+			assertEquals(HttpStatus.OK, response.getStatusCode());
+			assertTrue(
+					fixture.provider.lastRequest.passHeaders()
+						.keySet()
+						.stream()
+						.noneMatch(name -> name.equalsIgnoreCase(DegradationGrant.HEADER)),
+					"the gateway-only degradation grant must never reach a FILES upstream");
+		}
+	}
+
+	@Test
+	void successfulFileUploadRecordsCompleteAfterResponseWrite() throws Exception {
+		try (var fixture = new Fixture(4 << 20, null, false)) {
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+
+			var response = fixture.post(multipart(pattern(16)), "multipart/form-data; boundary=" + B);
+
+			assertEquals(HttpStatus.OK, response.getStatusCode());
+			assertTrue(recording.closed.await(5, TimeUnit.SECONDS), "file recording closes after response completion");
+			assertEquals("files-call-1", response.getHeaders().getFirst(EngineHeaders.CALL_ID));
+			assertEquals(1, recording.starts.size());
+			assertEquals("files", recording.starts.getFirst().kind());
+			assertEquals("tenant", recording.starts.getFirst().tenantId());
+			assertEquals(List.of(RecordingOutcome.COMPLETE), recording.outcomes);
+			assertTrue(
+					recording.events.stream().anyMatch(event -> event.direction() == RecordedEvent.Direction.REQUEST));
+			assertTrue(
+					recording.events.stream().anyMatch(event -> event.direction() == RecordedEvent.Direction.RESPONSE));
+		}
+	}
+
+	@Test
+	void failedFileResponseWriteRecordsIncomplete() throws Exception {
+		try (var fixture = new Fixture(4 << 20, null, false)) {
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+			var response = failingResponse();
+			var request = MockServerHttpRequest.post("/v1/files")
+				.header("Authorization", "Bearer test-token")
+				.header("Content-Type", "multipart/form-data; boundary=" + B)
+				.body(Mono.just(response.bufferFactory().wrap(multipart(pattern(16)))));
+
+			assertThrows(RuntimeException.class,
+					() -> fixture.handler.handle(request, response).block(Duration.ofSeconds(10)));
+
+			assertTrue(recording.closed.await(5, TimeUnit.SECONDS), "file recording closes after write failure");
+			assertEquals(1, fixture.provider.rawCalls.get());
+			assertEquals(1, recording.starts.size());
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
+		}
+	}
+
+	private static MockServerHttpResponse failingResponse() {
+		var response = new MockServerHttpResponse();
+		response.setWriteHandler(body -> Mono.create(sink -> body.subscribe(new BaseSubscriber<DataBuffer>() {
+			@Override
+			protected void hookOnSubscribe(Subscription subscription) {
+				sink.onCancel(subscription::cancel);
+				subscription.request(1);
+			}
+
+			@Override
+			protected void hookOnNext(DataBuffer buffer) {
+				DataBufferUtils.release(buffer);
+				sink.error(new IOException("client closed during upload response write"));
+			}
+
+			@Override
+			protected void hookOnComplete() {
+				sink.success();
+			}
+
+			@Override
+			protected void hookOnError(Throwable error) {
+				sink.error(error);
+			}
+		})));
+		return response;
 	}
 
 	/**
@@ -166,6 +328,74 @@ class FilesStreamingUploadTest {
 		}
 	}
 
+	static final class RecordingStoreStub implements RecordingStore {
+
+		final List<RecordingStart> starts = new CopyOnWriteArrayList<>();
+
+		final List<RecordedEvent> events = new CopyOnWriteArrayList<>();
+
+		final List<RecordingOutcome> outcomes = new CopyOnWriteArrayList<>();
+
+		final CountDownLatch closed = new CountDownLatch(1);
+
+		@Override
+		public RecordingHandle open(RecordingStart start) {
+			starts.add(start);
+			return new RecordingHandle() {
+				private final AtomicBoolean terminal = new AtomicBoolean();
+
+				@Override
+				public String callId() {
+					return "files-call-" + starts.size();
+				}
+
+				@Override
+				public void append(RecordedEvent event) {
+					events.add(event);
+				}
+
+				@Override
+				public void finish(RecordingOutcome outcome) {
+					if (terminal.compareAndSet(false, true)) {
+						outcomes.add(outcome);
+					}
+				}
+
+				@Override
+				public void close() {
+					finish(RecordingOutcome.INCOMPLETE);
+					closed.countDown();
+				}
+			};
+		}
+
+		@Override
+		public Optional<RecordingEntry> find(String callId) {
+			return Optional.empty();
+		}
+
+		@Override
+		public Optional<RecordingOwner> owner(String callId) {
+			return Optional.empty();
+		}
+
+		@Override
+		public Optional<String> read(String callId) {
+			return Optional.empty();
+		}
+
+		@Override
+		public boolean healthy() {
+			return true;
+		}
+
+		@Override
+		public int purgeExpired() {
+			return 0;
+		}
+
+	}
+
 	/**
 	 * Captures the forwarded body by draining the cold ByteStream on the calling thread.
 	 */
@@ -176,6 +406,8 @@ class FilesStreamingUploadTest {
 		volatile byte[] capturedBody = new byte[0];
 
 		volatile long capturedLength;
+
+		volatile UpstreamRequest lastRequest;
 
 		final AtomicInteger chunks = new AtomicInteger();
 
@@ -213,6 +445,7 @@ class FilesStreamingUploadTest {
 		@Override
 		public byte[] fetchRaw(UpstreamRequest req) {
 			rawCalls.incrementAndGet();
+			lastRequest = req;
 			capturedLength = req.bodyLength();
 			ByteArrayOutputStream out = new ByteArrayOutputStream();
 			CountDownLatch done = new CountDownLatch(1);
@@ -273,8 +506,18 @@ class FilesStreamingUploadTest {
 
 		final HttpHandler handler;
 
+		final WebfluxGatewayController controller;
+
+		final Path spoolRoot;
+
 		Fixture(long maxRequestBytes, GatewayDecision decision, boolean failUpstream) {
+			this(maxRequestBytes, decision, failUpstream, Map.of(), null);
+		}
+
+		Fixture(long maxRequestBytes, GatewayDecision decision, boolean failUpstream, Map<String, String> policyHeaders,
+				RuntimeException governanceFailure) {
 			provider = new CapturingProvider(failUpstream);
+			spoolRoot = Path.of(System.getProperty("java.io.tmpdir"), "llmgw-files-upload-" + UUID.randomUUID());
 			var properties = new GatewayProperties();
 			properties.setMaxConcurrentRequests(10);
 			properties.setMaxRequestBytes(maxRequestBytes);
@@ -302,6 +545,9 @@ class FilesStreamingUploadTest {
 			};
 			var chain = new GovernanceChain() {
 				public GatewayDecision enter(String token, ParsedRequest request, Route target) {
+					if (governanceFailure != null) {
+						throw governanceFailure;
+					}
 					return decision != null ? decision : GatewayDecision.allow("tenant", request, target);
 				}
 
@@ -321,7 +567,7 @@ class FilesStreamingUploadTest {
 			};
 			var headers = new HeaderPolicy() {
 				public Map<String, String> toUpstream(ProtocolKind kind, Map<String, String> values) {
-					return Map.of();
+					return policyHeaders;
 				}
 
 				public List<String> toClient(Map<String, List<String>> values) {
@@ -329,17 +575,32 @@ class FilesStreamingUploadTest {
 				}
 			};
 			context.getEnvironment().setActiveProfiles("webflux");
+			context.getEnvironment()
+				.getPropertySources()
+				.addFirst(new org.springframework.core.env.MapPropertySource("files-upload-spool",
+						Map.of("llmgw.spool-directory", spoolRoot.toString())));
 			context.registerBean(GatewayProperties.class, () -> properties);
 			context.register(WebConfig.class, WebfluxEngineConfiguration.class);
-			context.registerBean(WebfluxGatewayController.class, () -> new WebfluxGatewayController(chain, router,
-					provider, CircuitBreaker.noop(), properties, headers, tasks));
+			controller = new WebfluxGatewayController(chain, router, provider, CircuitBreaker.noop(), properties,
+					headers, tasks);
+			context.registerBean(WebfluxGatewayController.class, () -> controller);
 			context.refresh();
 			handler = WebHttpHandlerBuilder.applicationContext(context).build();
 		}
 
 		MockServerHttpResponse post(byte[] body, String contentType) {
+			return post(body, contentType, Map.of());
+		}
+
+		MockServerHttpResponse post(byte[] body, String contentType, Map<String, String> headers) {
 			var alloc = new NettyDataBufferFactory(ByteBufAllocator.DEFAULT);
-			return post(Flux.just(alloc.wrap(body)), contentType);
+			var request = MockServerHttpRequest.post("/v1/files")
+				.header("Authorization", "Bearer test-token")
+				.header("Content-Type", contentType);
+			headers.forEach(request::header);
+			var response = new MockServerHttpResponse();
+			handler.handle(request.body(Flux.just(alloc.wrap(body))), response).block(Duration.ofSeconds(10));
+			return response;
 		}
 
 		MockServerHttpResponse post(Flux<DataBuffer> body, String contentType) {
@@ -353,8 +614,36 @@ class FilesStreamingUploadTest {
 			return response;
 		}
 
+		boolean hasSpoolFiles() throws IOException {
+			Path spools = spoolRoot.resolve("webflux");
+			if (!Files.exists(spools)) {
+				return false;
+			}
+			try (var paths = Files.walk(spools)) {
+				return paths.filter(Files::isRegularFile)
+					.anyMatch(path -> !path.getFileName().toString().equals(".owner.lock"));
+			}
+			catch (UncheckedIOException error) {
+				if (error.getCause() instanceof NoSuchFileException) {
+					return false;
+				}
+				throw error;
+			}
+		}
+
 		public void close() {
 			context.close();
+			if (!Files.exists(spoolRoot)) {
+				return;
+			}
+			try (var paths = Files.walk(spoolRoot)) {
+				for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+					Files.deleteIfExists(path);
+				}
+			}
+			catch (IOException ignored) {
+				// Best-effort test cleanup; assertions run before fixture close.
+			}
 		}
 
 	}

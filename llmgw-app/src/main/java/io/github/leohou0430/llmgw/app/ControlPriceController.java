@@ -5,17 +5,15 @@ import io.github.leohou0430.llmgw.billing.PriceBook;
 import io.github.leohou0430.llmgw.billing.sqlite.SqlitePriceBook;
 import io.github.leohou0430.llmgw.identity.Action;
 import io.github.leohou0430.llmgw.identity.Account;
-import io.github.leohou0430.llmgw.identity.Role;
-import io.github.leohou0430.llmgw.identity.Subject;
 import io.github.leohou0430.llmgw.identity.Target;
 import io.github.leohou0430.llmgw.identity.local.RequestAuthorizer;
-import io.github.leohou0430.llmgw.identity.local.RbacAuthorizationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -38,8 +36,6 @@ public class ControlPriceController {
 
 	private final AuditLog audit;
 
-	private final RbacAuthorizationService rbac = new RbacAuthorizationService();
-
 	public ControlPriceController(org.springframework.beans.factory.ObjectProvider<PriceBook> pricesProvider,
 			RequestAuthorizer authorizer, AuditLog audit) {
 		// price book 缺席（demo）时端点返回 501，绝不阻断启动。
@@ -60,27 +56,17 @@ public class ControlPriceController {
 		return ControlAccess.account(authorizer, sid);
 	}
 
-	private void requirePublish(Account account, String model) {
-		if (account.role() != Role.PLATFORM_ADMIN) {
-			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "price publishing is platform-admin only");
-		}
-		audit.record(account.id(), "", "", "PRICE_PUBLISH", "model=" + model);
-	}
-
-	private void requireRead(Account account, String tenantId, String projectId) {
-		if (!rbac
-			.decide(new Subject(account.role(), account.scope()), Action.BILLING_READ, new Target(tenantId, projectId))
-			.allowed()) {
-			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "price read not allowed for this role/scope");
-		}
+	private void requireRead(String sid, String tenantId, String projectId) {
+		ControlAccess.require(authorizer, sid, null, false, Action.BILLING_READ, new Target(tenantId, projectId));
 	}
 
 	/** 发布新版本：seed 即新版本（版本簿单调递增），0 = 该单位未定价。 */
 	@PostMapping("/{model}")
 	public Map<String, Object> publish(@PathVariable("model") String model, @RequestBody Map<String, Object> body,
-			@CookieValue(name = "llmgw_sid", required = false) String sid) {
+			@CookieValue(name = "llmgw_sid", required = false) String sid,
+			@RequestHeader(name = "X-CSRF-Token", required = false) String csrf) {
 		var account = account(sid);
-		requirePublish(account, model);
+		ControlAccess.require(authorizer, sid, csrf, true, Action.PRICE_PUBLISH, new Target("", ""));
 		if (!(pricesOr501() instanceof SqlitePriceBook book)) {
 			throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
 					"price publishing requires the sqlite price book");
@@ -90,7 +76,8 @@ public class ControlPriceController {
 		long image = Long.parseLong(String.valueOf(body.getOrDefault("nanoPerImage", "0")));
 		long task = Long.parseLong(String.valueOf(body.getOrDefault("nanoPerTask", "0")));
 		long second = Long.parseLong(String.valueOf(body.getOrDefault("nanoPerSecond", "0")));
-		Price published = book.seed(model, in, out, image, task, second);
+		Price published = audit.change(account.id(), "", "", "PRICE_PUBLISH", "model=" + model,
+				() -> book.seed(model, in, out, image, task, second));
 		Map<String, Object> outMap = new LinkedHashMap<>();
 		outMap.put("model", published.model());
 		outMap.put("version", published.version());
@@ -106,7 +93,7 @@ public class ControlPriceController {
 	public List<Map<String, Object>> versions(@PathVariable("model") String model,
 			@CookieValue(name = "llmgw_sid", required = false) String sid) {
 		var account = account(sid);
-		requireRead(account, account.scope().tenantId(), account.scope().projectId());
+		requireRead(sid, account.scope().tenantId(), account.scope().projectId());
 		return pricesOr501().all().stream().filter(p -> p.model().equals(model)).map(p -> {
 			Map<String, Object> out = new LinkedHashMap<>();
 			out.put("version", p.version());

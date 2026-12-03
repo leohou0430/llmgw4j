@@ -1,0 +1,7 @@
+{
+  "owned_native_processes_remaining": [],
+  "backup_volume_detached": true,
+  "owned_sparse_image_removed": true,
+  "workspace_jar_restored": "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-app/target/llmgw-app-0.5.0.jar",
+  "workspace_jar_sha256": "30a046d751b6ce28256ef9898353217e61078e909850e3386ded81f902630950"
+}

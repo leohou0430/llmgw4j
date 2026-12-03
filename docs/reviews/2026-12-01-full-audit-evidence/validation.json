@@ -1,0 +1,102 @@
+{
+  "head": "a6d7265814fb7c7469e06bdfe3afcbec631e3405",
+  "artifact_sha256": "540f66c99341643ca5342340edbd5218bc789e4f60bb7dfe37c8a2887bcd22ab",
+  "default": {
+    "command": "mvn -B verify",
+    "tests": 1451,
+    "skipped": 26,
+    "result": "SUCCESS"
+  },
+  "redis_only": {
+    "command": "mvn -B -Predis clean verify",
+    "tests": 1451,
+    "skipped": 0,
+    "result": "SUCCESS"
+  },
+  "combined": {
+    "command": "mvn -B -Predis,jtokkit,otel clean verify",
+    "tests": 1451,
+    "skipped": 0,
+    "result": "SUCCESS"
+  },
+  "smoke_results": [
+    {
+      "script": "smoke-v13-extensions.sh",
+      "exit": 0
+    },
+    {
+      "script": "smoke-v13-hardening.sh",
+      "exit": 0
+    },
+    {
+      "script": "smoke-tenant-isolation.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-admin-auth.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-jwt-auth.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-control-plane.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-mcp.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-gemini.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-sse-line-limit.py",
+      "exit": 0
+    },
+    {
+      "script": "smoke-stream-errors.sh",
+      "exit": 2
+    },
+    {
+      "script": "smoke-billing.py",
+      "exit": 0
+    }
+  ],
+  "stream_error_rerun": {
+    "pass": 67,
+    "fail": 0,
+    "exit": 0,
+    "ports": [
+      55783,
+      55784,
+      55785
+    ],
+    "reason": "initial preflight refused because default BAD_URL had listener"
+  },
+  "python": {
+    "native_boundaries": 6,
+    "control_recovery": 12,
+    "acceptance_fixtures": 77,
+    "benchmark_parser": 8
+  },
+  "module_layout": {
+    "pass": 219,
+    "fail": 0
+  },
+  "source_inventory_drift": 0,
+  "not_run": [
+    "native rebuild",
+    "paid live provider",
+    "full project Docker image",
+    "cross-device restore",
+    "24h soak",
+    "competitor throughput comparison"
+  ]
+}

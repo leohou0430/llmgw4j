@@ -30,6 +30,14 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 
 	public SqliteIdempotencyStore(DatabaseContext database) {
 		this.database = database;
+		// 单进程存储初始化时，崩溃遗留的在途调用只能保守进入待对账，不能继续等待或重放。
+		inTx(conn -> {
+			try (var update = conn.prepareStatement("UPDATE idempotency_record SET state='" + STATE_UNKNOWN
+					+ "' WHERE state='" + STATE_INFLIGHT + "'")) {
+				update.executeUpdate();
+			}
+			return null;
+		});
 	}
 
 	@Override
@@ -97,6 +105,27 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 				update.setString(6, requestDigest);
 				update.setString(7, beginToken);
 				update.executeUpdate();
+			}
+			return null;
+		});
+	}
+
+	@Override
+	public void abort(String scopeKey, String idempotencyKey, String requestDigest, String beginToken) {
+		requireText(scopeKey, "scopeKey");
+		requireText(idempotencyKey, "idempotencyKey");
+		requireText(requestDigest, "requestDigest");
+		if (beginToken == null || beginToken.isBlank()) {
+			return;
+		}
+		inTx(conn -> {
+			try (var delete = conn.prepareStatement("DELETE FROM idempotency_record WHERE scope_key=? AND idem_key=?"
+					+ " AND state='" + STATE_INFLIGHT + "' AND digest=? AND token=?")) {
+				delete.setString(1, scopeKey);
+				delete.setString(2, idempotencyKey);
+				delete.setString(3, requestDigest);
+				delete.setString(4, beginToken);
+				delete.executeUpdate();
 			}
 			return null;
 		});

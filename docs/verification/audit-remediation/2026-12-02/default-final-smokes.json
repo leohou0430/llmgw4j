@@ -1,0 +1,158 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/default-final.jar",
+  "sha256": "81671a3da9531fc7da8c135ea831f01ef971fb4201532700a9d60c78099fb005",
+  "native": false,
+  "engine": null,
+  "commands": [
+    {
+      "script": "smoke-retry-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-retry-deadline.py"
+      ],
+      "exit_code": 0,
+      "seconds": 22.171,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-retry-deadline.py.log",
+      "ports": {
+        "PORT": "54520",
+        "MOCK_PORT": "54521",
+        "BAD_URL": "http://127.0.0.1:54522/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-heartbeat-deadline.py"
+      ],
+      "exit_code": 0,
+      "seconds": 20.039,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-heartbeat-deadline.py.log",
+      "ports": {
+        "PORT": "54973",
+        "MOCK_PORT": "54974",
+        "BAD_URL": "http://127.0.0.1:54975/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-sse-line-limit.py",
+      "command": [
+        "python3",
+        "bin/smoke-sse-line-limit.py"
+      ],
+      "exit_code": 0,
+      "seconds": 15.289,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-sse-line-limit.py.log",
+      "ports": {
+        "PORT": "55644",
+        "MOCK_PORT": "55645",
+        "BAD_URL": "http://127.0.0.1:55646/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-mcp.py",
+      "command": [
+        "python3",
+        "bin/smoke-mcp.py"
+      ],
+      "exit_code": 0,
+      "seconds": 17.673,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-mcp.py.log",
+      "ports": {
+        "PORT": "55912",
+        "MOCK_PORT": "55913",
+        "BAD_URL": "http://127.0.0.1:55914/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-control-plane.py",
+      "command": [
+        "python3",
+        "bin/smoke-control-plane.py"
+      ],
+      "exit_code": 0,
+      "seconds": 58.838,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-control-plane.py.log",
+      "ports": {
+        "PORT": "56224",
+        "MOCK_PORT": "56225",
+        "BAD_URL": "http://127.0.0.1:56226/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-jwt-auth.py",
+      "command": [
+        "python3",
+        "bin/smoke-jwt-auth.py"
+      ],
+      "exit_code": 0,
+      "seconds": 19.14,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-jwt-auth.py.log",
+      "ports": {
+        "PORT": "57557",
+        "MOCK_PORT": "57558",
+        "BAD_URL": "http://127.0.0.1:57559/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-gemini.py",
+      "command": [
+        "python3",
+        "bin/smoke-gemini.py"
+      ],
+      "exit_code": 0,
+      "seconds": 18.448,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-gemini.py.log",
+      "ports": {
+        "PORT": "57985",
+        "MOCK_PORT": "57986",
+        "BAD_URL": "http://127.0.0.1:57987/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing.py",
+      "command": [
+        "python3",
+        "bin/smoke-billing.py"
+      ],
+      "exit_code": 0,
+      "seconds": 23.38,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-billing.py.log",
+      "ports": {
+        "PORT": "58182",
+        "MOCK_PORT": "58183",
+        "BAD_URL": "http://127.0.0.1:58184/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-tenant-isolation.py",
+      "command": [
+        "python3",
+        "bin/smoke-tenant-isolation.py"
+      ],
+      "exit_code": 0,
+      "seconds": 21.812,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-tenant-isolation.py.log",
+      "ports": {
+        "PORT": "58482",
+        "MOCK_PORT": "58483",
+        "BAD_URL": "http://127.0.0.1:58484/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-admin-auth.py",
+      "command": [
+        "python3",
+        "bin/smoke-admin-auth.py"
+      ],
+      "exit_code": 0,
+      "seconds": 82.35,
+      "log": "/tmp/llmgw-remediation-20261201/default-final-smoke-admin-auth.py.log",
+      "ports": {
+        "PORT": "58913",
+        "MOCK_PORT": "58914",
+        "BAD_URL": "http://127.0.0.1:58915/mock/v1"
+      }
+    }
+  ]
+}

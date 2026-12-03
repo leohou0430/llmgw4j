@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "/tmp/llmgw-remediation-20261201/locked-mvn.py",
+    "-B",
+    "-pl",
+    "llmgw-app",
+    "-am",
+    "clean",
+    "-Pnative",
+    "-DskipTests",
+    "-Dllmgw.native.profile=vt",
+    "-Dllmgw.native.image=llmgw-vt",
+    "package"
+  ],
+  "exit_code": 0,
+  "seconds": 566.689,
+  "engine": "vt",
+  "source_unchanged_during_build": true,
+  "changed_source_files": [],
+  "artifact": "/tmp/llmgw-remediation-20261201/llmgw-vt-final",
+  "sha256": "9304339a07ee8fe69e56b22c70f8d07183e2cad73a34747fc7d8a4681f004423"
+}

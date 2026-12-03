@@ -4,6 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.function.Consumer;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferFactory;
 import org.springframework.core.io.buffer.DataBufferUtils;
@@ -18,10 +19,10 @@ final class SseResponseBuffers {
 	private SseResponseBuffers() {
 	}
 
-	static Flux<DataBuffer> encode(Flux<String> lines, DataBufferFactory factory) {
-		return lines.concatMapIterable(line -> {
+	static Flux<DataBuffer> encode(Flux<String> lines, DataBufferFactory factory, Consumer<String> lineWritten) {
+		return lines.concatMap(line -> {
 			byte[] bytes = line.getBytes(StandardCharsets.UTF_8);
-			return (Iterable<DataBuffer>) () -> new Iterator<>() {
+			Iterable<DataBuffer> parts = () -> new Iterator<>() {
 				private int offset;
 
 				public boolean hasNext() {
@@ -37,6 +38,13 @@ final class SseResponseBuffers {
 					return part;
 				}
 			};
+			int chunkCount = (bytes.length + 8191) / 8192;
+			int[] emitted = { 0 };
+			return Flux.fromIterable(parts).doOnNext(part -> {
+				if (++emitted[0] == chunkCount) {
+					lineWritten.accept(line);
+				}
+			});
 		}, 1).doOnDiscard(DataBuffer.class, DataBufferUtils::release);
 	}
 

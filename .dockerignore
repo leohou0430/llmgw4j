@@ -1,10 +1,14 @@
-target/
+**/target/
 bin/native/
 data/
 .git/
 .codegraph/
 .idea/
 tools/
+!tools/acceptance/
+!tools/acceptance/stage1/
+!tools/acceptance/stage1/fixtures/
+!tools/acceptance/stage1/fixtures/**
 **/__pycache__/
 .github/
 docs/

@@ -90,6 +90,7 @@ public final class Migrations {
 		all.addAll(BillingMigrationsHolder.V10);
 		all.addAll(IdempotencyMigrationsHolder.V12);
 		all.addAll(ApprovalMigrationsHolder.V13);
+		all.add(new TokenUsageMigration());
 		return List.copyOf(all);
 	}
 

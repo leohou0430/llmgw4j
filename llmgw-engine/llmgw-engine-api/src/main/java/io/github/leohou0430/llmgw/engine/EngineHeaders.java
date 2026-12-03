@@ -7,6 +7,12 @@ public final class EngineHeaders {
 
 	public static final String REQUEST_ID = "X-Request-Id";
 
+	/**
+	 * Server-generated recording identifier; X-Request-Id remains caller-controlled
+	 * correlation.
+	 */
+	public static final String CALL_ID = "X-LLMGW-Call-Id";
+
 	public static final String OVERHEAD_MS = "X-LLMGW-Overhead-Ms";
 
 	public static final String UPSTREAM_MS = "X-LLMGW-Upstream-Ms";

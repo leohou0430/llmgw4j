@@ -2,7 +2,6 @@ package io.github.leohou0430.llmgw.engine.webflux;
 
 import io.github.leohou0430.llmgw.billing.BillingInput;
 import io.github.leohou0430.llmgw.billing.BillingMeter;
-import io.github.leohou0430.llmgw.billing.MeteredQuantity;
 import io.github.leohou0430.llmgw.billing.MissingPriceException;
 import io.github.leohou0430.llmgw.billing.PriceBook;
 import io.github.leohou0430.llmgw.billing.StrictBoundRequiredException;
@@ -37,6 +36,8 @@ import io.github.leohou0430.llmgw.conversion.DegradationGrant;
 import io.github.leohou0430.llmgw.conversion.PreparedConversion;
 import io.github.leohou0430.llmgw.conversion.StreamTranscoder;
 import io.github.leohou0430.llmgw.conversion.UpstreamException;
+import io.github.leohou0430.llmgw.engine.BillableCall;
+import io.github.leohou0430.llmgw.engine.CallLifecycle;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
 import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.engine.EngineProfiles;
@@ -287,7 +288,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 	/** JSON in, BINARY out: same byte-faithful path as video content. */
 	@PostMapping("/v1/audio/speech")
 	public Mono<Void> handleSpeech(ServerHttpRequest request, ServerHttpResponse response) {
-		return handleBinaryKind(ProtocolKind.SPEECH, "audio/mpeg", request, response);
+		return handleKind(ProtocolKind.SPEECH, request, response);
 	}
 
 	@GetMapping("/v1/videos/{id}")
@@ -399,58 +400,6 @@ public class WebfluxGatewayController implements AutoCloseable {
 					e -> writeError(response, GatewayDecision.deny(413, EngineReasons.REQUEST_TOO_LARGE)));
 	}
 
-	/**
-	 * W4.3 binary-response kind (speech): full governance, then a byte-for-byte
-	 * pass-through. The bytes never round-trip a String. JSON errors before the first
-	 * byte keep the standard gateway error contract.
-	 */
-	private Mono<Void> handleBinaryKind(ProtocolKind kind, String contentType, ServerHttpRequest request,
-			ServerHttpResponse response) {
-		long arrived = System.nanoTime();
-		long max = Math.max(1, properties.getMaxRequestBytes());
-		Map<String, String> clientHeaders = firstValues(request.getHeaders());
-		return DataBufferUtils.join(request.getBody(), (int) Math.min(max, Integer.MAX_VALUE)).map(buffer -> {
-			String raw = buffer.toString(StandardCharsets.UTF_8);
-			DataBufferUtils.release(buffer);
-			return raw;
-		}).defaultIfEmpty("{}").publishOn(reactor.core.scheduler.Schedulers.boundedElastic()).flatMap(rawJson -> {
-			String requestId = GatewayPipeline.requestId(request.getHeaders().getFirst(EngineHeaders.REQUEST_ID));
-			response.getHeaders().set(EngineHeaders.REQUEST_ID, requestId);
-			GatewayDecision decision = GatewayPipeline.enter(chain, router, kind,
-					request.getHeaders().getFirst("Authorization"), rawJson);
-			if (!decision.allowed()) {
-				return writeError(response, decision);
-			}
-			GatewayContext context = GatewayPipeline.context(decision, requestId, arrived);
-			Route route = decision.route();
-			Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
-			AtomicBoolean settled = new AtomicBoolean(false);
-			return Mono.defer(() -> {
-				if (!breaker.allow(route)) {
-					return Mono.<byte[]>error(new CircuitOpenException(route.id()));
-				}
-				context.markUpstreamStart();
-				return Mono.fromFuture(() -> provider.fetchRawAsync(EngineRoutes.postBytes(rawJson, decision.parsed(),
-						route, properties.getUpstream().getTimeoutMs(), pass)));
-			}).doOnSuccess(body -> breaker.recordSuccess(route)).doOnError(e -> {
-				if (!(e instanceof CircuitOpenException)) {
-					breaker.recordFailure(route);
-				}
-			}).flatMap(body -> {
-				context.markUpstreamEnd();
-				response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
-				response.setStatusCode(HttpStatus.OK);
-				response.getHeaders().setContentType(MediaType.parseMediaType(contentType));
-				return response.writeWith(Mono.just(response.bufferFactory().wrap(body)));
-			}).onErrorResume(e -> {
-				finishOnce(context, settled, false);
-				return writeError(response, errorDecision(e));
-			}).doFinally(signal -> finishOnce(context, settled, signal == SignalType.ON_COMPLETE));
-		})
-			.onErrorResume(DataBufferLimitException.class,
-					e -> writeError(response, GatewayDecision.deny(413, EngineReasons.REQUEST_TOO_LARGE)));
-	}
-
 	private Mono<Void> dispatch(ProtocolKind kind, String rawJson, String auth, Map<String, String> clientHeaders,
 			ServerHttpResponse response, String incomingRequestId, long arrivedNanos) {
 		return dispatch(kind, false, null, rawJson, auth, clientHeaders, response, incomingRequestId, arrivedNanos);
@@ -528,365 +477,561 @@ public class WebfluxGatewayController implements AutoCloseable {
 					strictBilling);
 		}
 		catch (MissingPriceException missing) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			return writeError(response, GatewayDecision.deny(402, missing.getMessage()));
 		}
 		catch (StrictBoundRequiredException strict) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			return writeError(response,
 					GatewayDecision.deny(400, "strict_budget_requires_output_bound: " + strict.getMessage()));
 		}
+		catch (ArithmeticException overflow) {
+			if (idem != null) {
+				idem.abort();
+			}
+			GatewayPipeline.finish(chain, context, false);
+			return writeError(response,
+					GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
+		}
 		if (billable == null) {
+			if (idem != null) {
+				idem.abort();
+			}
 			GatewayPipeline.finish(chain, context, false);
 			return writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
 		}
 		context.setBillingCallId(billable.billingCallId());
 		// Task-5 事件旁路：请求正文消毒记录；终态由响应路径推进，doFinally 兜底 INCOMPLETE。
-		io.github.leohou0430.llmgw.recording.RecordingHandle record = recordingStore == null ? null
-				: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
-						decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
-		if (record != null) {
-			record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
-				.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST, rawJson));
-		}
-		Route route = decision.route();
-		int timeout = properties.getUpstream().getTimeoutMs();
-		ForwardingPolicy.RetryConfig retry = retryConfig;
-		Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
-		HeaderListener egress = egressListener(response);
 		AtomicBoolean settled = new AtomicBoolean(false);
-		// Chapter-9 §9.2.4 跨 attempt 截止时间：配置的 total-deadline-ms 与客户端
-		// X-LLMGW-Deadline（绝对 epoch-ms）取较早者。解析失败或已过期的客户端头
-		// 被忽略记 0——不可信的头部永远不能成为立即击杀开关。每个 attempt 的
-		// 超时被截断到剩余预算；预算耗尽以可解释的 504 停止计划。
-		ForwardingPolicy.AttemptBudget budget = ForwardingPolicy.AttemptBudget.of(
-				properties.getUpstream().getTotalDeadlineMs(),
-				parseDeadlineEpochMs(firstValueIgnoreCase(clientHeaders, EngineHeaders.DEADLINE)),
-				System.currentTimeMillis(), arrivedNanos);
+		io.github.leohou0430.llmgw.recording.RecordingHandle opened = null;
+		final io.github.leohou0430.llmgw.recording.RecordingHandle record;
+		try {
+			opened = recordingStore == null ? null
+					: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
+			if (opened != null) {
+				response.getHeaders().set(EngineHeaders.CALL_ID, opened.callId());
+				opened.append(io.github.leohou0430.llmgw.recording.RecordedEvent
+					.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST, rawJson));
+			}
+			record = opened;
+		}
+		catch (RuntimeException failure) {
+			try {
+				boolean released = io.github.leohou0430.llmgw.engine.BillableCall.attemptReleaseUnsubmitted(billable,
+						"recording initialization failed before upstream commit");
+				if (idem != null) {
+					if (released) {
+						idem.abort();
+					}
+					else {
+						idem.complete(false, billable.billingCallId());
+					}
+				}
+				finishOnce(context, settled, false);
+				return writeError(response, errorDecision(failure));
+			}
+			finally {
+				if (opened != null) {
+					opened.close();
+				}
+			}
+		}
 		// Chapter-9 §9.2.4：每个真实上游尝试一个独立计费 attempt；holder 记录
 		// 最后一个句柄，供终态兜底与结算（异步链在订阅时写入）。
 		AtomicReference<io.github.leohou0430.llmgw.engine.BillableAttempt> lastAttempt = new AtomicReference<>();
+		PreparedConversion conversionHandle = null;
+		try {
+			Route route = decision.route();
+			int timeout = properties.getUpstream().getTimeoutMs();
+			ForwardingPolicy.RetryConfig retry = retryConfig;
+			Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
+			HeaderListener egress = egressListener(response);
+			// Chapter-9 §9.2.4 跨 attempt 截止时间：配置的 total-deadline-ms 与客户端
+			// X-LLMGW-Deadline（绝对 epoch-ms）取较早者。解析失败或已过期的客户端头
+			// 被忽略记 0——不可信的头部永远不能成为立即击杀开关。每个 attempt 的
+			// 超时被截断到剩余预算；预算耗尽以可解释的 504 停止计划。
+			ForwardingPolicy.AttemptBudget budget = ForwardingPolicy.AttemptBudget.of(
+					properties.getUpstream().getTotalDeadlineMs(),
+					parseDeadlineEpochMs(firstValueIgnoreCase(clientHeaders, EngineHeaders.DEADLINE)),
+					System.currentTimeMillis(), arrivedNanos);
+			// T1.12 protocol conversion: prepare BEFORE any upstream request is built, so
+			// a
+			// capability
+			// violation fails pre-header with the entry error shape instead of touching
+			// the
+			// upstream.
+			PreparedConversion prepared = null;
+			if (conversion != null && conversion.applies(route)) {
+				try {
+					// Stage-1 degenerate mapping: tenantId = projectId =
+					// decision.keyId().
+					// The chain guarantees non-blank tenant/project in production and
+					// monetary-billing modes; keyId is only the demo-profile fallback.
+					DegradationGrant grant = DegradationGrant.parse(degradationGrantValue(clientHeaders));
+					prepared = conversion.prepare(parsed, route,
+							decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), grant);
+				}
+				catch (CapabilityException | UpstreamException error) {
+					boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+						.attemptReleaseUnsubmitted(billable, "conversion rejected before upstream");
+					if (idem != null) {
+						if (released) {
+							idem.abort();
+						}
+						else {
+							idem.complete(false, billable.billingCallId());
+						}
+					}
+					GatewayPipeline.finish(chain, context, false);
+					return writeConversionError(response, kind, error);
+				}
+			}
+			conversionHandle = prepared;
+			final PreparedConversion activeConversion = conversionHandle;
+			// Matrix §11 security invariant: the degradation grant is gateway-only; strip
+			// it
+			// from the
+			// upstream pass headers unconditionally, regardless of the configured
+			// whitelist.
+			final Map<String, String> upstreamPass = withoutDegradation(pass);
 
-		// T1.12 protocol conversion: prepare BEFORE any upstream request is built, so a
-		// capability
-		// violation fails pre-header with the entry error shape instead of touching the
-		// upstream.
-		PreparedConversion prepared = null;
-		if (conversion != null && conversion.applies(route)) {
-			try {
-				// Stage-1 degenerate mapping: tenantId = projectId = decision.keyId().
-				// The chain guarantees non-blank tenant/project in production and
-				// monetary-billing modes; keyId is only the demo-profile fallback.
-				DegradationGrant grant = DegradationGrant.parse(degradationGrantValue(clientHeaders));
-				prepared = conversion.prepare(parsed, route,
-						decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), grant);
-			}
-			catch (CapabilityException | UpstreamException error) {
-				GatewayPipeline.finish(chain, context, false);
-				return writeConversionError(response, kind, error);
-			}
-		}
-		final PreparedConversion conversionHandle = prepared;
-		// Matrix §11 security invariant: the degradation grant is gateway-only; strip it
-		// from the
-		// upstream pass headers unconditionally, regardless of the configured whitelist.
-		final Map<String, String> upstreamPass = withoutDegradation(pass);
-
-		if (!parsed.stream()) {
-			// B8: explicit per-request cache bypass header (also skips the put).
-			boolean cacheBypass = "1".equals(clientHeaders.get("x-llmgw-no-cache"));
-			Optional<String> cached = cacheBypass ? Optional.empty() : chain.lookupCache(decision.keyId(), parsed);
-			Mono<String> bodyMono;
-			AtomicReference<Route> winner = new AtomicReference<>(route);
-			if (cached.isPresent()) {
-				// Tokens are accounted once, in the shared flatMap below.
-				// Adding them here as well double-billed cache hits.
-				context.markCached();
-				bodyMono = Mono.just(cached.get());
-				// 缓存命中没有上游成本：撤回金额预留（终态后重复撤回是 no-op）。
-				billable.releaseUnsubmitted("cache hit");
-				if (idem != null)
-					idem.complete(true, null);
-			}
-			else {
-				bodyMono = completeAttempts(EngineRoutes.forwardPlan(router, route, retry, parsed), 0, rawJson, parsed,
-						timeout, context, winner, upstreamPass, egress, conversionHandle, billable, lastAttempt, budget)
-					.map(Completed::body);
-			}
-			return bodyMono.flatMap(body -> {
-				context.markUpstreamEnd();
-				// T1.12: transcode the upstream body into the ENTRY body BEFORE
-				// accounting,
-				// cache, taskId binding and the write. A cache HIT is already
-				// entry-shaped
-				// (it was stored post-transcode), so it is never re-transcoded.
-				String entryBody = body;
-				if (conversionHandle != null && cached.isEmpty()) {
+			if (!parsed.stream()) {
+				// B8: explicit per-request cache bypass header (also skips the put).
+				boolean cacheBypass = "1".equals(clientHeaders.get("x-llmgw-no-cache"));
+				Optional<String> cached = cacheBypass || kind == ProtocolKind.SPEECH ? Optional.empty()
+						: chain.lookupCache(decision.keyId(), parsed);
+				Mono<byte[]> bodyMono;
+				AtomicBoolean successResponse = new AtomicBoolean();
+				AtomicReference<Route> winner = new AtomicReference<>(route);
+				if (cached.isPresent()) {
+					// Tokens are accounted once, in the shared flatMap below.
+					// Adding them here as well double-billed cache hits.
+					context.markCached();
+					bodyMono = Mono.just(cached.get().getBytes(StandardCharsets.UTF_8));
+					// 缓存命中没有上游成本：撤回金额预留（终态后重复撤回是 no-op）。
 					try {
-						entryBody = conversionHandle.transcodeResponse(body);
-					}
-					catch (CapabilityException | UpstreamException error) {
-						throw new ConversionFailure(error);
-					}
-				}
-				// Single parse: token count AND cacheability come from
-				// the same tree. The body previously went through
-				// readTree twice more (tokens + cache check).
-				JsonNode root = ProtocolCodec.tryParse(entryBody);
-				JsonNode authoritativeUsage = root.path("usage");
-				if (authoritativeUsage.isMissingNode())
-					authoritativeUsage = root.path("response").path("usage");
-				// Gemini names its authoritative frame usageMetadata
-				// (candidatesTokenCount);
-				// OpenAI-shaped kinds report "usage". Both are evidence of known usage.
-				boolean usageKnown = (!authoritativeUsage.isMissingNode() && authoritativeUsage.isObject()
-						&& authoritativeUsage.size() > 0)
-						|| (kind == ProtocolKind.GEMINI && !root.path("usageMetadata").isMissingNode()
-								&& root.path("usageMetadata").isObject() && root.path("usageMetadata").size() > 0);
-				if (authoritativeUsage.has("prompt_tokens") || authoritativeUsage.has("input_tokens")) {
-					context.setPromptTokens(
-							authoritativeUsage.has("prompt_tokens") ? authoritativeUsage.path("prompt_tokens").asInt()
-									: authoritativeUsage.path("input_tokens").asInt());
-				}
-				context.setCompletionTokensIfAbsent(ProtocolCodec.completionTokensFromResponse(kind, root));
-				if (cached.isEmpty() && !cacheBypass) {
-					chain.cache(decision.keyId(), parsed, entryBody, ProtocolCodec.isCacheableResponse(kind, root));
-					// A video job lives on the upstream that created it:
-					// pin the task id (async-job protocols only) to the
-					// route that served the create.
-				}
-				String taskId = cached.isEmpty() ? Protocols.of(kind).taskId(root) : "";
-				if (!taskId.isEmpty()) {
-					context.setTaskId(taskId);
-					taskRoutes.bind(decision.keyId(), kind.wireName(), taskId, winner.get().id());
-					if (requestResources != null)
-						requestResources.created(decision.keyId(), kind, winner.get(), entryBody);
-				}
-				// ADR-0007 结算：上游真实调用按权威 usage 帧经计量器入账
-				// （终态 CAS 仅一次；证据缺席不记零，挂账待核验）。§9.2.4：
-				// 结算使用链内最终成功 attempt 的句柄（markSubmitted/selectFinal
-				// 已在 completeAttempts 内完成）；holder 为空则撤回预留。
-				if (cached.isEmpty()) {
-					io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
-					if (finalAttempt != null) {
-						billWithExtract(billable, finalAttempt, kind, parsed,
-								usageKnown ? UsageEvidence.known(Math.max(0, context.promptTokens()),
-										Math.max(0, context.completionTokens())) : UsageEvidence.unknown());
-						// 幂等终态：已知用量=known；证据缺席（挂账）=unknown 不自动重发。
+						billable.releaseUnsubmitted("cache hit");
 						if (idem != null)
-							idem.complete(usageKnown, billable.billingCallId());
+							idem.complete(billable.terminalKnown(), billable.billingCallId());
 					}
-					else {
-						billable.releaseUnsubmitted("upstream finished without a billable attempt");
+					catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
 						if (idem != null)
-							idem.complete(true, null);
+							idem.complete(false, billable.billingCallId());
+						throw terminalFailure;
 					}
 				}
-				if (record != null) {
-					record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
-						.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE, entryBody));
-					record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+				else {
+					bodyMono = completeAttempts(EngineRoutes.forwardPlan(router, route, retry, parsed), 0, rawJson,
+							parsed, timeout, context, winner, upstreamPass, egress, activeConversion, billable,
+							lastAttempt, budget)
+						.map(Completed::body);
 				}
-				return writeJson(response, entryBody, context);
-			}).onErrorResume(e -> {
-				finishOnce(context, settled, false);
-				io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
-				if (e instanceof CircuitOpenException) {
-					billable.releaseUnsubmitted("circuit open before upstream commit");
-					if (idem != null)
-						idem.complete(true, null);
-				}
-				else if (e instanceof ForwardingPolicy.DeadlineExceededException) {
-					// §9.2.4：预算在真正发起上游尝试前耗尽——证实未提交，
-					// 撤回预留并以可解释的 504 停止计划。
-					billable.releaseUnsubmitted(e.getMessage());
-					if (idem != null)
-						idem.complete(true, null);
-				}
-				else if (billable.enabled() && !billable.finished() && finalAttempt != null) {
-					// 提交状态未知：保守挂账待核验（宁挂账不漏收）。
-					// §9.2.4：兜底用最后一个 attempt 的句柄；前序未提交
-					// attempt 不推进终态，直接被下一 attempt 取代。
-					finalAttempt.markUnknown("upstream failure, submit state unknown: " + e.getMessage());
-					if (idem != null)
-						idem.complete(false, billable.billingCallId());
-				}
-				if (e instanceof ConversionFailure failure) {
-					return writeConversionError(response, kind, failure.error());
-				}
-				return writeError(response, errorDecision(e));
-			})
-				// doFinally also sees CANCEL, which produces NO terminal
-				// signal. Without it a client disconnect silently skipped
-				// billing/audit and leaked the quota reservation.
-				.doFinally(signal -> {
-					finishOnce(context, settled, signal == SignalType.ON_COMPLETE);
-					// CANCEL 时请求可能已发出：挂账保守处理（终态已推进则 no-op）。
-					io.github.leohou0430.llmgw.engine.BillableAttempt cancelled = lastAttempt.get();
-					if (signal == SignalType.CANCEL && billable.enabled() && !billable.finished()
-							&& cancelled != null) {
-						cancelled.markUnknown("client cancelled after admission");
+				return bodyMono.publishOn(reactor.core.scheduler.Schedulers.boundedElastic()).flatMap(responseBytes -> {
+					context.markUpstreamEnd();
+					if (kind == ProtocolKind.SPEECH) {
+						io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
+						if (finalAttempt != null) {
+							try {
+								billWithExtract(billable, finalAttempt, kind, parsed, UsageEvidence.unknown());
+								if (idem != null)
+									idem.complete(
+											!billable.enabled() || (billable.finished() && billable.terminalKnown()),
+											billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+						else {
+							try {
+								billable.releaseUnsubmitted("speech finished without a billable attempt");
+								if (idem != null)
+									idem.complete(billable.terminalKnown(), billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+						context.markUpstreamEnd();
+						response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
+						response.setStatusCode(HttpStatus.OK);
+						response.getHeaders().setContentType(MediaType.parseMediaType("audio/mpeg"));
+						if (record != null) {
+							record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+									io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
+									"{\"bytes\":" + responseBytes.length + "}"));
+						}
+						successResponse.set(true);
+						return response.writeWith(Mono.just(response.bufferFactory().wrap(responseBytes)));
+					}
+					String entryBody = new String(responseBytes, StandardCharsets.UTF_8);
+					if (activeConversion != null && cached.isEmpty()) {
+						try {
+							entryBody = activeConversion.transcodeResponse(entryBody);
+						}
+						catch (CapabilityException | UpstreamException error) {
+							throw new ConversionFailure(error);
+						}
+					}
+					// Single parse: token count AND cacheability come from
+					// the same tree. The body previously went through
+					// readTree twice more (tokens + cache check).
+					JsonNode root = ProtocolCodec.tryParse(entryBody);
+					JsonNode authoritativeUsage = root.path("usage");
+					if (authoritativeUsage.isMissingNode())
+						authoritativeUsage = root.path("response").path("usage");
+					// Gemini names its authoritative frame usageMetadata
+					// (candidatesTokenCount);
+					// OpenAI-shaped kinds report "usage". Both are evidence of known
+					// usage.
+					boolean usageKnown = (!authoritativeUsage.isMissingNode() && authoritativeUsage.isObject()
+							&& authoritativeUsage.size() > 0)
+							|| (kind == ProtocolKind.GEMINI && !root.path("usageMetadata").isMissingNode()
+									&& root.path("usageMetadata").isObject() && root.path("usageMetadata").size() > 0);
+					if (authoritativeUsage.has("prompt_tokens") || authoritativeUsage.has("input_tokens")) {
+						context.setPromptTokens(authoritativeUsage.has("prompt_tokens")
+								? authoritativeUsage.path("prompt_tokens").asInt()
+								: authoritativeUsage.path("input_tokens").asInt());
+					}
+					context.setCompletionTokensIfAbsent(ProtocolCodec.completionTokensFromResponse(kind, root));
+					if (cached.isEmpty() && !cacheBypass) {
+						chain.cache(decision.keyId(), parsed, entryBody, ProtocolCodec.isCacheableResponse(kind, root));
+						// A video job lives on the upstream that created it:
+						// pin the task id (async-job protocols only) to the
+						// route that served the create.
+					}
+					String taskId = cached.isEmpty() ? Protocols.of(kind).taskId(root) : "";
+					if (!taskId.isEmpty()) {
+						context.setTaskId(taskId);
+						taskRoutes.bind(decision.keyId(), kind.wireName(), taskId, winner.get().id());
+						if (requestResources != null)
+							requestResources.created(decision.keyId(), kind, winner.get(), entryBody);
+					}
+					// ADR-0007 结算：上游真实调用按权威 usage 帧经计量器入账
+					// （终态 CAS 仅一次；证据缺席不记零，挂账待核验）。§9.2.4：
+					// 结算使用链内最终成功 attempt 的句柄（markSubmitted/selectFinal
+					// 已在 completeAttempts 内完成）；holder 为空则撤回预留。
+					if (cached.isEmpty()) {
+						io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
+						if (finalAttempt != null) {
+							try {
+								billWithExtract(billable, finalAttempt, kind, parsed,
+										usageKnown
+												? UsageEvidence.known(Math.max(0, context.promptTokens()),
+														Math.max(0, context.completionTokens()))
+												: UsageEvidence.unknown());
+								// 幂等终态：计费关闭时成功响应即已知；启用时仍需权威用量。
+								if (idem != null)
+									idem.complete(
+											!billable.enabled()
+													|| (billable.finished() ? billable.terminalKnown() : usageKnown),
+											billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+						else {
+							try {
+								billable.releaseUnsubmitted("upstream finished without a billable attempt");
+								if (idem != null)
+									idem.complete(billable.terminalKnown(), billable.billingCallId());
+							}
+							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+								throw terminalFailure;
+							}
+						}
+					}
+					if (record != null) {
+						record.append(io.github.leohou0430.llmgw.recording.RecordedEvent
+							.now(io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE, entryBody));
+					}
+					successResponse.set(true);
+					return writeJson(response, entryBody, context);
+				}).onErrorResume(e -> Mono.defer(() -> {
+					finishOnce(context, settled, false);
+					io.github.leohou0430.llmgw.engine.BillableAttempt submitted = billable.lastSubmittedAttempt();
+					if (!billable.finished() && ForwardingPolicy.provenNotDelivered(e)) {
+						var latest = lastAttempt.get();
+						if (latest != null) {
+							latest.markNotSubmitted();
+						}
+						io.github.leohou0430.llmgw.engine.BillableAttempt earlier = billable.lastSubmittedAttempt();
+						if (earlier != null) {
+							io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> earlier
+								.markUnknown("earlier upstream attempt may have been delivered: " + e.getMessage()));
+						}
+						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+							.attemptReleaseUnsubmitted(billable, "upstream failure proven not delivered");
+						if (idem != null)
+							idem.complete(billable.finished() ? billable.terminalKnown() : released,
+									billable.billingCallId());
+					}
+					else if (!billable.finished() && submitted != null) {
+						io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> submitted
+							.markUnknown("upstream failure, submit state unknown: " + e.getMessage()));
 						if (idem != null)
 							idem.complete(false, billable.billingCallId());
 					}
-					else if (signal == SignalType.CANCEL && idem != null) {
-						idem.complete(true, null);
+					else if (!billable.finished() && e instanceof CircuitOpenException) {
+						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+							.attemptReleaseUnsubmitted(billable, "circuit open before upstream commit");
+						if (idem != null)
+							idem.complete(billable.finished() ? billable.terminalKnown() : released,
+									billable.billingCallId());
 					}
-					if (record != null) {
-						record.close(); // 终态已推进时幂等 no-op；否则记 INCOMPLETE
+					else if (!billable.finished() && e instanceof ForwardingPolicy.DeadlineExceededException) {
+						// §9.2.4：预算在真正发起上游尝试前耗尽——证实未提交，
+						// 撤回预留并以可解释的 504 停止计划。
+						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+							.attemptReleaseUnsubmitted(billable, e.getMessage());
+						if (idem != null)
+							idem.complete(billable.finished() ? billable.terminalKnown() : released,
+									billable.billingCallId());
 					}
-					if (conversionHandle != null) {
-						conversionHandle.close();
+					else if (!billable.finished()) {
+						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+							.attemptReleaseUnsubmitted(billable, "request failed before upstream commit");
+						if (idem != null) {
+							if (released)
+								idem.abort();
+							else
+								idem.complete(billable.finished() ? billable.terminalKnown() : false,
+										billable.billingCallId());
+						}
 					}
-				});
-		}
+					else if (idem != null) {
+						idem.complete(billable.terminalKnown(), billable.billingCallId());
+					}
+					if (e instanceof ConversionFailure failure) {
+						return writeConversionError(response, kind, failure.error());
+					}
+					return writeError(response, errorDecision(e));
+				}).subscribeOn(reactor.core.scheduler.Schedulers.boundedElastic()))
+					// doFinally also sees CANCEL, which produces NO terminal
+					// signal. Without it a client disconnect silently skipped
+					// billing/audit and leaked the quota reservation.
+					.doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
+						try {
+							finishOnce(context, settled, signal == SignalType.ON_COMPLETE);
+							// CANCEL 时请求可能已发出：仅已提交句柄挂账，未提交则撤回预留。
+							io.github.leohou0430.llmgw.engine.BillableAttempt cancelled = billable
+								.lastSubmittedAttempt();
+							if (signal == SignalType.CANCEL && !billable.finished() && cancelled != null) {
+								io.github.leohou0430.llmgw.engine.BillableCall
+									.attemptTerminal(() -> cancelled.markUnknown("client cancelled after admission"));
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+							}
+							else if (signal == SignalType.CANCEL) {
+								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+									.attemptReleaseUnsubmitted(billable, "client cancelled before upstream commit");
+								if (idem != null) {
+									if (released)
+										idem.abort();
+									else
+										idem.complete(false, billable.billingCallId());
+								}
+							}
+						}
+						finally {
+							try {
+								if (record != null) {
+									if (successResponse.get() && signal == SignalType.ON_COMPLETE) {
+										record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+									}
+									record.close(); // 终态已推进时幂等 no-op；否则记 INCOMPLETE
+								}
+							}
+							finally {
+								if (activeConversion != null) {
+									activeConversion.close();
+								}
+							}
+						}
+					}));
+			}
 
-		response.setStatusCode(HttpStatus.OK);
-		response.getHeaders().setContentType(MediaType.TEXT_EVENT_STREAM);
-		response.getHeaders().setCacheControl(EngineHeaders.NO_CACHE);
-		// writeWith() commits headers BEFORE subscribing to the body, so a
-		// streaming response can only report work done up to this point.
-		// Complete TTFT/upstream timings live in llmgw.ttft / llmgw.upstream.
-		response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.preflight(context));
-		if (!context.sessionId().isEmpty()) {
-			// Chapter-9 §9.4.5：提交前回写权威 session，保证两端关联标识一致。
-			response.getHeaders().set(EngineHeaders.SESSION_ID, context.sessionId());
-		}
+			response.setStatusCode(HttpStatus.OK);
+			response.getHeaders().setContentType(MediaType.TEXT_EVENT_STREAM);
+			response.getHeaders().setCacheControl(EngineHeaders.NO_CACHE);
+			// writeWith() commits headers BEFORE subscribing to the body, so a
+			// streaming response can only report work done up to this point.
+			// Complete TTFT/upstream timings live in llmgw.ttft / llmgw.upstream.
+			response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.preflight(context));
+			if (!context.sessionId().isEmpty()) {
+				// Chapter-9 §9.4.5：提交前回写权威 session，保证两端关联标识一致。
+				response.getHeaders().set(EngineHeaders.SESSION_ID, context.sessionId());
+			}
 
-		AtomicBoolean started = new AtomicBoolean(false);
-		AtomicBoolean doneSeen = new AtomicBoolean(false);
-		Flux<String> upstream = streamAttempts(EngineRoutes.forwardPlan(router, route, retry, parsed), 0, rawJson,
-				parsed, timeout, started, context, upstreamPass, egress, conversionHandle, billable, lastAttempt,
-				budget);
-		Flux<String> chunks;
-		if (conversionHandle != null) {
-			// T1.12: transcode upstream chat lines into ENTRY lines BEFORE accounting, so
-			// the
-			// terminator verdict, usage and the truncation guard all run on the entry
-			// protocol.
-			chunks = convertedStream(upstream, conversionHandle, kind, context, settled, started, doneSeen, response);
-		}
-		else {
-			chunks = upstream.doOnNext(line -> {
-				// Comment frames (": ...") are transport-level and must not
-				// touch the protocol accounting or the terminator verdict.
-				if (!line.startsWith(":") && SseChunkAccounting.apply(kind, line, context)) {
-					doneSeen.set(true);
-				}
-			}).switchOnFirst((signal, rest) -> {
-				if (signal.hasError()) {
-					// No chunk was ever emitted: the status can still change.
-					finishOnce(context, settled, false);
-					return firstChunkError(response, signal.getThrowable(), kind);
-				}
-				if (signal.isOnComplete()) {
-					// Not even one chunk: an empty stream is a truncation,
-					// never a success with a fabricated terminator.
-					finishOnce(context, settled, false);
-					return firstChunkError(response, truncated(kind), kind);
-				}
-				// Append the completion check AFTER the upstream completes
-				// normally. concatWith(Flux.defer) reads doneSeen at that
-				// point rather than at assembly time.
-				return rest.concatWith(Flux.defer(() -> {
+			AtomicBoolean started = new AtomicBoolean(false);
+			AtomicBoolean doneSeen = new AtomicBoolean(false);
+			AtomicBoolean doneWritten = new AtomicBoolean(false);
+			AtomicReference<String> doneLine = new AtomicReference<>();
+			Flux<String> upstream = streamAttempts(EngineRoutes.forwardPlan(router, route, retry, parsed), 0, rawJson,
+					parsed, timeout, started, context, upstreamPass, egress, activeConversion, billable, lastAttempt,
+					budget);
+			Flux<String> chunks;
+			if (activeConversion != null) {
+				// T1.12: transcode upstream chat lines into ENTRY lines BEFORE
+				// accounting, so
+				// the
+				// terminator verdict, usage and the truncation guard all run on the entry
+				// protocol.
+				chunks = convertedStream(upstream, activeConversion, kind, context, settled, started, doneSeen,
+						doneLine, response);
+			}
+			else {
+				chunks = upstream.doOnNext(line -> {
+					// Comment frames (": ...") are transport-level and must not
+					// touch the protocol accounting or the terminator verdict.
+					if (!line.startsWith(":") && SseChunkAccounting.apply(kind, line, context)) {
+						doneSeen.set(true);
+						doneLine.set(line);
+					}
+				}).switchOnFirst((signal, rest) -> {
+					if (signal.hasError()) {
+						// No chunk was ever emitted: the status can still change.
+						finishOnce(context, settled, false);
+						return firstChunkError(response, signal.getThrowable(), kind);
+					}
+					if (signal.isOnComplete()) {
+						// Not even one chunk: an empty stream is a truncation,
+						// never a success with a fabricated terminator.
+						finishOnce(context, settled, false);
+						return firstChunkError(response, truncated(kind), kind);
+					}
+					// Append the completion check AFTER the upstream completes
+					// normally. concatWith(Flux.defer) reads doneSeen at that
+					// point rather than at assembly time.
+					return rest.concatWith(Flux.defer(() -> {
+						if (doneSeen.get()) {
+							return Flux.empty();
+						}
+						finishOnce(context, settled, false);
+						if (!started.get() && !response.isCommitted()) {
+							return firstChunkError(response, truncated(kind), kind);
+						}
+						return terminalError(EngineReasons.truncated(kind), kind);
+					}));
+				}).onErrorResume(e -> {
 					if (doneSeen.get()) {
+						// The upstream already delivered its terminator. A
+						// disconnect afterwards must not turn a complete answer
+						// into a failed one, nor append a spurious error event.
+						finishOnce(context, settled, true);
 						return Flux.empty();
 					}
 					finishOnce(context, settled, false);
-					if (!started.get() && !response.isCommitted()) {
-						return firstChunkError(response, truncated(kind), kind);
+					if (started.get()) {
+						return terminalError(EngineReasons.upstream(e), kind);
 					}
-					return terminalError(EngineReasons.truncated(kind), kind);
-				}));
-			}).onErrorResume(e -> {
-				if (doneSeen.get()) {
-					// The upstream already delivered its terminator. A
-					// disconnect afterwards must not turn a complete answer
-					// into a failed one, nor append a spurious error event.
-					finishOnce(context, settled, true);
-					return Flux.empty();
-				}
-				finishOnce(context, settled, false);
-				if (started.get()) {
-					return terminalError(EngineReasons.upstream(e), kind);
-				}
-				return firstChunkError(response, e, kind);
-			}).doFinally(signal -> finishOnce(context, settled, signal == SignalType.ON_COMPLETE));
-		}
+					return firstChunkError(response, e, kind);
+				}).doFinally(signal -> finishOnce(context, settled, signal == SignalType.ON_COMPLETE));
+			}
 
-		Flux<DataBuffer> body = SseResponseBuffers.encode(chunks, response.bufferFactory());
-		return response.writeWith(body)
-			// ADR-0007 流式终态（覆盖完成/错误/取消三种信号，两个分支统一挂点）：
-			// 终止帧已出 → 按已知量结算；已提交未知用量 → 挂账；未提交 → 撤回。
-			// §9.2.4：使用最后一个真实 attempt 的句柄。
-			.doFinally(signal -> {
-				Boolean known = billStreamTerminal(billable, lastAttempt.get(), kind, parsed, started, doneSeen,
-						context, signal);
-				if (idem != null)
-					idem.complete(known == null || known, billable.billingCallId());
-				// Task-5：流式只记请求与终态（正文逐帧旁路过重，首版省略）。
-				if (record != null) {
-					if (doneSeen.get()) {
-						record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
-					}
-					record.close();
+			Flux<DataBuffer> body = SseResponseBuffers.encode(chunks, response.bufferFactory(), line -> {
+				if (line.equals(doneLine.get())) {
+					doneWritten.set(true);
 				}
 			});
+			return response.writeWith(body)
+				// ADR-0007 流式终态（覆盖完成/错误/取消三种信号，两个分支统一挂点）：
+				// 终止帧已写出 → 按权威 usage 结算或挂账；已提交未知用量 → 挂账；未提交 → 撤回。
+				// §9.2.4：终态使用整个调用最近一个已提交 attempt，不能被后续未提交回退遮住。
+				.doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
+					try {
+						boolean known;
+						try {
+							known = billStreamTerminal(billable, kind, parsed, doneWritten, context, signal);
+						}
+						catch (BillableCall.PersistenceException | ArithmeticException persistenceFailure) {
+							known = false;
+						}
+						if (idem != null)
+							idem.complete(billable.finished() ? billable.terminalKnown() : known,
+									billable.billingCallId());
+					}
+					finally {
+						// Task-5：流式只记请求与终态（正文逐帧旁路过重，首版省略）。
+						if (record != null) {
+							if (signal == SignalType.ON_COMPLETE && doneWritten.get()) {
+								record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+							}
+							record.close();
+						}
+					}
+				}));
+		}
+		catch (RuntimeException failure) {
+			try {
+				finishOnce(context, settled, false);
+				io.github.leohou0430.llmgw.engine.BillableAttempt submitted = billable.lastSubmittedAttempt();
+				if (billable.finished()) {
+					if (idem != null)
+						idem.complete(billable.terminalKnown(), billable.billingCallId());
+				}
+				else if (submitted != null) {
+					io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(
+							() -> submitted.markUnknown("response setup failed before upstream completion"));
+					if (idem != null)
+						idem.complete(false, billable.billingCallId());
+				}
+				else {
+					boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+						.attemptReleaseUnsubmitted(billable, "response setup failed before upstream commit");
+					if (idem != null) {
+						if (released)
+							idem.abort();
+						else
+							idem.complete(billable.finished() ? billable.terminalKnown() : false,
+									billable.billingCallId());
+					}
+				}
+			}
+			finally {
+				try {
+					if (record != null)
+						record.close();
+				}
+				finally {
+					if (conversionHandle != null)
+						conversionHandle.close();
+				}
+			}
+			return writeError(response, errorDecision(failure));
+		}
 	}
 
-	/** 统一结算：计量器提取 → 金额结算；证据未知挂账（complete 内部处理）。 */
-	private void billWithExtract(io.github.leohou0430.llmgw.engine.BillableCall billable,
-			io.github.leohou0430.llmgw.engine.BillableAttempt attempt, ProtocolKind kind, ParsedRequest parsed,
-			UsageEvidence evidence) {
-		if (!billable.enabled() || billable.finished()) {
-			return;
-		}
-		if (billingMeter == null) {
-			attempt.complete(evidence, io.github.leohou0430.llmgw.engine.BillableCall.OUTCOME_SETTLED);
-			return;
-		}
-		MeteredQuantity actual = billingMeter.extract(billable.frozenPrice(), evidence, Math.max(1, parsed.units()),
-				billingMeter.unitFor(kind.wireName()));
-		if (actual.quality() == MeteredQuantity.Quality.UNKNOWN) {
-			attempt.complete(UsageEvidence.unknown(), io.github.leohou0430.llmgw.engine.BillableCall.OUTCOME_SETTLED);
-		}
-		else {
-			attempt.completeNano(actual.nano(), io.github.leohou0430.llmgw.engine.BillableCall.OUTCOME_SETTLED);
-		}
+	private void billWithExtract(BillableCall billable, io.github.leohou0430.llmgw.engine.BillableAttempt attempt,
+			ProtocolKind kind, ParsedRequest parsed, UsageEvidence evidence) {
+		CallLifecycle.completeMeasured(billable, billingMeter, attempt, kind, parsed, evidence);
 	}
 
 	/**
-	 * 流式终态推进（终态幂等）：doneSeen（协议终止帧已出）→ 已知 usage 结算； 已发出请求但用量未知 → 挂账待核验；从未提交 → 撤回预留。
+	 * 流式终态推进（终态幂等）：doneWritten（协议终止帧已写出）→ 按权威 usage 结算或挂账； 已提交但用量未知 → 挂账待核验；从未提交 → 撤回预留。
 	 */
-	private Boolean billStreamTerminal(io.github.leohou0430.llmgw.engine.BillableCall billable,
-			io.github.leohou0430.llmgw.engine.BillableAttempt attempt, ProtocolKind kind, ParsedRequest parsed,
-			AtomicBoolean started, AtomicBoolean doneSeen, GatewayContext context, SignalType signal) {
-		if (!billable.enabled() || billable.finished()) {
-			return null;
-		}
-		if (attempt == null) {
-			// 防御：没有任何真实上游 attempt（无从结算）——撤回预留（终态幂等）。
-			billable.releaseUnsubmitted("stream ended without a billable attempt");
-			return true;
-		}
-		if (doneSeen.get()) {
-			billWithExtract(billable, attempt, kind, parsed,
-					UsageEvidence.known(Math.max(0, context.promptTokens()), Math.max(0, context.completionTokens())));
-			return true;
-		}
-		if (started.get()) {
-			if (context.reportedPromptTokensRaw() >= 0 && context.reportedCompletionTokensRaw() >= 0) {
-				billWithExtract(billable, attempt, kind, parsed,
-						UsageEvidence.known(context.reportedPromptTokensRaw(), context.reportedCompletionTokensRaw()));
-				return true;
-			}
-			attempt.markUnknown("stream " + signal + " without a usage frame");
-			return false;
-		}
-		billable.releaseUnsubmitted("stream failed before upstream commit");
-		return true;
+	private boolean billStreamTerminal(BillableCall billable, ProtocolKind kind, ParsedRequest parsed,
+			AtomicBoolean doneWritten, GatewayContext context, SignalType signal) {
+		return CallLifecycle.finishStream(billable, billingMeter, kind, parsed, context, doneWritten.get(),
+				"stream " + signal + " without a usage frame");
 	}
 
 	private static IllegalStateException truncated(ProtocolKind kind) {
@@ -989,14 +1134,14 @@ public class WebfluxGatewayController implements AutoCloseable {
 	}
 
 	/**
-	 * §9.2.4: one billing attempt per REAL upstream try; billing-disabled calls skip the
-	 * handle but still count the attempt through the caller.
+	 * §9.2.4: one attempt handle per REAL upstream try, including billing-disabled calls
+	 * whose submission state still drives idempotency.
 	 */
 	private static io.github.leohou0430.llmgw.engine.BillableAttempt beginBillableAttempt(
 			io.github.leohou0430.llmgw.engine.BillableCall billable, String routeId,
-			AtomicReference<io.github.leohou0430.llmgw.engine.BillableAttempt> lastAttempt) {
-		io.github.leohou0430.llmgw.engine.BillableAttempt handle = billable.enabled()
-				? billable.beginAttempt(routeId, "") : null;
+			AtomicReference<io.github.leohou0430.llmgw.engine.BillableAttempt> lastAttempt, GatewayContext context) {
+		io.github.leohou0430.llmgw.engine.BillableAttempt handle = CallLifecycle.beginAttempt(billable, routeId,
+				context);
 		lastAttempt.set(handle);
 		return handle;
 	}
@@ -1012,8 +1157,10 @@ public class WebfluxGatewayController implements AutoCloseable {
 			return BillingInput.tokenCallBounded(kind.wireName(), Math.max(1, parsed.estimatedTokens()),
 					bound.getAsLong());
 		}
+		boolean audio = kind == ProtocolKind.SPEECH || kind == ProtocolKind.TRANSCRIPTIONS;
 		return new BillingInput(kind.wireName(), Math.max(1, parsed.estimatedTokens()), 1024,
-				Math.max(1, parsed.units()), rawJson.length());
+				audio ? parsed.units() : Math.max(1, parsed.units()),
+				kind == ProtocolKind.SPEECH ? 0 : rawJson.length());
 	}
 
 	/** Metered-by-token protocols subject to the strict output bound. */
@@ -1072,13 +1219,14 @@ public class WebfluxGatewayController implements AutoCloseable {
 	 */
 	private Flux<String> convertedStream(Flux<String> upstream, PreparedConversion prepared, ProtocolKind kind,
 			GatewayContext context, AtomicBoolean settled, AtomicBoolean started, AtomicBoolean doneSeen,
-			ServerHttpResponse response) {
+			AtomicReference<String> doneLine, ServerHttpResponse response) {
 		StreamTranscoder transcoder = prepared.newStreamTranscoder();
 		AtomicBoolean entryTerminal = new AtomicBoolean(false);
 		AtomicBoolean dataSeen = new AtomicBoolean(false);
 		return entryLines(upstream, transcoder, entryTerminal, dataSeen).doOnNext(line -> {
 			if (!line.startsWith(":") && SseChunkAccounting.apply(kind, line, context)) {
 				doneSeen.set(true);
+				doneLine.set(line);
 			}
 		}).switchOnFirst((signal, rest) -> {
 			if (signal.hasError()) {
@@ -1273,6 +1421,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 			Flux<String> rest = streamAttempts(plan, next, rawJson, parsed, timeout, started, context, pass, egress,
 					prepared, billable, lastAttempt, budget);
 			long delay = ForwardingPolicy.effectiveDelayMs(plan, from, next, e);
+			budget.checkDelayBeforeAttempt(delay, next + 1);
 			return delay > 0 ? Mono.delay(Duration.ofMillis(delay)).thenMany(rest) : rest;
 		});
 	}
@@ -1298,14 +1447,16 @@ public class WebfluxGatewayController implements AutoCloseable {
 				return Flux.<String>error(new CircuitOpenException(route.id()));
 			}
 			io.github.leohou0430.llmgw.engine.BillableAttempt attemptHandle = beginBillableAttempt(billable, route.id(),
-					lastAttempt);
-			context.incrementAttemptCount();
-			context.markUpstreamStart();
+					lastAttempt, context);
+
 			io.github.leohou0430.llmgw.core.upstream.UpstreamRequest request = prepared == null
 					? EngineRoutes.request(withStreamUsageInjection(rawJson, parsed, route), parsed, route,
 							budget.boundedTimeoutMs(timeout), pass)
 					: EngineRoutes.convertedRequest(prepared.upstreamJson(), prepared.upstreamPath(), parsed, route,
 							budget.boundedTimeoutMs(timeout), pass);
+			if (attemptHandle != null) {
+				attemptHandle.markSubmitted(null);
+			}
 			return upstreamLines(request, egress).doOnNext(line -> {
 				// Comment frames are transport-level: never a first chunk,
 				// never a fallback trigger, invisible to TTFT.
@@ -1316,25 +1467,16 @@ public class WebfluxGatewayController implements AutoCloseable {
 					started.set(true);
 				}
 			})
-				// Connectivity verdicts only. Delivering data = healthy,
-				// no data + exception = failed attempt. A downstream cancel
-				// records nothing (the client went away, upstream is fine).
+				// Clean EOF proves transport connectivity even without protocol data.
+				// A downstream cancel records nothing because the client went away.
 				.doOnComplete(() -> {
-					if (chunked.get()) {
-						breaker.recordSuccess(route);
-					}
+					breaker.recordSuccess(route);
 					// §9.2.2 对账契约：记录实际服务的上游模型（targetModel 重写后）——
 					// 与计费句柄无关（billing 关闭时同样记录）。
-					context.setServedModel(EngineRoutes.servedModel(route, parsed.model()));
-					if (attemptHandle != null) {
-						// §9.2.4：上游已提交——本 attempt 成为 call 的最终结算
-						// attempt（未提交句柄不推进终态，直接被取代）。
-						attemptHandle.markSubmitted(null);
-						billable.selectFinalAttempt(attemptHandle.attemptId());
-						context.setFinalAttemptId(attemptHandle.attemptId());
-					}
+					CallLifecycle.selectFinalAttempt(billable, attemptHandle, route, context);
 				})
 				.doOnError(e -> {
+					CallLifecycle.failedAttempt(attemptHandle, e);
 					if (!chunked.get()) {
 						breaker.recordFailure(route);
 					}
@@ -1342,7 +1484,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 		});
 	}
 
-	private record Completed(String body, Route route) {
+	private record Completed(byte[] body, Route route) {
 	}
 
 	/**
@@ -1375,28 +1517,26 @@ public class WebfluxGatewayController implements AutoCloseable {
 				return Mono.<Completed>error(new CircuitOpenException(attempt.route().id()));
 			}
 			io.github.leohou0430.llmgw.engine.BillableAttempt attemptHandle = beginBillableAttempt(billable,
-					attempt.route().id(), lastAttempt);
-			context.incrementAttemptCount();
-			context.markUpstreamStart();
+					attempt.route().id(), lastAttempt, context);
+
 			io.github.leohou0430.llmgw.core.upstream.UpstreamRequest request = prepared == null
 					? EngineRoutes.request(withStreamUsageInjection(rawJson, parsed, attempt.route()), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass)
 					: EngineRoutes.convertedRequest(prepared.upstreamJson(), prepared.upstreamPath(), parsed,
 							attempt.route(), budget.boundedTimeoutMs(timeout), pass);
-			return Mono.fromFuture(() -> provider.completeRawAsync(request, egress)).map(body -> {
+			if (attemptHandle != null) {
+				attemptHandle.markSubmitted(null);
+			}
+			return Mono.fromFuture(() -> provider.completeRawBytesAsync(request, egress)).map(body -> {
 				winner.set(attempt.route());
 				// §9.2.2 对账契约：记录实际服务的上游模型（targetModel 重写后）——
 				// 与计费句柄无关（billing 关闭时同样记录）。
-				context.setServedModel(EngineRoutes.servedModel(attempt.route(), parsed.model()));
-				if (attemptHandle != null) {
-					attemptHandle.markSubmitted(null);
-					billable.selectFinalAttempt(attemptHandle.attemptId());
-					context.setFinalAttemptId(attemptHandle.attemptId());
-				}
+				CallLifecycle.selectFinalAttempt(billable, attemptHandle, attempt.route(), context);
 				return new Completed(body, attempt.route());
-			})
-				.doOnSuccess(c -> breaker.recordSuccess(attempt.route()))
-				.doOnError(e -> breaker.recordFailure(attempt.route()));
+			}).doOnSuccess(c -> breaker.recordSuccess(attempt.route())).doOnError(e -> {
+				CallLifecycle.failedAttempt(attemptHandle, e);
+				breaker.recordFailure(attempt.route());
+			});
 		});
 		return self.onErrorResume(e -> {
 			if (e instanceof ForwardingPolicy.DeadlineExceededException) {
@@ -1410,6 +1550,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 			Mono<Completed> rest = completeAttempts(plan, next, rawJson, parsed, timeout, context, winner, pass, egress,
 					prepared, billable, lastAttempt, budget);
 			long delay = ForwardingPolicy.effectiveDelayMs(plan, from, next, e);
+			budget.checkDelayBeforeAttempt(delay, next + 1);
 			return delay > 0 ? Mono.delay(Duration.ofMillis(delay)).then(rest) : rest;
 		});
 	}
@@ -1578,7 +1719,8 @@ public class WebfluxGatewayController implements AutoCloseable {
 			}
 		})
 			.subscribeOn(reactor.core.scheduler.Schedulers.boundedElastic())
-			.flatMap(prepared -> forwardUpload(kind, request, response, prepared, clientHeaders, requestId, arrived)
+			.flatMap(prepared -> Mono
+				.<Void>defer(() -> forwardUpload(kind, request, response, prepared, clientHeaders, requestId, arrived))
 				.doFinally(signal -> prepared.close()))
 			.onErrorResume(e -> {
 				if (e instanceof MultipartLimitException || e instanceof SpoolLimitException) {
@@ -1598,7 +1740,8 @@ public class WebfluxGatewayController implements AutoCloseable {
 		// TRANSCRIPTIONS on "model"; the prompt field rides as probe text.
 		String routingField = kind == ProtocolKind.FILES ? "purpose" : "model";
 		ParsedRequest parsed = new ParsedRequest("", kind, prepared.fields().getOrDefault(routingField, ""), false,
-				prepared.fields().getOrDefault("prompt", ""), (int) Math.max(1L, prepared.totalBytes() / 4), 1, null);
+				prepared.fields().getOrDefault("prompt", ""), (int) Math.max(1L, prepared.totalBytes() / 4),
+				kind == ProtocolKind.TRANSCRIPTIONS ? 0 : 1, null);
 		GatewayDecision decision = chain.enter(request.getHeaders().getFirst("Authorization"), parsed,
 				router.resolve(kind, parsed.model()));
 		if (!decision.allowed()) {
@@ -1606,22 +1749,31 @@ public class WebfluxGatewayController implements AutoCloseable {
 		}
 		var requestResources = resources == null ? null : resources.scoped(decision);
 		GatewayContext context = GatewayPipeline.context(decision, requestId, arrived);
+		if (kind == ProtocolKind.TRANSCRIPTIONS) {
+			return forwardTranscription(decision, parsed, prepared, clientHeaders, requestId, context, response);
+		}
 		Map<String, String> pass = headerPolicy.toUpstream(kind, clientHeaders);
+		var record = recordingStore == null ? null
+				: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
+						decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), kind.wireName()));
+		if (record != null) {
+			response.getHeaders().set(EngineHeaders.CALL_ID, record.callId());
+			record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+					io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST,
+					"{\"file_bytes\":" + prepared.fileBytes() + "}"));
+		}
 		AtomicBoolean settled = new AtomicBoolean(false);
+		AtomicBoolean successResponse = new AtomicBoolean();
 		return Mono.defer(() -> {
 			if (!breaker.allow(decision.route())) {
 				return Mono.<byte[]>error(new CircuitOpenException(decision.route().id()));
 			}
 			context.markUpstreamStart();
-			ByteStream body;
-			try {
-				body = prepared.body();
-			}
-			catch (IOException e) {
-				return Mono.<byte[]>error(e);
-			}
-			return Mono.fromFuture(() -> provider.fetchRawAsync(EngineRoutes.postRawBytes(body, prepared.bodyLength(),
-					parsed, decision.route(), properties.getUpstream().getTimeoutMs(), pass)));
+			return Mono.using(prepared::body, body -> Mono
+				.fromFuture(() -> provider.fetchRawAsync(EngineRoutes.postRawBytes(body, prepared.bodyLength(), parsed,
+						decision.route(), properties.getUpstream().getTimeoutMs(), withoutDegradation(pass)))),
+					ByteStream::close);
 		}).doOnSuccess(ignored -> breaker.recordSuccess(decision.route())).doOnError(e -> {
 			if (!(e instanceof CircuitOpenException)) {
 				breaker.recordFailure(decision.route());
@@ -1642,11 +1794,280 @@ public class WebfluxGatewayController implements AutoCloseable {
 			response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
 			response.setStatusCode(HttpStatus.OK);
 			response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
+			if (record != null) {
+				record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+						io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
+						new String(bytes, StandardCharsets.UTF_8)));
+			}
+			successResponse.set(true);
 			return response.writeWith(Mono.just(response.bufferFactory().wrap(bytes)));
 		}).onErrorResume(e -> {
 			finishOnce(context, settled, false);
 			return writeError(response, errorDecision(e));
-		}).doFinally(signal -> finishOnce(context, settled, signal == SignalType.ON_COMPLETE));
+		}).doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
+			if (record != null) {
+				if (successResponse.get() && signal == SignalType.ON_COMPLETE) {
+					record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+				}
+				record.close();
+			}
+			finishOnce(context, settled, signal == SignalType.ON_COMPLETE);
+		}));
+	}
+
+	private Mono<Void> forwardTranscription(GatewayDecision decision, ParsedRequest parsed,
+			MultipartUpload.Prepared prepared, Map<String, String> clientHeaders, String requestId,
+			GatewayContext context, ServerHttpResponse response) {
+		AtomicBoolean settled = new AtomicBoolean(false);
+		return Mono.fromCallable(prepared::sha256)
+			.doOnError(e -> finishOnce(context, settled, false))
+			.flatMap(digest -> {
+				var idem = io.github.leohou0430.llmgw.engine.IdempotencyGate.enter(idempotencyStore,
+						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
+						firstValueIgnoreCase(clientHeaders, "Idempotency-Key"),
+						io.github.leohou0430.llmgw.engine.IdempotencyGate.digest(ProtocolKind.TRANSCRIPTIONS.wireName(),
+								decision.model(), ProtocolKind.TRANSCRIPTIONS.upstreamPath(), digest),
+						requestId);
+				if (idem != null && idem.isDuplicate()) {
+					finishOnce(context, settled, false);
+					return writeError(response,
+							GatewayDecision.deny(409,
+									"idempotent_request_exists: state=" + idem.result().status().name() + " call="
+											+ idem.result().billingCallId() + " request=" + idem.result().requestId()));
+				}
+				return Mono.defer(() -> {
+					if (conversion != null && conversion.applies(decision.route())) {
+						if (idem != null)
+							idem.abort();
+						finishOnce(context, settled, false);
+						return writeError(response,
+								GatewayDecision.deny(400, "multipart protocol conversion is unavailable"));
+					}
+					boolean strict = properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget();
+					io.github.leohou0430.llmgw.engine.BillableCall billable;
+					try {
+						billable = io.github.leohou0430.llmgw.engine.BillableCall.open(billingLedger, billingPrices,
+								billingMeter,
+								new BillingInput(ProtocolKind.TRANSCRIPTIONS.wireName(),
+										Math.max(1, parsed.estimatedTokens()), 0, 0, prepared.fileBytes()),
+								decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+								decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
+								decision.model(), strict);
+					}
+					catch (MissingPriceException e) {
+						if (idem != null)
+							idem.abort();
+						finishOnce(context, settled, false);
+						return writeError(response, GatewayDecision.deny(402, e.getMessage()));
+					}
+					catch (StrictBoundRequiredException e) {
+						if (idem != null)
+							idem.abort();
+						finishOnce(context, settled, false);
+						return writeError(response,
+								GatewayDecision.deny(400, "strict_budget_requires_duration_bound: " + e.getMessage()));
+					}
+					catch (ArithmeticException overflow) {
+						if (idem != null)
+							idem.abort();
+						finishOnce(context, settled, false);
+						return writeError(response,
+								GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
+					}
+					if (billable == null) {
+						if (idem != null)
+							idem.abort();
+						finishOnce(context, settled, false);
+						return writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
+					}
+					context.setBillingCallId(billable.billingCallId());
+					io.github.leohou0430.llmgw.recording.RecordingHandle opened = null;
+					final io.github.leohou0430.llmgw.recording.RecordingHandle record;
+					try {
+						opened = recordingStore == null ? null
+								: recordingStore.open(new io.github.leohou0430.llmgw.recording.RecordingStart(requestId,
+										decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
+										decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
+										ProtocolKind.TRANSCRIPTIONS.wireName()));
+						if (opened != null) {
+							response.getHeaders().set(EngineHeaders.CALL_ID, opened.callId());
+							opened.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+									io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.REQUEST,
+									"{\"file_bytes\":" + prepared.fileBytes() + ",\"sha256\":\"" + digest + "\"}"));
+						}
+						record = opened;
+					}
+					catch (RuntimeException failure) {
+						try {
+							boolean released = io.github.leohou0430.llmgw.engine.BillableCall.attemptReleaseUnsubmitted(
+									billable, "recording initialization failed before upstream commit");
+							if (idem != null) {
+								if (released)
+									idem.abort();
+								else
+									idem.complete(false, billable.billingCallId());
+							}
+							finishOnce(context, settled, false);
+							return writeError(response, errorDecision(failure));
+						}
+						finally {
+							if (opened != null)
+								opened.close();
+						}
+					}
+					AtomicReference<io.github.leohou0430.llmgw.engine.BillableAttempt> last = new AtomicReference<>();
+					AtomicBoolean successResponse = new AtomicBoolean();
+					return Mono.defer(() -> {
+						if (!breaker.allow(decision.route())) {
+							return Mono.<byte[]>error(new CircuitOpenException(decision.route().id()));
+						}
+						var attempt = CallLifecycle.beginAttempt(billable, decision.route().id(), context);
+						last.set(attempt);
+						ByteStream body;
+						try {
+							body = prepared.body();
+						}
+						catch (IOException e) {
+							return Mono.<byte[]>error(e);
+						}
+						io.github.leohou0430.llmgw.core.upstream.UpstreamRequest upstreamRequest;
+						try {
+							upstreamRequest = EngineRoutes.postRawBytes(body, prepared.bodyLength(), parsed,
+									decision.route(), properties.getUpstream().getTimeoutMs(), withoutDegradation(
+											headerPolicy.toUpstream(ProtocolKind.TRANSCRIPTIONS, clientHeaders)));
+						}
+						catch (RuntimeException e) {
+							body.close();
+							throw e;
+						}
+
+						attempt.markSubmitted(null);
+						return Mono.fromFuture(() -> provider.fetchRawAsync(upstreamRequest))
+							.doFinally(signal -> body.close());
+					}).publishOn(reactor.core.scheduler.Schedulers.boundedElastic()).doOnSuccess(bytes -> {
+						breaker.recordSuccess(decision.route());
+						context.markUpstreamEnd();
+						var attempt = last.get();
+						CallLifecycle.selectFinalAttempt(billable, attempt, decision.route(), context);
+						try {
+							billWithExtract(billable, attempt, ProtocolKind.TRANSCRIPTIONS, parsed,
+									UsageEvidence.unknown());
+							if (idem != null)
+								idem.complete(!billable.enabled() || (billable.finished() && billable.terminalKnown()),
+										billable.billingCallId());
+						}
+						catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
+							if (idem != null)
+								idem.complete(false, billable.billingCallId());
+							throw terminalFailure;
+						}
+						if (record != null) {
+							record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
+									io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
+									new String(bytes, StandardCharsets.UTF_8)));
+						}
+					}).doOnError(e -> {
+						if (!(e instanceof CircuitOpenException))
+							breaker.recordFailure(decision.route());
+					}).flatMap(bytes -> {
+						response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
+						response.setStatusCode(HttpStatus.OK);
+						response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
+						successResponse.set(true);
+						return response.writeWith(Mono.just(response.bufferFactory().wrap(bytes)));
+					}).onErrorResume(e -> {
+						var attempt = last.get();
+						if (!billable.finished() && e instanceof CircuitOpenException) {
+							boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+								.attemptReleaseUnsubmitted(billable, "circuit open before upstream");
+							if (idem != null)
+								idem.complete(billable.finished() ? billable.terminalKnown() : released,
+										billable.billingCallId());
+						}
+						else if (!billable.finished() && attempt != null) {
+							if (ForwardingPolicy.provenNotDelivered(e)) {
+								attempt.markNotSubmitted();
+								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+									.attemptReleaseUnsubmitted(billable, "transcription upstream proven not delivered");
+								if (idem != null)
+									idem.complete(billable.finished() ? billable.terminalKnown() : released,
+											billable.billingCallId());
+							}
+							else if (attempt.submitted()) {
+								io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> attempt
+									.markUnknown("transcription upstream outcome unknown: " + e.getMessage()));
+								if (idem != null)
+									idem.complete(false, billable.billingCallId());
+							}
+							else {
+								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+									.attemptReleaseUnsubmitted(billable,
+											"transcription request setup failed before upstream commit");
+								if (idem != null) {
+									if (released)
+										idem.abort();
+									else
+										idem.complete(false, billable.billingCallId());
+								}
+							}
+						}
+						else if (!billable.finished()) {
+							boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+								.attemptReleaseUnsubmitted(billable, "transcription failed before upstream commit");
+							if (idem != null) {
+								if (released)
+									idem.abort();
+								else
+									idem.complete(false, billable.billingCallId());
+							}
+						}
+						else if (idem != null) {
+							idem.complete(billable.terminalKnown(), billable.billingCallId());
+						}
+						finishOnce(context, settled, false);
+						return writeError(response, errorDecision(e));
+					}).doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
+						try {
+							if (!billable.finished()) {
+								var attempt = last.get();
+								if (attempt != null && attempt.submitted()) {
+									io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> attempt
+										.markUnknown("transcription " + signal + " without terminal accounting"));
+									if (idem != null)
+										idem.complete(false, billable.billingCallId());
+								}
+								else {
+									boolean released = io.github.leohou0430.llmgw.engine.BillableCall
+										.attemptReleaseUnsubmitted(billable,
+												"transcription ended before upstream commit");
+									if (idem != null) {
+										if (released)
+											idem.abort();
+										else
+											idem.complete(false, billable.billingCallId());
+									}
+								}
+							}
+							else if (idem != null) {
+								idem.complete(billable.terminalKnown(), billable.billingCallId());
+							}
+						}
+						finally {
+							try {
+								if (record != null) {
+									if (successResponse.get() && signal == SignalType.ON_COMPLETE) {
+										record.finish(io.github.leohou0430.llmgw.recording.RecordingOutcome.COMPLETE);
+									}
+									record.close();
+								}
+							}
+							finally {
+								finishOnce(context, settled, signal == SignalType.ON_COMPLETE);
+							}
+						}
+					}));
+				});
+			});
 	}
 
 	@jakarta.annotation.PostConstruct

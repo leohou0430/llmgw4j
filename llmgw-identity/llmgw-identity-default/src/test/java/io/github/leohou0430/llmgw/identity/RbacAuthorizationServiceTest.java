@@ -146,9 +146,11 @@ class RbacAuthorizationServiceTest {
 		// 账务写（BILLING_MANAGE）与价格发布（PRICE_PUBLISH）：仅平台管理员。
 		assertAllowed(platform, Action.BILLING_MANAGE, target("t1", "p1"));
 		assertAllowed(platform, Action.PRICE_PUBLISH, target("", ""));
+		assertAllowed(platform, Action.RECOVERY_OPEN, target("", ""));
 		for (var subject : List.of(tenantAdmin, projectAdmin, viewer)) {
 			assertDenied(subject, Action.BILLING_MANAGE, target("t1", "p1"));
 			assertDenied(subject, Action.PRICE_PUBLISH, target("t1", ""));
+			assertDenied(subject, Action.RECOVERY_OPEN, target("", ""));
 		}
 
 		// scope 内读：租户/项目管理员与观察者均可。

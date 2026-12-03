@@ -16,7 +16,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def verify(jar, engine):
+def verify(jar, engine, binary=False):
     frame = b'data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n'
 
     class Upstream(BaseHTTPRequestHandler):
@@ -36,7 +36,8 @@ def verify(jar, engine):
                     self.wfile.write(b'x'); self.wfile.flush(); time.sleep(.75)
                 else:
                     if case == 'idle':
-                        time.sleep(.3)
+                        # Stay inside the 300ms idle budget; equality races its timer.
+                        time.sleep(.2)
                     if case == 'heartbeat-stall':
                         # Chapter-9 §9.2.5: a pure-heartbeat stream proves transport
                         # liveness, NOT output progress. The gateway's idle-read
@@ -58,7 +59,8 @@ def verify(jar, engine):
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with tempfile.TemporaryDirectory(prefix='llmgw-heartbeat-') as folder:
         log_path = Path(folder) / 'gateway.log'
-        command = ['java', '-jar', str(jar), f'--spring.profiles.active={engine}',
+        command = [str(jar)] if binary else ['java', '-jar', str(jar)]
+        command += [f'--spring.profiles.active={engine}',
                    f'--server.port={port}', '--server.address=127.0.0.1', '--gateway.production=false',
                    '--gateway.mock.enabled=false', f'--gateway.routes[0].target-url=http://127.0.0.1:{upstream.server_port}/v1',
                    '--gateway.routes[0].fallbacks=', '--gateway.upstream.heartbeat-interval-ms=40',
@@ -100,7 +102,7 @@ def verify(jar, engine):
             status, content_type, body = request('idle')
             assert status == 200 and 'text/event-stream' in content_type, (status, content_type, body)
             assert body.count(b': keep-alive') >= 2 and body.count(b'data: [DONE]') == 1, body
-            assert b'event: error' not in body
+            assert b'event: error' not in body, (status, content_type, body)
             started = time.monotonic()
             status, content_type, body = request('heartbeat-stall')
             elapsed = time.monotonic() - started
@@ -128,7 +130,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--jar', type=Path, default=Path(os.environ.get(
         'LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.0.jar')))
+    parser.add_argument('--binary', type=Path)
     parser.add_argument('--engine', choices=['webflux', 'vt'])
     args = parser.parse_args()
+    artifact = (args.binary or args.jar).resolve()
     for engine in ([args.engine] if args.engine else ['webflux', 'vt']):
-        verify(args.jar.resolve(), engine)
+        verify(artifact, engine, bool(args.binary))

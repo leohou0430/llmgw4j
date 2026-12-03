@@ -15,13 +15,13 @@ llmgw4j is a **Java LLM API gateway** built on Spring Boot 4.1.2 / JDK 25.
 
 > Production requires `gateway.production=true`, non-demo client keys, administrator bootstrap credentials and the configured production checks; defaults are local demos. Money admission has two separate paths: **tenant prepaid billing** (`gateway.billing.enabled=true`, ADR-0007: durable SQLite accounts, recharge/overdraft, per-call frozen customer price versions, estimated reservations, verified settlement, unknown outcomes pending reconciliation across restarts) and the **legacy demo budget** (`budgetMicroUsd` on keys/groups, rejected in production without durable accounting). Enable `gateway.billing.strict-budget` (ADR-0009) when a provable amount bound is required; calls without an explicit output bound are rejected. Billing does not claim a hard cap on the final amount owed.
 
-Current release: **v0.5.0** — see [release and upgrade notes](docs/releases/v0.5.0.md). The application targets **one Java process with SQLite** (ADR-0006): keys, project/key token quotas, tenant billing ledgers, idempotency and approval state, the resource catalog and published routes share one durable authority; SQLite migrates to V13. Redis remains an optional governance backend; multiple gateway replicas sharing this database are not supported.
+Current release: **v0.5.0** — see [release and upgrade notes](docs/releases/v0.5.0.md). The application targets **one Java process with SQLite** (ADR-0006): keys, project/key token quotas, tenant billing ledgers, idempotency and approval state, the resource catalog and published routes share one durable authority; This working tree includes unreleased fixes with SQLite schema V17; see the [remediation evidence](docs/verification/audit-remediation/2026-12-02/README.md). Redis remains an optional governance backend; multiple gateway replicas sharing this database are not supported.
 
-The `/control/` console provides account/session/CSRF authentication, scoped roles, organizations, keys, quota and money reconciliation, prices, approvals, recordings, route publication/rollback, encrypted provider credentials and audit queries. Set `LLMGW_ADMIN_USERNAME` and `LLMGW_ADMIN_PASSWORD` for first use, and `LLMGW_ROOT_KEY` for encrypted credentials and routing snapshots. Configure the required production legacy token to leave the unauthenticated local-demo exception; legacy token access is then disabled unless restricted migration mode is explicitly enabled. See [operations](docs/control-plane-operations.md).
+The `/control/` console provides account/session/CSRF authentication, scoped roles, organizations, keys, quota and money reconciliation, prices, approvals, recordings, route publication/rollback, encrypted provider credentials and audit queries. Set `LLMGW_ADMIN_USERNAME` and `LLMGW_ADMIN_PASSWORD` for first use, and `LLMGW_ROOT_KEY` for encrypted credentials and routing snapshots. Without legacy credentials, the old `/admin` surface is available only to direct loopback clients and rejects remote anonymous calls with 403. Configure the required production legacy token to leave this local-demo exception; legacy token access is then disabled unless restricted migration mode is explicitly enabled. See [operations](docs/control-plane-operations.md).
 
 Evidence for v0.5.0: [chapter 9 governance review](docs/reviews/2026-11-20-chapter9-governance-review/README.md) and the [spring-javaformat introduction verification](docs/verification/spring-javaformat-introduction/2026-11-20/README.md). Earlier [remediation evidence](docs/reviews/2026-11-16-remediation/README.md) keeps its original artifact scope. Historical performance and live-provider numbers retain their original scope; no speedup or regression is claimed for this release.
 
-## Capability overview (parity gaps vs mainstream gateways, see docs/gap-analysis.md)
+## Capability overview (see the [current capability matrix](docs/current-capabilities.md))
 
 - **Forwarding governance**: same-route retry + exponential backoff, three-tier
   timeouts (connect / first-byte / idle-read), bidirectional header allowlists,
@@ -70,7 +70,7 @@ Evidence for v0.5.0: [chapter 9 governance review](docs/reviews/2026-11-20-chapt
 - **Optional Redis**: `-Predis` supplies limiter, breaker and cache governance with a
   fail-closed failure policy (governance unavailable → 503 + `Retry-After`). Keys,
   token/billing ledgers and published routes remain SQLite-owned; single-replica scope
-- **Engineering**: `mvn clean verify` runs 1230 tests (including real Redis and both
+- **Engineering**: `mvn clean verify` runs 1450 tests (including real Redis and both
   engines); Docker/compose, TLS front-proxy guide, optional tokenizer (`-Pjtokkit`)
   and OTel (`-Potel`); source style is enforced by spring-javaformat in the
   `validate` phase
@@ -135,7 +135,7 @@ an aggregator, one API module and one module per implementation:
 | `llmgw-engine/` | `llmgw-engine-api` | `llmgw-engine-webflux`, `llmgw-engine-vt` |
 | `llmgw-governance/` | `llmgw-governance-api` | `llmgw-governance-default`, `llmgw-governance-redis` (opt-in) |
 | `llmgw-conversion/` | `llmgw-conversion-api` | `chat`, `responses`, `messages`, `gemini`, `openai-chat`, `deepseek`, `module` |
-| `llmgw-persistence/` | `llmgw-persistence-api` | `sqlite` (migrations V1…V13, ledgers, payload store, backups) |
+| `llmgw-persistence/` | `llmgw-persistence-api` | `sqlite` (migrations V1…V17 in this working tree, ledgers, payload store, backups) |
 | `llmgw-billing/` | `llmgw-billing-api` | `sqlite` (accounts, prices, reservations, pending reconciliation) |
 | `llmgw-idempotency/` | `llmgw-idempotency-api` | `sqlite` |
 | `llmgw-approval/` | `llmgw-approval-api` | `sqlite` |
@@ -259,7 +259,7 @@ See the [full report](docs/verification/perf/2026-11-10/perf-review/README.md) f
 
 | Script | Assertions |
 |---|---|
-| `mvn -B clean verify` | 1230 tests (module summaries), includes spring-javaformat validate |
+| `mvn -B clean verify` | 1450 tests (module summaries), includes spring-javaformat validate |
 | `./bin/smoke-stream-errors.sh` | JVM 67 / each native image 34 |
 | `./bin/smoke-multi-protocol.sh` | 56 (both engines) |
 | `./bin/smoke-v13-extensions.sh` | 54 |
@@ -272,7 +272,7 @@ See the [full report](docs/verification/perf/2026-11-10/perf-review/README.md) f
 | `python3 bin/smoke-redis-recovery.py --jar <redis-jar>` | 5 (restart, outage, reconnect) |
 | `python3 bin/smoke-control-plane.py` | 10 scenarios (both engines) |
 | `python3 bin/smoke-tenant-isolation.py` | tenant boundaries (both engines) |
-| `python3 bin/smoke-billing.py` / `smoke-billing-recovery.py` / `smoke-gemini.py` | billing 24 / recovery 8 / Gemini 18 |
+| `python3 bin/smoke-billing.py` / `smoke-billing-recovery.py` / `smoke-gemini.py` | billing 24 / recovery 14 with terminal evidence / Gemini 18 |
 | `python3 bin/smoke-admin-auth.py` / `smoke-jwt-auth.py` | administrative and JWT boundaries |
 | `python3 bin/smoke-heartbeat-deadline.py` / `smoke-sse-line-limit.py` | heartbeat/timeout and SSE line limits |
 | `python3 bin/smoke-sdk-compatibility.py --out DIR` | official OpenAI/Anthropic SDKs (see `bin/requirements-sdk.txt`) |

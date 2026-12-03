@@ -1,0 +1,10 @@
+{
+  "artifact": "/tmp/llmgw-remediation-20261201/default-aot-fixed.jar",
+  "sha256": "30a046d751b6ce28256ef9898353217e61078e909850e3386ded81f902630950",
+  "nested_project_jars": 38,
+  "no_stale_sentinel": true,
+  "docker_rules_unchanged_since_actual_context_probe": {
+    "Dockerfile": true,
+    ".dockerignore": true
+  }
+}

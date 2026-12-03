@@ -1,0 +1,30 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-03T07:42:00.829+08:00  INFO 73683 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting AOT-processed LlmGatewayApplication using Java 25 with PID 73683 (/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final started by leo in /private/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/llmgw-heartbeat-64alb58t)
+2026-12-03T07:42:00.830+08:00  INFO 73683 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "webflux"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-03T07:42:01.781+08:00  INFO 73683 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-03T07:42:01.814+08:00  WARN 73683 --- [llmgw] [           main] i.m.c.i.binder.jvm.JvmGcMetrics          : GC notifications will not be available because no GarbageCollectorMXBean of the JVM provides any. GCs=[young generation scavenger, complete scavenger]
+2026-12-03T07:42:01.847+08:00  INFO 73683 --- [llmgw] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 59718 (http)
+2026-12-03T07:42:01.848+08:00  INFO 73683 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Started LlmGatewayApplication in 1.123 seconds (process running for 1.268)
+
+Traceback (most recent call last):
+  File "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/bin/smoke-heartbeat-deadline.py", line 137, in <module>
+    verify(artifact, engine, bool(args.binary))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/bin/smoke-heartbeat-deadline.py", line 104, in verify
+    assert b'event: error' not in body, (status, content_type, body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (200, 'text/event-stream', b': keep-alive\n\n: keep-alive\n\n: keep-alive\n\n: keep-alive\n\n: keep-alive\n\n: keep-alive\n\n: keep-alive\n\nevent: error\ndata: {"error":{"message":"upstream: upstream idle read timeout","type":"gateway_error"}}\n\ndata: [DONE]\n\n')

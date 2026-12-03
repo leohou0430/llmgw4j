@@ -20,10 +20,45 @@ public interface UpstreamProvider {
 
 	void streamRawBlocking(UpstreamRequest request, ChunkSink sink);
 
+	/**
+	 * Legacy text contract: ISO-8859-1 byte-preserving text; binary providers must
+	 * override the byte methods.
+	 */
 	String completeRaw(UpstreamRequest request, HeaderListener listener);
 
 	default String completeRaw(UpstreamRequest request) {
 		return completeRaw(request, HeaderListener.none());
+	}
+
+	default byte[] completeRawBytes(UpstreamRequest request, HeaderListener listener) {
+		return completeRaw(request, listener).getBytes(java.nio.charset.StandardCharsets.ISO_8859_1);
+	}
+
+	default byte[] completeRawBytes(UpstreamRequest request) {
+		return completeRawBytes(request, HeaderListener.none());
+	}
+
+	default CompletableFuture<byte[]> completeRawBytesAsync(UpstreamRequest request, HeaderListener listener) {
+		CompletableFuture<String> source = completeRawAsync(request, listener);
+		var bytes = new CompletableFuture<byte[]>();
+		source.whenComplete((body, failure) -> {
+			if (failure != null) {
+				bytes.completeExceptionally(failure);
+			}
+			else {
+				bytes.complete(body.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1));
+			}
+		});
+		bytes.whenComplete((ignored, failure) -> {
+			if (bytes.isCancelled()) {
+				source.cancel(true);
+			}
+		});
+		return bytes;
+	}
+
+	default CompletableFuture<byte[]> completeRawBytesAsync(UpstreamRequest request) {
+		return completeRawBytesAsync(request, HeaderListener.none());
 	}
 
 	default CompletableFuture<String> completeRawAsync(UpstreamRequest request, HeaderListener listener) {

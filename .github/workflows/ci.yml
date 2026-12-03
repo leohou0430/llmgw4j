@@ -56,6 +56,7 @@ jobs:
       - name: Verify both data planes against the same artifact
         run: |
           python3 bin/smoke-heartbeat-deadline.py
+          python3 bin/smoke-retry-deadline.py
           python3 bin/smoke-sse-line-limit.py
           bash bin/smoke-stream-errors.sh
           bash bin/smoke-v13-extensions.sh
@@ -67,6 +68,33 @@ jobs:
           python3 bin/smoke-admin-auth.py
           python3 bin/smoke-jwt-auth.py
           python3 bin/smoke-control-plane.py
+          python3 bin/smoke-mcp.py
+          python3 bin/smoke-gemini.py
+          bash bin/smoke-observability.sh
+          bash bin/smoke-hot-reload.sh webflux
+          bash bin/smoke-hot-reload.sh vt
+      - name: Verify billing lifecycle against the default artifact
+        env:
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.0.jar
+        run: python3 bin/smoke-billing.py
+      - name: Verify cross-device billing recovery on both engines
+        env:
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.0.jar
+        run: |
+          python3 -m unittest discover -s bin -p 'test_control_recovery.py'
+          BACKUP_DIR="/dev/shm/llmgw-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$BACKUP_DIR"
+          python3 - "$BACKUP_DIR" <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          backup = Path(sys.argv[1])
+          if backup.stat().st_dev == Path.cwd().stat().st_dev:
+              raise SystemExit("backup directory must be on another storage device")
+          PY
+          for engine in vt webflux; do
+            python3 bin/smoke-billing-recovery.py --engine "$engine" --backup-dir "$BACKUP_DIR"
+          done
       - name: Verify official Python SDK compatibility
         run: |
           python3 -m venv "$RUNNER_TEMP/sdk-venv"
@@ -74,6 +102,9 @@ jobs:
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
             --jar llmgw-app/target/llmgw-app-0.5.0.jar \
             --out "$RUNNER_TEMP/sdk-contracts"
+          "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
+            --jar llmgw-app/target/llmgw-app-0.5.0.jar \
+            --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify optional Redis profile (including JUnit)
         run: mvn -B -Predis clean verify
       - name: Verify combined optional profiles

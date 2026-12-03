@@ -1,0 +1,318 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] llmgw4j                                                            [pom]
+[INFO] llmgw-core                                                         [jar]
+[INFO] llmgw-billing                                                      [pom]
+[INFO] llmgw-billing-api                                                  [jar]
+[INFO] llmgw-persistence                                                  [pom]
+[INFO] llmgw-persistence-api                                              [jar]
+[INFO] llmgw-persistence-sqlite                                           [jar]
+[INFO] llmgw-billing-sqlite                                               [jar]
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-parent >------------------
+[INFO] Building llmgw4j 0.5.0                                             [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-parent ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] ------------------< io.github.leohou0430:llmgw-core >-------------------
+[INFO] Building llmgw-core 0.5.0                                          [2/8]
+[INFO]   from llmgw-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-core ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-core ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-core ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.leohou0430.llmgw.core.extension.ExtensionsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in io.github.leohou0430.llmgw.core.extension.ExtensionsTest
+[INFO] Running io.github.leohou0430.llmgw.core.extension.ExtensionContextTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in io.github.leohou0430.llmgw.core.extension.ExtensionContextTest
+[INFO] Running io.github.leohou0430.llmgw.core.config.GatewayPropertiesAdminTokenTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in io.github.leohou0430.llmgw.core.config.GatewayPropertiesAdminTokenTest
+[INFO] Running io.github.leohou0430.llmgw.core.protocol.ProtocolCodecTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.419 s -- in io.github.leohou0430.llmgw.core.protocol.ProtocolCodecTest
+[INFO] Running io.github.leohou0430.llmgw.core.protocol.ProtocolSpiTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in io.github.leohou0430.llmgw.core.protocol.ProtocolSpiTest
+[INFO] Running io.github.leohou0430.llmgw.core.protocol.ProtocolDiscoveryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in io.github.leohou0430.llmgw.core.protocol.ProtocolDiscoveryTest
+[INFO] Running io.github.leohou0430.llmgw.core.protocol.SsePayloadBoundaryTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in io.github.leohou0430.llmgw.core.protocol.SsePayloadBoundaryTest
+[INFO] Running io.github.leohou0430.llmgw.core.multipart.MultipartUploadTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in io.github.leohou0430.llmgw.core.multipart.MultipartUploadTest
+[INFO] Running io.github.leohou0430.llmgw.core.multipart.SpoolManagerTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.311 s -- in io.github.leohou0430.llmgw.core.multipart.SpoolManagerTest
+[INFO] Running io.github.leohou0430.llmgw.core.multipart.MultipartScannerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in io.github.leohou0430.llmgw.core.multipart.MultipartScannerTest
+[INFO] Running io.github.leohou0430.llmgw.core.routing.TaskRouteIsolationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in io.github.leohou0430.llmgw.core.routing.TaskRouteIsolationTest
+[INFO] Running io.github.leohou0430.llmgw.core.routing.RouteTableTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in io.github.leohou0430.llmgw.core.routing.RouteTableTest
+[INFO] Running io.github.leohou0430.llmgw.core.upstream.InputStreamSourceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in io.github.leohou0430.llmgw.core.upstream.InputStreamSourceTest
+[INFO] Running io.github.leohou0430.llmgw.core.upstream.UpstreamRequestTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in io.github.leohou0430.llmgw.core.upstream.UpstreamRequestTest
+[INFO] Running io.github.leohou0430.llmgw.core.upstream.ByteStreamTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in io.github.leohou0430.llmgw.core.upstream.ByteStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 101, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-billing >-----------------
+[INFO] Building llmgw-billing 0.5.0                                       [3/8]
+[INFO]   from llmgw-billing/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-billing ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-billing ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-billing ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] ---------------< io.github.leohou0430:llmgw-billing-api >---------------
+[INFO] Building llmgw-billing-api 0.5.0                                   [4/8]
+[INFO]   from llmgw-billing/llmgw-billing-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-billing-api ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-billing-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-billing-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-billing-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-billing/llmgw-billing-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-billing/llmgw-billing-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-billing-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-billing-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-billing/llmgw-billing-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-billing-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-billing-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------< io.github.leohou0430:llmgw-persistence >---------------
+[INFO] Building llmgw-persistence 0.5.0                                   [5/8]
+[INFO]   from llmgw-persistence/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] -------------< io.github.leohou0430:llmgw-persistence-api >-------------
+[INFO] Building llmgw-persistence-api 0.5.0                               [6/8]
+[INFO]   from llmgw-persistence/llmgw-persistence-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence-api ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-persistence-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-persistence-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-persistence-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-persistence-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-persistence-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------< io.github.leohou0430:llmgw-persistence-sqlite >------------
+[INFO] Building llmgw-persistence-sqlite 0.5.0                            [7/8]
+[INFO]   from llmgw-persistence/llmgw-persistence-sqlite/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence-sqlite ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-persistence-sqlite ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-persistence-sqlite ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-persistence-sqlite ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-sqlite/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-persistence-sqlite ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-persistence-sqlite ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.WalStorageGuardTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/Users/leo/.m2/repository/org/xerial/sqlite-jdbc/3.53.2.1/sqlite-jdbc-3.53.2.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.089 s -- in io.github.leohou0430.llmgw.persistence.sqlite.WalStorageGuardTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.SqliteUsageLedgerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.372 s -- in io.github.leohou0430.llmgw.persistence.sqlite.SqliteUsageLedgerTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.SqliteModuleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in io.github.leohou0430.llmgw.persistence.sqlite.SqliteModuleTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigratorTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigratorTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.TransactionIsolationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in io.github.leohou0430.llmgw.persistence.sqlite.TransactionIsolationTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.OnlineBackupManifestTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.291 s -- in io.github.leohou0430.llmgw.persistence.sqlite.OnlineBackupManifestTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.AuditAndObservationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.166 s -- in io.github.leohou0430.llmgw.persistence.sqlite.AuditAndObservationTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.SqliteContextTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.123 s -- in io.github.leohou0430.llmgw.persistence.sqlite.SqliteContextTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.RetentionAndStorageTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in io.github.leohou0430.llmgw.persistence.sqlite.RetentionAndStorageTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.SqliteKeyStoreTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.780 s -- in io.github.leohou0430.llmgw.persistence.sqlite.SqliteKeyStoreTest
+[INFO] Running io.github.leohou0430.llmgw.persistence.sqlite.BackupRestoreTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in io.github.leohou0430.llmgw.persistence.sqlite.BackupRestoreTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------< io.github.leohou0430:llmgw-billing-sqlite >--------------
+[INFO] Building llmgw-billing-sqlite 0.5.0                                [8/8]
+[INFO]   from llmgw-billing/llmgw-billing-sqlite/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-billing-sqlite ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-billing-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-billing-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-billing-sqlite ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-billing-sqlite ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-billing-sqlite ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-billing/llmgw-billing-sqlite/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-billing-sqlite ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-billing-sqlite ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.leohou0430.llmgw.billing.sqlite.BillingArchiveServiceTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/Users/leo/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.001 s -- in io.github.leohou0430.llmgw.billing.sqlite.BillingArchiveServiceTest
+[INFO] Running io.github.leohou0430.llmgw.billing.sqlite.SqliteBillingLedgerTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.826 s -- in io.github.leohou0430.llmgw.billing.sqlite.SqliteBillingLedgerTest
+[INFO] Running io.github.leohou0430.llmgw.billing.sqlite.SqliteTaskBillingLinkTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in io.github.leohou0430.llmgw.billing.sqlite.SqliteTaskBillingLinkTest
+[INFO] Running io.github.leohou0430.llmgw.billing.sqlite.BillingMeterTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in io.github.leohou0430.llmgw.billing.sqlite.BillingMeterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for llmgw4j 0.5.0:
+[INFO] 
+[INFO] llmgw4j ............................................ SUCCESS [  0.494 s]
+[INFO] llmgw-core ......................................... SUCCESS [  4.593 s]
+[INFO] llmgw-billing ...................................... SUCCESS [  0.016 s]
+[INFO] llmgw-billing-api .................................. SUCCESS [  0.152 s]
+[INFO] llmgw-persistence .................................. SUCCESS [  0.067 s]
+[INFO] llmgw-persistence-api .............................. SUCCESS [  0.090 s]
+[INFO] llmgw-persistence-sqlite ........................... SUCCESS [  4.824 s]
+[INFO] llmgw-billing-sqlite ............................... SUCCESS [  8.340 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.525 s
+[INFO] Finished at: 2026-12-02T13:18:50+08:00
+[INFO] ------------------------------------------------------------------------

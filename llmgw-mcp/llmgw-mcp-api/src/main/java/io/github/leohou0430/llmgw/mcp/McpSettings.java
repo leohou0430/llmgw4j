@@ -8,7 +8,7 @@ import java.util.List;
  *
  * @param servers 已声明的上游服务器与凭证（出口白名单）
  * @param rules 授权规则（默认拒绝语义）
- * @param maxBodyBytes 入站报文上限（实现额外设定值，配置来源须文档声明）
+ * @param maxBodyBytes 入站报文与上游响应上限（实现额外设定值，配置来源须文档声明）
  * @param allowedOrigins 允许的 Origin（空 = 不校验 Origin）
  * @param upstreamTimeoutMs 上游单次交换超时
  */

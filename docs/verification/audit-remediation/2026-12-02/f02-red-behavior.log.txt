@@ -1,0 +1,204 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] llmgw4j                                                            [pom]
+[INFO] llmgw-core                                                         [jar]
+[INFO] llmgw-provider                                                     [pom]
+[INFO] llmgw-provider-api                                                 [jar]
+[INFO] llmgw-provider-http-jdk                                            [jar]
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-parent >------------------
+[INFO] Building llmgw4j 0.5.0                                             [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-parent ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] ------------------< io.github.leohou0430:llmgw-core >-------------------
+[INFO] Building llmgw-core 0.5.0                                          [2/5]
+[INFO]   from llmgw-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-core ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-core ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-core ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-core ---
+[INFO] 
+[INFO] ----------------< io.github.leohou0430:llmgw-provider >-----------------
+[INFO] Building llmgw-provider 0.5.0                                      [3/5]
+[INFO]   from llmgw-provider/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-provider ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-provider ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-provider ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --------------< io.github.leohou0430:llmgw-provider-api >---------------
+[INFO] Building llmgw-provider-api 0.5.0                                  [4/5]
+[INFO]   from llmgw-provider/llmgw-provider-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-provider-api ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-provider-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-provider-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-provider-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-provider/llmgw-provider-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-provider/llmgw-provider-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-provider-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-provider-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-provider/llmgw-provider-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-provider-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-provider-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------< io.github.leohou0430:llmgw-provider-http-jdk >------------
+[INFO] Building llmgw-provider-http-jdk 0.5.0                             [5/5]
+[INFO]   from llmgw-provider/llmgw-provider-http-jdk/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-provider-http-jdk ---
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-provider-http-jdk ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-provider-http-jdk ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-provider-http-jdk ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-provider-http-jdk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-provider-http-jdk ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-provider/llmgw-provider-http-jdk/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-provider-http-jdk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-provider-http-jdk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.476 s <<< FAILURE! -- in io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest
+[ERROR] io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.contextOverflowKeepsItsStatusForFallbackClassification -- Time elapsed: 0.436 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException> but was: <java.lang.IllegalStateException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:68)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3223)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.assertStatus(BlockingStatusClassificationTest.java:42)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.contextOverflowKeepsItsStatusForFallbackClassification(BlockingStatusClassificationTest.java:24)
+Caused by: java.lang.IllegalStateException: io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException: upstream status 400: context_length_exceeded
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream$BlockingDeadline.failure(JdkHttpUpstream.java:509)
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream.streamRawBlocking(JdkHttpUpstream.java:468)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.lambda$assertStatus$1(BlockingStatusClassificationTest.java:42)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	... 4 more
+Caused by: io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException: upstream status 400: context_length_exceeded
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream.streamRawBlocking(JdkHttpUpstream.java:448)
+	... 6 more
+
+[ERROR] io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.rateLimitKeepsItsStatusAndRetryAfterForTheRetryPlanner -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException> but was: <java.lang.IllegalStateException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:68)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3223)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.assertStatus(BlockingStatusClassificationTest.java:42)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.rateLimitKeepsItsStatusAndRetryAfterForTheRetryPlanner(BlockingStatusClassificationTest.java:19)
+Caused by: java.lang.IllegalStateException: io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException: upstream status 429: rate limited
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream$BlockingDeadline.failure(JdkHttpUpstream.java:509)
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream.streamRawBlocking(JdkHttpUpstream.java:468)
+	at io.github.leohou0430.llmgw.provider.http.jdk.BlockingStatusClassificationTest.lambda$assertStatus$1(BlockingStatusClassificationTest.java:42)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	... 4 more
+Caused by: io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException: upstream status 429: rate limited
+	at io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpUpstream.streamRawBlocking(JdkHttpUpstream.java:448)
+	... 6 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BlockingStatusClassificationTest.contextOverflowKeepsItsStatusForFallbackClassification:24->assertStatus:42 Unexpected exception type thrown, expected: <io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException> but was: <java.lang.IllegalStateException>
+[ERROR]   BlockingStatusClassificationTest.rateLimitKeepsItsStatusAndRetryAfterForTheRetryPlanner:19->assertStatus:42 Unexpected exception type thrown, expected: <io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException> but was: <java.lang.IllegalStateException>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for llmgw4j 0.5.0:
+[INFO] 
+[INFO] llmgw4j ............................................ SUCCESS [  0.691 s]
+[INFO] llmgw-core ......................................... SUCCESS [  2.564 s]
+[INFO] llmgw-provider ..................................... SUCCESS [  0.017 s]
+[INFO] llmgw-provider-api ................................. SUCCESS [  0.076 s]
+[INFO] llmgw-provider-http-jdk ............................ FAILURE [  4.210 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.799 s
+[INFO] Finished at: 2026-12-01T19:17:32+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project llmgw-provider-http-jdk: There are test failures.
+[ERROR] 
+[ERROR] See /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-provider/llmgw-provider-http-jdk/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :llmgw-provider-http-jdk

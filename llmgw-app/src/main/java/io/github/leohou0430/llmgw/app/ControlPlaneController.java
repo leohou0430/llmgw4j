@@ -66,11 +66,8 @@ public class ControlPlaneController {
 		return io.github.leohou0430.llmgw.app.ControlAccess.account(authorizer, sid);
 	}
 
-	private static void requireBodyRead(io.github.leohou0430.llmgw.identity.Account account) {
-		if (!authorizationStatic()
-			.decide(subjectOf(account), Action.BODY_READ,
-					new Target(account.scope().tenantId(), account.scope().projectId()))
-			.allowed()) {
+	private static void requireBodyRead(io.github.leohou0430.llmgw.identity.Account account, Target target) {
+		if (!authorizationStatic().decide(subjectOf(account), Action.BODY_READ, target).allowed()) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "body read not allowed for this role/scope");
 		}
 	}
@@ -132,9 +129,9 @@ public class ControlPlaneController {
 	public Map<String, Object> payload(@PathVariable("id") String id,
 			@CookieValue(name = "llmgw_sid", required = false) String sid) {
 		var account = currentAccount(authorizer, sid);
-		requireBodyRead(account);
 		var record = payloads.get(id)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "payload not found"));
+		requireBodyRead(account, new Target(record.tenantId(), record.projectId()));
 		Map<String, Object> out = new LinkedHashMap<>();
 		out.put("id", record.id());
 		out.put("tenantId", record.tenantId());

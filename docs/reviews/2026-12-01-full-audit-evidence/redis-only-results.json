@@ -1,0 +1,11 @@
+{
+  "profile": "redis",
+  "clean": true,
+  "result": "BUILD SUCCESS",
+  "counts": {
+    "tests": 1451,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

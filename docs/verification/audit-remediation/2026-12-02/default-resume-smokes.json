@@ -1,0 +1,91 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/default-verified.jar",
+  "sha256": "b742a148579d926f47baa20ee46996ffe14c423cec6790295bd64bc1607f81c3",
+  "native": false,
+  "engine": null,
+  "commands": [
+    {
+      "script": "smoke-v13-extensions.sh",
+      "command": [
+        "bash",
+        "bin/smoke-v13-extensions.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 39.908,
+      "log": "/tmp/llmgw-remediation-20261201/default-resume-smoke-v13-extensions.sh.log",
+      "ports": {
+        "PORT": "56767",
+        "MOCK_PORT": "56768",
+        "BAD_URL": "http://127.0.0.1:56769/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-v13-hardening.sh",
+      "command": [
+        "bash",
+        "bin/smoke-v13-hardening.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 80.799,
+      "log": "/tmp/llmgw-remediation-20261201/default-resume-smoke-v13-hardening.sh.log",
+      "ports": {
+        "PORT": "57379",
+        "MOCK_PORT": "57380",
+        "BAD_URL": "http://127.0.0.1:57381/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-multi-protocol.sh",
+      "command": [
+        "bash",
+        "bin/smoke-multi-protocol.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 167.017,
+      "log": "/tmp/llmgw-remediation-20261201/default-resume-smoke-multi-protocol.sh.log",
+      "ports": {
+        "PORT": "58360",
+        "MOCK_PORT": "58361",
+        "BAD_URL": "http://127.0.0.1:58362/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing-recovery-vt",
+      "command": [
+        "python3",
+        "bin/smoke-billing-recovery.py",
+        "--engine",
+        "vt",
+        "--backup-dir",
+        "/tmp/llmgw-remediation-20261201/recovery-domain"
+      ],
+      "exit_code": 0,
+      "seconds": 15.344,
+      "log": "/tmp/llmgw-remediation-20261201/default-resume-smoke-billing-recovery-vt.log",
+      "ports": {
+        "PORT": "60554",
+        "MOCK_PORT": "60555",
+        "BAD_URL": "http://127.0.0.1:60556/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing-recovery-webflux",
+      "command": [
+        "python3",
+        "bin/smoke-billing-recovery.py",
+        "--engine",
+        "webflux",
+        "--backup-dir",
+        "/tmp/llmgw-remediation-20261201/recovery-domain"
+      ],
+      "exit_code": 0,
+      "seconds": 18.456,
+      "log": "/tmp/llmgw-remediation-20261201/default-resume-smoke-billing-recovery-webflux.log",
+      "ports": {
+        "PORT": "60765",
+        "MOCK_PORT": "60766",
+        "BAD_URL": "http://127.0.0.1:60767/mock/v1"
+      }
+    }
+  ]
+}

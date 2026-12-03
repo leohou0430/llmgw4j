@@ -16,6 +16,8 @@ public enum Action {
 	/** Chapter-9 §9.5.4：审批工作流读（待决列表），观察者可读。 */
 	APPROVAL_READ,
 	/** Chapter-9 §9.5.4：审批决策/撤销（批准 ≠ 放行，执行前仍需重校验）。 */
-	APPROVAL_DECIDE
+	APPROVAL_DECIDE,
+	/** 灾难恢复核对完成后打开数据面闸门，仅平台管理员。 */
+	RECOVERY_OPEN
 
 }

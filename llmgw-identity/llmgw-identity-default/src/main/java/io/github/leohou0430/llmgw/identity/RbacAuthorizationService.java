@@ -25,7 +25,7 @@ public final class RbacAuthorizationService implements AuthorizationService {
 			Action.BILLING_READ, Action.RECORDING_READ, Action.APPROVAL_READ);
 
 	private static final Set<Action> PLATFORM_ONLY = Set.of(Action.TENANT_MANAGE, Action.SOURCE_MANAGE,
-			Action.BILLING_MANAGE, Action.PRICE_PUBLISH);
+			Action.BILLING_MANAGE, Action.PRICE_PUBLISH, Action.RECOVERY_OPEN);
 
 	/** 正文导出是数据离开控制面边界的动作，仅平台管理员可发起。 */
 	private static final Set<Action> PLATFORM_ONLY_EXPORT = Set.of(Action.BODY_EXPORT);

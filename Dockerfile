@@ -4,7 +4,7 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /src
 ARG MAVEN_PROFILES=""
 COPY . .
-RUN mvn -q -B $MAVEN_PROFILES verify
+RUN mvn -q -B $MAVEN_PROFILES clean verify
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app

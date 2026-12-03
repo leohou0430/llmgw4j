@@ -129,6 +129,33 @@ class AdminTokenMigrationFilterTest {
 	}
 
 	@Test
+	void servletUnconfiguredRejectsRemoteAdminButKeepsLocalDemoAndOtherSurfaces() throws Exception {
+		MockHttpServletRequest remote = new MockHttpServletRequest("GET", "/admin/routes");
+		remote.setRemoteAddr("203.0.113.5");
+		MockFilterChain remoteChain = new MockFilterChain();
+		MockHttpServletResponse denied = new MockHttpServletResponse();
+
+		servlet(AdminTokenMode.DISABLED, "", false).doFilter(remote, denied, remoteChain);
+
+		assertEquals(HttpStatus.FORBIDDEN.value(), denied.getStatus());
+		assertNull(remoteChain.getRequest());
+
+		MockHttpServletRequest local = new MockHttpServletRequest("GET", "/admin/routes");
+		local.setRemoteAddr("127.0.0.1");
+		MockFilterChain localChain = new MockFilterChain();
+		servlet(AdminTokenMode.DISABLED, "", false).doFilter(local, new MockHttpServletResponse(), localChain);
+		assertNotNull(localChain.getRequest());
+
+		for (String path : new String[] { "/control/status", "/admin/console" }) {
+			MockHttpServletRequest request = new MockHttpServletRequest("GET", path);
+			request.setRemoteAddr("203.0.113.5");
+			MockFilterChain chain = new MockFilterChain();
+			servlet(AdminTokenMode.DISABLED, "", false).doFilter(request, new MockHttpServletResponse(), chain);
+			assertNotNull(chain.getRequest(), path);
+		}
+	}
+
+	@Test
 	void reactiveDisabledRejectsAndMigrationAuditsLoopback() {
 		MockServerWebExchange denied = MockServerWebExchange.from(MockServerHttpRequest.get("/admin/routes")
 			.header("X-Admin-Token", "legacy")
@@ -154,6 +181,40 @@ class AdminTokenMigrationFilterTest {
 		assertTrue(allowedChain.get());
 		assertTrue(
 				audit.recent("platform", 10).stream().anyMatch(entry -> entry.action().equals("admin.legacy-token")));
+	}
+
+	@Test
+	void reactiveUnconfiguredRejectsRemoteAdminButKeepsLocalDemoAndOtherSurfaces() {
+		MockServerWebExchange denied = MockServerWebExchange
+			.from(MockServerHttpRequest.get("/admin/routes").remoteAddress(new InetSocketAddress("203.0.113.5", 5555)));
+		AtomicBoolean deniedChain = new AtomicBoolean();
+		reactive(AdminTokenMode.DISABLED, "", false).filter(denied, exchange -> {
+			deniedChain.set(true);
+			return Mono.empty();
+		}).block();
+
+		assertEquals(HttpStatus.FORBIDDEN, denied.getResponse().getStatusCode());
+		assertTrue(!deniedChain.get());
+
+		MockServerWebExchange allowed = MockServerWebExchange
+			.from(MockServerHttpRequest.get("/admin/routes").remoteAddress(new InetSocketAddress("127.0.0.1", 5555)));
+		AtomicBoolean allowedChain = new AtomicBoolean();
+		reactive(AdminTokenMode.DISABLED, "", false).filter(allowed, exchange -> {
+			allowedChain.set(true);
+			return Mono.empty();
+		}).block();
+		assertTrue(allowedChain.get());
+
+		for (String path : new String[] { "/control/status", "/admin/console" }) {
+			MockServerWebExchange exchange = MockServerWebExchange
+				.from(MockServerHttpRequest.get(path).remoteAddress(new InetSocketAddress("203.0.113.5", 5555)));
+			AtomicBoolean chainCalled = new AtomicBoolean();
+			reactive(AdminTokenMode.DISABLED, "", false).filter(exchange, ignored -> {
+				chainCalled.set(true);
+				return Mono.empty();
+			}).block();
+			assertTrue(chainCalled.get(), path);
+		}
 	}
 
 }

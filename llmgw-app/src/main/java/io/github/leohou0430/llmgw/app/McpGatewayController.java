@@ -7,13 +7,20 @@ import io.github.leohou0430.llmgw.mcp.McpGatewayService;
 import io.github.leohou0430.llmgw.mcp.McpHttpRequest;
 import io.github.leohou0430.llmgw.mcp.McpHttpResponse;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.core.io.buffer.DataBufferLimitException;
+import org.springframework.core.io.buffer.DataBufferUtils;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
+
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -31,6 +38,7 @@ import java.util.Map;
  * </p>
  */
 @RestController
+@Import(McpBodyConfiguration.class)
 public class McpGatewayController {
 
 	private final ObjectProvider<McpGatewayService> gateway;
@@ -50,13 +58,32 @@ public class McpGatewayController {
 	}
 
 	@PostMapping("/mcp/{server}")
-	public ResponseEntity<byte[]> handle(@PathVariable("server") String server,
-			@RequestHeader(required = false) HttpHeaders requestHeaders,
-			@RequestBody(required = false) byte[] rawBody) {
+	public Mono<ResponseEntity<byte[]>> handle(@PathVariable("server") String server,
+			@RequestHeader(required = false) HttpHeaders requestHeaders, Flux<DataBuffer> rawBody) {
 		McpGatewayService service = gateway.getIfAvailable();
 		if (service == null) {
-			return jsonRpc(404, "mcp gateway disabled");
+			return Mono.just(jsonRpc(404, "mcp gateway disabled"));
 		}
+		long cap = properties.getMcp().isEnabled() ? properties.getMcp().getMaxBodyBytes() : 1024 * 1024;
+		long declared = requestHeaders.getContentLength();
+		if (declared > cap) {
+			return Mono.just(jsonRpc(413, "request body exceeds mcp.max-body-bytes"));
+		}
+		return DataBufferUtils.join(rawBody, (int) Math.min(cap, Integer.MAX_VALUE)).map(buffer -> {
+			byte[] bytes = new byte[buffer.readableByteCount()];
+			buffer.read(bytes);
+			DataBufferUtils.release(buffer);
+			return bytes;
+		})
+			.defaultIfEmpty(new byte[0])
+			.publishOn(Schedulers.boundedElastic())
+			.flatMap(bytes -> Mono.fromCallable(() -> forward(server, requestHeaders, bytes, service)))
+			.onErrorResume(DataBufferLimitException.class,
+					e -> Mono.just(jsonRpc(413, "request body exceeds mcp.max-body-bytes")));
+	}
+
+	private ResponseEntity<byte[]> forward(String server, HttpHeaders requestHeaders, byte[] body,
+			McpGatewayService service) {
 		// 第一步：认证（稳定主体映射；协议元数据不参与身份判断）。
 		String authorization = requestHeaders.getFirst("Authorization");
 		String token = bearer(authorization);
@@ -75,12 +102,6 @@ public class McpGatewayController {
 			return jsonRpc(401, "unattributed subject: key metadata must carry tenant and project");
 		}
 
-		// 报文按 MCP 上限校验（控制器不再依赖 Servlet 流；两引擎注解绑定一致）。
-		long cap = properties.getMcp().isEnabled() ? properties.getMcp().getMaxBodyBytes() : 1024 * 1024;
-		byte[] body = rawBody == null ? new byte[0] : rawBody;
-		if (body.length > cap) {
-			return jsonRpc(413, "request body exceeds mcp.max-body-bytes");
-		}
 		Map<String, List<String>> headers = new LinkedHashMap<>();
 		requestHeaders.forEach((name, values) -> headers.put(name, List.copyOf(values)));
 		McpHttpResponse response = service

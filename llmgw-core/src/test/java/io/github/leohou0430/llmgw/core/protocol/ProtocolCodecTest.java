@@ -17,6 +17,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ProtocolCodecTest {
 
 	@Test
+	void audioRequestsDoNotInventDurationUnits() {
+		assertEquals(0, ProtocolCodec.parse(ProtocolKind.SPEECH, "{\"model\":\"tts\",\"input\":\"hello\"}").units());
+		byte[] multipart = ("--b\r\nContent-Disposition: form-data; name=\"model\"\r\n\r\nwhisper\r\n" + "--b--\r\n")
+			.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		assertEquals(0, Protocols.of(ProtocolKind.TRANSCRIPTIONS).parse(multipart).units());
+	}
+
+	@Test
 	void chatParseExtractsModelStreamAndPromptSkippingUnknownFields() {
 		String body = """
 				{"model":"qwen-plus","stream":true,"temperature":0.7,

@@ -95,13 +95,33 @@ public class JwtTokenValidator implements TokenValidator {
 			if (sub.isBlank()) {
 				sub = "anonymous";
 			}
+			java.util.Map<String, String> metadata = new java.util.HashMap<>();
+			String tenant = scopeClaim(claims, "tenant_id");
+			String project = scopeClaim(claims, "project_id");
+			if (tenant != null) {
+				metadata.put("llmgw.tenantId", tenant);
+			}
+			if (project != null) {
+				metadata.put("llmgw.projectId", project);
+			}
 			return Optional.of(new ApiKeyRegistry.ApiKey("jwt:" + sub, sub, quotaTokens, Set.of(), 0, "jwt", 0,
-					java.util.Map.of()));
+					java.util.Map.copyOf(metadata)));
 		}
 		catch (Exception e) {
 			log.debug("JWT validation failed: {}", e.toString());
 			return Optional.empty();
 		}
+	}
+
+	private static String scopeClaim(JsonNode claims, String name) {
+		if (!claims.has(name)) {
+			return null;
+		}
+		JsonNode claim = claims.get(name);
+		if (!claim.isTextual() || claim.textValue().isBlank()) {
+			throw new IllegalArgumentException("malformed JWT scope claim: " + name);
+		}
+		return claim.textValue();
 	}
 
 	private byte[] hmac(String data) throws Exception {

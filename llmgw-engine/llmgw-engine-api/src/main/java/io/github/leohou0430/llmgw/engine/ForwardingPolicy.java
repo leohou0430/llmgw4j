@@ -234,6 +234,11 @@ public final class ForwardingPolicy {
 		if (error instanceof UpstreamStatusException status) {
 			return status.status() == 429;
 		}
+		return provenNotDelivered(error);
+	}
+
+	/** Connection-stage failures prove that no HTTP request reached the upstream. */
+	public static boolean provenNotDelivered(Throwable error) {
 		for (Throwable cause = error; cause != null; cause = cause.getCause()) {
 			if (cause instanceof java.net.ConnectException || cause instanceof java.net.UnknownHostException
 					|| cause instanceof java.net.http.HttpConnectTimeoutException) {
@@ -317,6 +322,17 @@ public final class ForwardingPolicy {
 		public void checkBeforeAttempt(int nextOrdinal) {
 			if (exhausted()) {
 				throw new DeadlineExceededException(remainingMs(), nextOrdinal);
+			}
+		}
+
+		/** Reject a retry before waiting when its delay cannot fund another attempt. */
+		public void checkDelayBeforeAttempt(long delayMs, int nextOrdinal) {
+			if (deadlineNanos == Long.MAX_VALUE) {
+				return;
+			}
+			long remaining = remainingMs();
+			if (remaining < MIN_USABLE_MS || Math.max(0, delayMs) > remaining - MIN_USABLE_MS) {
+				throw new DeadlineExceededException(remaining, nextOrdinal);
 			}
 		}
 

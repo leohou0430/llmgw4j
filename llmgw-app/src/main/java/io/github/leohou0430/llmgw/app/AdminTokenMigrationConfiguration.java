@@ -90,7 +90,7 @@ public class AdminTokenMigrationConfiguration {
 		protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
 				throws ServletException, IOException {
 			String path = request.getRequestURI();
-			if (!guarded(path) || !presentsLegacyToken(request) || !guard.legacyTokenConfigured()) {
+			if (!guarded(path) || (!presentsLegacyToken(request) && guard.legacyTokenConfigured())) {
 				chain.doFilter(request, response);
 				return;
 			}
@@ -123,7 +123,7 @@ public class AdminTokenMigrationConfiguration {
 		@Override
 		public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
 			String path = exchange.getRequest().getPath().value();
-			if (!guarded(path) || !presentsLegacyToken(exchange.getRequest()) || !guard.legacyTokenConfigured()) {
+			if (!guarded(path) || (!presentsLegacyToken(exchange.getRequest()) && guard.legacyTokenConfigured())) {
 				return chain.filter(exchange);
 			}
 			String client = remoteAddress(exchange.getRequest());

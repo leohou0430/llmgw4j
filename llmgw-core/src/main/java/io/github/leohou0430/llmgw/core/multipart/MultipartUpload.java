@@ -3,6 +3,11 @@ package io.github.leohou0430.llmgw.core.multipart;
 import io.github.leohou0430.llmgw.core.upstream.ByteStream;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.Map;
 
 /**
@@ -81,6 +86,22 @@ public final class MultipartUpload {
 
 		public long bodyLength() {
 			return spool.size();
+		}
+
+		public String sha256() throws IOException {
+			try {
+				MessageDigest digest = MessageDigest.getInstance("SHA-256");
+				try (InputStream in = Files.newInputStream(spool.path())) {
+					byte[] buffer = new byte[16 * 1024];
+					for (int n = in.read(buffer); n >= 0; n = in.read(buffer)) {
+						digest.update(buffer, 0, n);
+					}
+				}
+				return HexFormat.of().formatHex(digest.digest());
+			}
+			catch (NoSuchAlgorithmException impossible) {
+				throw new IllegalStateException(impossible);
+			}
 		}
 
 		/** Byte-faithful replay for the upstream POST; termination releases the spool. */

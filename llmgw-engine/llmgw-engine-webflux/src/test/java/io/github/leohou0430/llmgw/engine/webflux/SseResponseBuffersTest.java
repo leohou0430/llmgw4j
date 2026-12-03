@@ -12,12 +12,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SseResponseBuffersTest {
 
-	@SuppressWarnings("unchecked")
-	private Flux<DataBuffer> encode(Flux<String> source) throws Exception {
-		var type = Class.forName("io.github.leohou0430.llmgw.engine.webflux.SseResponseBuffers");
-		var method = type.getDeclaredMethod("encode", Flux.class, DataBufferFactory.class);
-		method.setAccessible(true);
-		return (Flux<DataBuffer>) method.invoke(null, source, DefaultDataBufferFactory.sharedInstance);
+	private Flux<DataBuffer> encode(Flux<String> source) {
+		return SseResponseBuffers.encode(source, DefaultDataBufferFactory.sharedInstance, line -> {
+		});
 	}
 
 	@Test

@@ -24,7 +24,6 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -68,23 +67,9 @@ class MockUpstreamDeepSeekTest {
 		properties.getMock().setChunks(chunks);
 		properties.getMock().setDelayMs(0);
 		properties.getMock().setChunkIntervalMs(0);
-		// The OS can hand the just-released probe port to an outbound connection, so
-		// retry the bind.
-		for (int attempt = 0;; attempt++) {
-			try (ServerSocket socket = new ServerSocket(0)) {
-				port = socket.getLocalPort();
-			}
-			properties.getMock().setPort(port);
-			try {
-				mock = new MockUpstreamServer(properties);
-				return;
-			}
-			catch (IllegalStateException e) {
-				if (attempt >= 7) {
-					throw e;
-				}
-			}
-		}
+		properties.getMock().setPort(0);
+		mock = new MockUpstreamServer(properties);
+		port = mock.port();
 	}
 
 	@AfterEach

@@ -1,0 +1,257 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+  "sha256": "4a3a68ab5fe4570d42008f37b2032577cf53171410b2b6e7d3f12dbeedc4cba1",
+  "native": true,
+  "engine": "webflux",
+  "commands": [
+    {
+      "script": "smoke-retry-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-retry-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.212,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-retry-deadline.py.log",
+      "ports": {
+        "PORT": "60821",
+        "MOCK_PORT": "60822",
+        "BAD_URL": "http://127.0.0.1:60823/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-heartbeat-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 5.244,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-heartbeat-deadline.py.log",
+      "ports": {
+        "PORT": "60892",
+        "MOCK_PORT": "60893",
+        "BAD_URL": "http://127.0.0.1:60894/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-sse-line-limit.py",
+      "command": [
+        "python3",
+        "bin/smoke-sse-line-limit.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.479,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-sse-line-limit.py.log",
+      "ports": {
+        "PORT": "60982",
+        "MOCK_PORT": "60983",
+        "BAD_URL": "http://127.0.0.1:60984/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-mcp.py",
+      "command": [
+        "python3",
+        "bin/smoke-mcp.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.572,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-mcp.py.log",
+      "ports": {
+        "PORT": "61042",
+        "MOCK_PORT": "61043",
+        "BAD_URL": "http://127.0.0.1:61044/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-control-plane.py",
+      "command": [
+        "python3",
+        "bin/smoke-control-plane.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 10.338,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-control-plane.py.log",
+      "ports": {
+        "PORT": "61124",
+        "MOCK_PORT": "61125",
+        "BAD_URL": "http://127.0.0.1:61126/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-jwt-auth.py",
+      "command": [
+        "python3",
+        "bin/smoke-jwt-auth.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.265,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-jwt-auth.py.log",
+      "ports": {
+        "PORT": "61490",
+        "MOCK_PORT": "61491",
+        "BAD_URL": "http://127.0.0.1:61492/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-gemini.py",
+      "command": [
+        "python3",
+        "bin/smoke-gemini.py",
+        "--engine",
+        "webflux",
+        "--binary"
+      ],
+      "exit_code": 0,
+      "seconds": 3.716,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-gemini.py.log",
+      "ports": {
+        "PORT": "61585",
+        "MOCK_PORT": "61586",
+        "BAD_URL": "http://127.0.0.1:61587/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing.py",
+      "command": [
+        "python3",
+        "bin/smoke-billing.py",
+        "--engine",
+        "webflux",
+        "--binary"
+      ],
+      "exit_code": 0,
+      "seconds": 3.742,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-billing.py.log",
+      "ports": {
+        "PORT": "61643",
+        "MOCK_PORT": "61644",
+        "BAD_URL": "http://127.0.0.1:61645/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-tenant-isolation.py",
+      "command": [
+        "python3",
+        "bin/smoke-tenant-isolation.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.78,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-tenant-isolation.py.log",
+      "ports": {
+        "PORT": "61709",
+        "MOCK_PORT": "61710",
+        "BAD_URL": "http://127.0.0.1:61711/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-stream-errors.sh",
+      "command": [
+        "bash",
+        "bin/smoke-stream-errors.sh",
+        "webflux"
+      ],
+      "exit_code": 0,
+      "seconds": 77.893,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-stream-errors.sh.log",
+      "ports": {
+        "PORT": "61784",
+        "MOCK_PORT": "61785",
+        "BAD_URL": "http://127.0.0.1:61786/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-v13-extensions.sh",
+      "command": [
+        "bash",
+        "bin/smoke-v13-extensions.sh",
+        "webflux"
+      ],
+      "exit_code": 0,
+      "seconds": 8.547,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-v13-extensions.sh.log",
+      "ports": {
+        "PORT": "63020",
+        "MOCK_PORT": "63021",
+        "BAD_URL": "http://127.0.0.1:63022/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-v13-hardening.sh",
+      "command": [
+        "bash",
+        "bin/smoke-v13-hardening.sh",
+        "webflux"
+      ],
+      "exit_code": 0,
+      "seconds": 20.727,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-v13-hardening.sh.log",
+      "ports": {
+        "PORT": "63187",
+        "MOCK_PORT": "63188",
+        "BAD_URL": "http://127.0.0.1:63189/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-multi-protocol.sh",
+      "command": [
+        "bash",
+        "bin/smoke-multi-protocol.sh",
+        "webflux"
+      ],
+      "exit_code": 0,
+      "seconds": 32.721,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-multi-protocol.sh.log",
+      "ports": {
+        "PORT": "63466",
+        "MOCK_PORT": "63467",
+        "BAD_URL": "http://127.0.0.1:63468/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing-recovery-webflux",
+      "command": [
+        "python3",
+        "bin/smoke-billing-recovery.py",
+        "--engine",
+        "webflux",
+        "--backup-dir",
+        "/tmp/llmgw-remediation-20261201/recovery-domain",
+        "--binary"
+      ],
+      "exit_code": 0,
+      "seconds": 6.921,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-billing-recovery-webflux.log",
+      "ports": {
+        "PORT": "63891",
+        "MOCK_PORT": "63892",
+        "BAD_URL": "http://127.0.0.1:63893/mock/v1"
+      }
+    }
+  ]
+}

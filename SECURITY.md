@@ -15,7 +15,7 @@
 
 1. **单进程Java + SQLite**：密钥、累计token额度、目录、会话、审计与已发布路由共用本实例数据库。不支持多网关副本共享SQLite；Redis可选治理不改变这个范围。
 2. **管理入口**：`/control`使用账号/会话/角色及真实租户项目关系；写入需要CSRF。首次从外部设置`LLMGW_ADMIN_USERNAME`、`LLMGW_ADMIN_PASSWORD`，没有默认管理密码或公开注册。HTTPS设置`gateway.control-cookie-secure=true`，管理入口应放在受信网络。
-3. **旧管理接口的本地演示例外**：完整和只读legacy token都未配置时，旧`/admin`仍保持本地演示开放语义，不能暴露到共享网络。生产校验要求非空完整管理token；配置legacy凭据后`gateway.admin-token-mode=disabled`默认拒绝携带legacy token的旧管理访问。需要迁移时显式启用`migration`并限制来源网络；只读token不授权写入。
+3. **旧管理接口的本地演示例外**：完整和只读legacy token都未配置时，旧`/admin`仅按直连socket的loopback来源放行，远程匿名请求返回403；不要把这种实例放在会把客户端连接终结为loopback的反向代理后。生产校验要求非空完整管理token；配置legacy凭据后`gateway.admin-token-mode=disabled`默认拒绝携带legacy token的旧管理访问。需要迁移时显式启用`migration`并限制来源网络；只读token不授权写入。
 4. **客户端与供应商凭据分开**：生产必须替换demo客户端key并关闭mock。SQLite客户端key始终保存摘要；新库仅导入一次旧JSON/配置key，吊销后重启不会复活。生产路由发布通过`secretId`引用外部根密钥加密的凭据，禁止直接发布明文`apiKey`。
 5. **根密钥与备份**：`LLMGW_ROOT_KEY`用于供应商凭据及带凭据的资源来源快照。根密钥缺失时相关功能失败关闭。根密钥单独保管；SQLite采用一致性备份，不能只复制正在写入的主库。数据库目录限制访问，保留WAL/SHM所在持久卷。
 6. **额度语义**：项目总额与key子上限原子预留；权威usage用于结算，未知上游结果跨重启保守占额。估算预留并不是生成输出硬上限，实际结算可能超出原估算。管理员核实未知用量、给出原因并审计后才可核对；不能清除当前在途请求。金额预算仍是实验能力，不提供财务级硬预算。

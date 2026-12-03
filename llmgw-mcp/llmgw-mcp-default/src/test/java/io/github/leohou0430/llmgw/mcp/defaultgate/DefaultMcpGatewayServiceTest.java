@@ -2,6 +2,7 @@ package io.github.leohou0430.llmgw.mcp.defaultgate;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import io.github.leohou0430.llmgw.core.extension.ExtensionContext;
 import io.github.leohou0430.llmgw.mcp.McpAccessPolicy;
 import io.github.leohou0430.llmgw.mcp.McpGatewayService;
 import io.github.leohou0430.llmgw.mcp.McpHttpRequest;
@@ -22,9 +23,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -87,7 +94,13 @@ class DefaultMcpGatewayServiceTest {
 				}
 				else {
 					status = 200;
-					payload = targetResponse.getBytes(StandardCharsets.UTF_8);
+					if (targetResponse.equals("{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"ok\":true}}")) {
+						var reply = (tools.jackson.databind.node.ObjectNode) MAPPER.readTree(targetResponse);
+						reply.set("id", request.get("id"));
+						payload = MAPPER.writeValueAsBytes(reply);
+					}
+					else
+						payload = targetResponse.getBytes(StandardCharsets.UTF_8);
 				}
 				extraHeaders.forEach((k, v) -> exchange.getResponseHeaders().put(k, new ArrayList<>(v)));
 				exchange.getResponseHeaders().set("Content-Type", targetContentType);
@@ -112,6 +125,8 @@ class DefaultMcpGatewayServiceTest {
 
 	private final List<FakeUpstream> upstreams = new ArrayList<>();
 
+	private final List<DefaultMcpGatewayService> gateways = new ArrayList<>();
+
 	private FakeUpstream modernUpstream() throws IOException {
 		FakeUpstream upstream = new FakeUpstream(false);
 		upstreams.add(upstream);
@@ -126,6 +141,7 @@ class DefaultMcpGatewayServiceTest {
 
 	@AfterEach
 	void tearDown() {
+		gateways.forEach(DefaultMcpGatewayService::close);
 		upstreams.forEach(FakeUpstream::close);
 	}
 
@@ -139,8 +155,11 @@ class DefaultMcpGatewayServiceTest {
 				maxBodyBytes, origins, 5000);
 	}
 
-	private static McpGatewayService service(McpSettings settings) {
-		return new DefaultMcpGatewayService(settings, new ConfiguredMcpAccessPolicy(settings));
+	private McpGatewayService service(McpSettings settings) {
+		DefaultMcpGatewayService gateway = new DefaultMcpGatewayService(settings,
+				new ConfiguredMcpAccessPolicy(settings));
+		gateways.add(gateway);
+		return gateway;
 	}
 
 	private static McpHttpRequest post(String path, Map<String, List<String>> headers, String body) {
@@ -372,17 +391,16 @@ class DefaultMcpGatewayServiceTest {
 	}
 
 	@Test
-	void highRiskToolSuspendsForApprovalInsteadOfExecuting() throws IOException {
+	void highRiskToolFailsClosedWhenApprovalStoreIsAbsent() throws IOException {
 		FakeUpstream upstream = modernUpstream();
 		McpSettings settings = settings(upstream, false, "up-secret",
 				List.of(new McpRule("user-1", "tools", "refund", "require-approval")), List.of(), 0);
 		McpGatewayService gateway = service(settings);
 		McpHttpResponse response = gateway
 			.handle(post("/mcp/tools", mirrorHeaders("2026-07-28", "tools/call", "refund"), toolsCallBody("refund")));
-		assertEquals(202, response.status());
-		JsonNode body = parseBody(response);
-		assertTrue(body.path("approvalRequired").asBoolean());
-		assertEquals("tools/refund", body.path("approvalTarget").asString());
+		assertEquals(503, response.status());
+		assertTrue(
+				parseBody(response).path("error").path("message").asString().contains("approval workflow unavailable"));
 		assertEquals(0, upstream.received.size());
 	}
 
@@ -406,6 +424,32 @@ class DefaultMcpGatewayServiceTest {
 	}
 
 	@Test
+	void extensionContextClosesOwnedHttpClientAndCloseIsIdempotent() throws Exception {
+		FakeUpstream upstream = modernUpstream();
+		McpSettings settings = settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")),
+				List.of(), 0);
+		McpGatewayService gateway;
+		try (ExtensionContext context = new ExtensionContext()) {
+			context.external(McpSettings.class, settings);
+			context.loadModule("mcp-default");
+			context.seal();
+			gateway = context.get(McpGatewayService.class);
+			assertEquals(200,
+					gateway
+						.handle(post("/mcp/tools", mirrorHeaders("2026-07-28", "tools/call", "get_weather"),
+								toolsCallBody("get_weather")))
+						.status());
+		}
+		AutoCloseable closeable = assertInstanceOf(AutoCloseable.class, gateway);
+		closeable.close();
+		closeable.close();
+		McpHttpResponse response = gateway.handle(post("/mcp/tools",
+				mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather")));
+		assertEquals(502, response.status());
+		assertTrue(new String(response.body(), StandardCharsets.UTF_8).contains("closed"));
+	}
+
+	@Test
 	void oversizedBodyIsRejectedBeforeUpstream() throws IOException {
 		FakeUpstream upstream = modernUpstream();
 		McpGatewayService gateway = service(
@@ -414,6 +458,164 @@ class DefaultMcpGatewayServiceTest {
 				mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather")));
 		assertEquals(400, response.status());
 		assertTrue(new String(response.body(), StandardCharsets.UTF_8).contains("exceeds 64 bytes"));
+	}
+
+	@Test
+	void oversizedUpstreamResponseBecomesMcpErrorForJsonAndSse() throws IOException {
+		FakeUpstream upstream = modernUpstream();
+		String requestBody = toolsCallBody("get_weather");
+		long cap = requestBody.getBytes(StandardCharsets.UTF_8).length + 32;
+		McpGatewayService gateway = service(
+				settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")), List.of(), cap));
+		String largeResult = "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"value\":\"" + "x".repeat((int) cap) + "\"}}";
+		for (String contentType : List.of("application/json", "text/event-stream")) {
+			upstream.targetContentType = contentType;
+			upstream.targetResponse = contentType.contains("text/event-stream") ? "data: " + largeResult : largeResult;
+			McpHttpResponse response = gateway
+				.handle(post("/mcp/tools", mirrorHeaders("2026-07-28", "tools/call", "get_weather"), requestBody));
+			assertEquals(502, response.status());
+			assertTrue(new String(response.body(), StandardCharsets.UTF_8).contains("upstream response exceeds"));
+		}
+	}
+
+	@Test
+	void stalledResponseBodyHonorsConfiguredTimeout() throws Exception {
+		CountDownLatch releaseResponse = new CountDownLatch(1);
+		HttpServer stalled = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+		stalled.createContext("/", exchange -> {
+			exchange.getRequestBody().readAllBytes();
+			exchange.sendResponseHeaders(200, 0);
+			exchange.getResponseBody().write('{');
+			exchange.getResponseBody().flush();
+			try {
+				releaseResponse.await(5, TimeUnit.SECONDS);
+			}
+			catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+			finally {
+				exchange.close();
+			}
+		});
+		stalled.start();
+		ExecutorService caller = Executors.newSingleThreadExecutor();
+		Future<McpHttpResponse> pending = null;
+		try {
+			McpSettings settings = new McpSettings(List.of(new McpServerDef("tools",
+					"http://127.0.0.1:" + stalled.getAddress().getPort() + "/mcp", false, "")),
+					List.of(new McpRule("user-1", "tools", "*", "allow")), 0, List.of(), 200);
+			McpGatewayService gateway = service(settings);
+			pending = caller.submit(() -> gateway.handle(post("/mcp/tools",
+					mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather"))));
+			McpHttpResponse response = pending.get(2, TimeUnit.SECONDS);
+			String responseBody = new String(response.body(), StandardCharsets.UTF_8);
+			assertEquals(502, response.status(), responseBody);
+			assertTrue(responseBody.contains("request timed out"));
+		}
+		finally {
+			releaseResponse.countDown();
+			if (pending != null) {
+				pending.cancel(true);
+			}
+			caller.shutdownNow();
+			assertTrue(caller.awaitTermination(2, TimeUnit.SECONDS));
+			stalled.stop(0);
+		}
+	}
+
+	@Test
+	void multilineSseDataIsOneJsonRpcResponse() throws IOException {
+		FakeUpstream upstream = modernUpstream();
+		upstream.targetContentType = "text/event-stream";
+		upstream.targetResponse = "data: {\"jsonrpc\":\"2.0\",\"id\":1,\r\n"
+				+ "data: \"result\":{\"ok\":true}}\r\n\r\n";
+		McpGatewayService gateway = service(
+				settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")), List.of(), 0));
+		McpHttpResponse response = gateway.handle(post("/mcp/tools",
+				mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather")));
+		assertEquals(200, response.status());
+		assertTrue(parseBody(response).path("result").path("ok").asBoolean());
+	}
+
+	@Test
+	void sseSelectsMatchingResponseRatherThanLastNotification() throws IOException {
+		FakeUpstream upstream = modernUpstream();
+		upstream.targetContentType = "text/event-stream";
+		upstream.targetResponse = "data: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"ok\":true}}\n\n"
+				+ "data: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{}}\n\n";
+		McpGatewayService gateway = service(
+				settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")), List.of(), 0));
+		McpHttpResponse response = gateway.handle(post("/mcp/tools",
+				mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather")));
+		assertEquals(200, response.status());
+		assertTrue(parseBody(response).path("result").path("ok").asBoolean());
+	}
+
+	@Test
+	void wrongJsonRpcResponseIdIsNotSuccessful() throws IOException {
+		FakeUpstream upstream = modernUpstream();
+		upstream.targetResponse = "{\"jsonrpc\":\"2.0\",\"id\":9,\"result\":{}}";
+		McpGatewayService gateway = service(
+				settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")), List.of(), 0));
+		assertEquals(502,
+				gateway
+					.handle(post("/mcp/tools", mirrorHeaders("2026-07-28", "tools/call", "get_weather"),
+							toolsCallBody("get_weather")))
+					.status());
+	}
+
+	@Test
+	void normalCompletionKeepsTransportUsableForTheNextCall() throws IOException {
+		FakeUpstream upstream = modernUpstream();
+		McpGatewayService gateway = service(
+				settings(upstream, false, "", List.of(new McpRule("user-1", "tools", "*", "allow")), List.of(), 0));
+		for (int i = 0; i < 2; i++) {
+			assertEquals(200,
+					gateway
+						.handle(post("/mcp/tools", mirrorHeaders("2026-07-28", "tools/call", "get_weather"),
+								toolsCallBody("get_weather")))
+						.status());
+		}
+		assertEquals(2, upstream.received.size());
+	}
+
+	@Test
+	void explicitCloseCancelsStalledBodyWithoutWaitingForItsDeadline() throws Exception {
+		var flushed = new CountDownLatch(1);
+		var release = new CountDownLatch(1);
+		HttpServer stalled = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+		stalled.createContext("/", exchange -> {
+			exchange.getRequestBody().readAllBytes();
+			exchange.sendResponseHeaders(200, 0);
+			try {
+				exchange.getResponseBody().write('{');
+				exchange.getResponseBody().flush();
+				flushed.countDown();
+				release.await(5, TimeUnit.SECONDS);
+			}
+			catch (InterruptedException interrupted) {
+				Thread.currentThread().interrupt();
+			}
+			finally {
+				exchange.close();
+			}
+		});
+		stalled.start();
+		var settings = new McpSettings(
+				List.of(new McpServerDef("tools", "http://127.0.0.1:" + stalled.getAddress().getPort(), false, "")),
+				List.of(new McpRule("user-1", "tools", "*", "allow")), 0, List.of(), 10_000);
+		try (var gateway = new DefaultMcpGatewayService(settings, new ConfiguredMcpAccessPolicy(settings));
+				var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+			var pending = executor.submit(() -> gateway.handle(post("/mcp/tools",
+					mirrorHeaders("2026-07-28", "tools/call", "get_weather"), toolsCallBody("get_weather"))));
+			assertTrue(flushed.await(3, TimeUnit.SECONDS));
+			org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(java.time.Duration.ofSeconds(1), gateway::close);
+			assertEquals(502, pending.get(2, TimeUnit.SECONDS).status());
+		}
+		finally {
+			release.countDown();
+			stalled.stop(0);
+		}
 	}
 
 	@Test

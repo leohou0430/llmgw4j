@@ -1,0 +1,12 @@
+{
+  "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/TokenUsageMigration.java": "ec037f9b53fcbee6e74fa18193a1190ae31f0bd1e42c330bc8c53a6274b5865a",
+  "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteUsageLedger.java": "013cc13f768ff87a2e112efa9b3c2520c6232b400ad6b1ab8f57c368a4194783",
+  "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/Migrations.java": "440470c6f2a6e999e34066b5a6f1c7f6bea99647b062bcbb77937167177317d5",
+  "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/BillingMigrations.java": "c219a3fd3a567929de9d0fa8e323e31b6e80f55c00f519840e788a74b2d7a66f",
+  "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/ArchiveDigest.java": "254f70252f00ef322a0e526e24025143416a877497c08fe5798f2d0a986d33eb",
+  "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/BillingArchiveService.java": "e3b88f9fc9bae23477b20050fe822ff89f6139a2c70c6ca41998e8ff36206fa3",
+  "bin/control_schema.py": "a16736d11e21f5d1352a956315a5afd3735ccae774d3d38d1a99b3d45140e473",
+  "bin/backup-control.py": "7ad8ea6061f729ef69d29929195526d7b35cf80cfee47638abbd89848153acee",
+  "bin/restore-control.py": "ea4ce91acef732335a0b817704e9b691e3a293683a521516c377d726ef1a50fb",
+  "bench/micro/TokenQuotaScale.java": "654da6ea354f10cc7242828424144ad318f9c2d5ca96b370a9c3b35a5974ec53"
+}

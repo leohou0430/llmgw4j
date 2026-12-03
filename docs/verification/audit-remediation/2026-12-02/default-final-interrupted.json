@@ -1,0 +1,12 @@
+{
+  "interrupted_process_group": 37397,
+  "member_pids": [
+    37397,
+    43938,
+    58980,
+    59013
+  ],
+  "reason": "recording forced-close queue retention was reproduced and fixed after the artifact was built; rebuild before completing final HTTP matrix",
+  "partial_results": "default-final-smokes.json",
+  "do_not_claim_remaining_scripts_passed": true
+}

@@ -1,0 +1,8 @@
+before close terminalFirst=false queue=2 queuedBytes=196
+after timeout terminalFirst=false queue=2 queuedBytes=196
+after writer stopped terminalFirst=false queue=2 queuedBytes=131
+before close terminalFirst=true queue=2 queuedBytes=162
+after timeout terminalFirst=true queue=2 queuedBytes=162
+after writer stopped terminalFirst=true queue=2 queuedBytes=131
+
+exit=0

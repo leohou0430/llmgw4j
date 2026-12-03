@@ -1,0 +1,1 @@
+PASS native boundaries: 562 module Java files, 57 modules, 24 descriptors, 37 named extensions

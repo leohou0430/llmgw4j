@@ -54,6 +54,28 @@ class JwtTokenValidatorTest {
 	}
 
 	@Test
+	void tenantAndProjectClaimsMapToGovernanceMetadata() throws Exception {
+		var key = new JwtTokenValidator(props()).validate(signedClaims(
+				"{\"iss\":\"test-issuer\",\"sub\":\"alice\",\"tenant_id\":\"tenant-a\",\"project_id\":\"project-a\"}"))
+			.orElseThrow();
+		assertEquals("tenant-a", key.metadata().get("llmgw.tenantId"));
+		assertEquals("project-a", key.metadata().get("llmgw.projectId"));
+	}
+
+	@Test
+	void malformedTenantOrProjectClaimsAreRejected() throws Exception {
+		var validator = new JwtTokenValidator(props());
+		for (String claim : new String[] { "tenant_id", "project_id" }) {
+			for (String value : new String[] { "null", "123", "{}", "\"\"", "\"   \"" }) {
+				assertTrue(validator
+					.validate(
+							signedClaims("{\"iss\":\"test-issuer\",\"sub\":\"alice\",\"" + claim + "\":" + value + "}"))
+					.isEmpty(), claim + "=" + value);
+			}
+		}
+	}
+
+	@Test
 	void expiredTokenRejected() throws Exception {
 		var validator = new JwtTokenValidator(props());
 		assertTrue(validator.validate("Bearer " + token(System.currentTimeMillis() / 1000 - 10, "test-issuer", "alice"))

@@ -1,0 +1,1 @@
+PASS vt: JWT claims, scope attribution, settled billing and zero ledger drift on rejection

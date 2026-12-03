@@ -14,6 +14,8 @@ public final class EngineReasons {
 
 	public static final String REQUEST_TOO_LARGE = "request body too large";
 
+	public static final String RECOVERY_MAINTENANCE = "gateway is in recovery maintenance";
+
 	public static final String NO_UPSTREAM_ROUTE = "no upstream route";
 
 	private static final String UPSTREAM_PREFIX = "upstream: ";

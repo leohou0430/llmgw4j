@@ -18,13 +18,13 @@ Java 包名 `io.github.leohou0430.llmgw`，采用 [Apache-2.0](LICENSE) 许可�
 > 部署前的安全边界见 [SECURITY.md](SECURITY.md)。
 > 生产必须启用 `gateway.production=true`；默认配置仅用于本地演示。金额准入有两条独立路径：**租户预付费计费**（`gateway.billing.enabled=true`，ADR-0007：SQLite 持久账户、充值/透支、独立售价版本、估算预留与核实结算、未知结果跨重启待对账）与**遗留演示预算**（key/group 的 `budgetMicroUsd`；生产在无持久账本时直接拒绝）。需要可证明金额上界时启用严格预算档位（`gateway.billing.strict-budget`，ADR-0009）——无显式输出上界的调用会被拒绝，这是承诺可证明性的代价。计费不宣称最终欠款的硬上限。
 
-> 当前发布：**v0.5.0**。详见[发布与升级说明](docs/releases/v0.5.0.md)。应用面向单进程 Java + SQLite（ADR-0006）：密钥、项目/key累计token账本、租户计费账本、幂等与审批状态、资源目录和已发布路由统一持久化；SQLite 迁移至 V13。Redis 为可选治理后端，不代表支持多网关副本共享此数据库。
+> 当前发布：**v0.5.0**。详见[发布与升级说明](docs/releases/v0.5.0.md)。应用面向单进程 Java + SQLite（ADR-0006）：密钥、项目/key累计token账本、租户计费账本、幂等与审批状态、资源目录和已发布路由统一持久化；当前工作树包含尚未发布的修复，SQLite schema 为 V17，升级边界见[本轮修复验收](docs/verification/audit-remediation/2026-12-02/README.md)。Redis 为可选治理后端，不代表支持多网关副本共享此数据库。
 >
 > `/control/` 提供基于账号、会话、CSRF和角色范围的管理闭环，覆盖租户/项目/key、额度与金额对账、售价、审批、录制、目录、用量、审计与路由发布回滚。首次设置 `LLMGW_ADMIN_USERNAME`、`LLMGW_ADMIN_PASSWORD`，凭据加密另需 `LLMGW_ROOT_KEY`，详见[控制面操作](docs/control-plane-operations.md)。旧`/admin`无凭据本地演示例外不可暴露；生产配置legacy凭据后默认禁用token访问，迁移需显式受限模式。
 >
 > v0.5.0 的计费/治理证据见[第 9 章治理审查](docs/reviews/2026-11-20-chapter9-governance-review/README.md)；源码风格与修复验证见[spring-javaformat 引入验证](docs/verification/spring-javaformat-introduction/2026-11-20/README.md)。早期[16项审查修复](docs/reviews/2026-11-16-remediation/README.md)保持原产物归属；历史性能与真实供应商数字仍属原始冻结产物，本版不声明性能提升或退化。
 
-## 核心能力（对照主流网关差距分析补齐，详见 [docs/gap-analysis.md](docs/gap-analysis.md)）
+## 核心能力（对照主流网关差距分析补齐，详见 [docs/current-capabilities.md](docs/current-capabilities.md)）
 
 - **转发治理**：同路由重试+指数退避、三段式超时（connect/首字节/空闲读）、双向 header
   白名单透传、SSE 心跳、加权负载均衡 + failover + 窗口熔断、路由表与治理参数双热更新
@@ -48,7 +48,7 @@ Java 包名 `io.github.leohou0430.llmgw`，采用 [Apache-2.0](LICENSE) 许可�
   识别（跳过同路由重试直达 fallback）、三段式超时、加权 LB + failover + 熔断
 - **管理面**：审计导出（`/admin/audit/export`）、**审计导出只读 token**、请求日志、
   指标、路由与治理参数双热更新、控制台；`/control` 覆盖计费、售价、审批、录制与载荷
-- **工程化**：`mvn clean verify` 覆盖 1230 项测试（含真实 Redis 与双引擎契约）+ 隔离/鉴权回归 + Docker/compose
+- **工程化**：`mvn clean verify` 覆盖 1450 项测试（含真实 Redis 与双引擎契约）+ 隔离/鉴权回归 + Docker/compose
   + TLS 前置部署文档（[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)）+ 可选 tokenizer
   （`-Pjtokkit`）与 OTel（`-Potel`）；源码风格由 spring-javaformat 在 `validate` 阶段强制
 
@@ -111,7 +111,7 @@ llmgw4j 是**模型数据面网关**：字节保真透传 + LLM 语义治理。�
 | `llmgw-tokenizer` | tokenizer-api + heuristic / 可选 jtokkit，经项目命名扩展选择准入估算器 |
 | `llmgw-identity` | identity-api + default：账号、会话、RBAC、凭据签发和登录治理 |
 | `llmgw-control` | control-api + default：路由版本、平台策略、根密钥与加密契约 |
-| `llmgw-persistence` | persistence-api + sqlite：连接/事务、迁移（V13）、持久 key/secret、token 与计费账本、载荷存储、备份和空间保护 |
+| `llmgw-persistence` | persistence-api + sqlite：连接/事务、迁移（V17，当前工作树）、持久 key/secret、token 与计费账本、载荷存储、备份和空间保护 |
 | `llmgw-billing` | **计费子系统**：billing-api（账户/充值/售价/预留/结算契约）+ billing-sqlite（权威账本、价格版本冻结、待对账、微元尾数） |
 | `llmgw-idempotency` | idempotency-api + sqlite：客户幂等键（scope、摘要、一次性推进令牌、TTL 与重启恢复） |
 | `llmgw-approval` | approval-api + sqlite：审批状态机（持久 CAS、挂起-重新准入、超时不降级） |
@@ -168,11 +168,11 @@ llmgw-app   组合根：同一 fat jar 装两个数据面实现（profile 二选
 ## 二、关键设计判断（面试可讲）
 
 1. **为什么同时要 WebFlux 和虚拟线程**：不是叠加，是做单变量对照实验。两个引擎共用同一治理层和同一个上游客户端，唯一变量就是并发模型。两条数据面都是各自并发模型的「正统实现」：WebFlux 网络转发走 `sendAsync`，阻塞治理通过虚拟线程移出事件循环；VT 两条路径都直接阻塞自己的虚拟线程。
-2. **为什么热点链路不让 SDK 碰**：SDK 会反序列化再序列化，厂商扩展字段（`reasoning_content` 等）会丢。网关的价值是协议保真，所以网关按协议各解析少量字段（model / stream / prompt 类文本）用于路由和计量，原始 chunk 与响应体原样透传，网关不做任何协议翻译。
-3. **为什么治理分热路径/旁路**：鉴权、配额、限流是纯内存原子操作，留在热路径；SSE 计量、账单、审计、快照交给公共 `VirtualThreadPerTaskExecutor`，避免阻塞事件循环，也让两个引擎的对照公平。
+2. **为什么热点链路不让 SDK 碰**：默认同协议转发只解析路由和计量所需字段，保持原始载荷及厂商扩展字段。跨协议转换必须显式启用，由 codec 做能力检查并限定支持子集；不能把语义转换宣称为字节透传，也不能静默丢弃不支持的能力。
+3. **为什么治理分热路径/旁路**：持久额度预留与账务终态写入属于正确性路径，必须在事务提交后推进，不能由异步日志代替。WebFlux 将阻塞治理移出事件循环，两引擎共享原生治理与生命周期决策；限流、计量、审计等能力按各自实例资源合同执行。
 4. **为什么不用 Spring AI / LangChain4j**：它们是应用框架（`ChatModel` / `AiServices`），目标是帮应用「调模型」；网关要的是「原样转发字节流」。选官方 `openai-java` 只做校验与连通性验证，是折中且克制的选择。
 5. **状态权威**：基础模块保持框架中立，应用由命名 `control-sqlite` 模块统一装配持久密钥、账本、路由和目录；HTTP只导出同一个原生实例图，JSON快照不能覆盖累计账本。
-6. **推理延迟与代理开销应分场景测量**：历史内嵌 mock 的 8 组结果只适用于当时配置，不能推广到所有运行时或竞品。当前统一容器测试分别保留低延迟与模拟推理场景；当代理开销相对较小时，端到端差距会缩小，但不能据此假定网关永远不是瓶颈。当前结果和范围见 [对比报告](docs/gap-analysis.md)。
+6. **推理延迟与代理开销应分场景测量**：历史内嵌 mock 的 8 组结果只适用于当时配置，不能推广到所有运行时或竞品。历史统一容器测试分别保留低延迟与模拟推理场景；当代理开销相对较小时，端到端差距会缩小，但不能据此假定网关永远不是瓶颈。该批结果与固定产物范围见 [历史对比报告](docs/verification/perf/2026-11-10/final/README.md)。
 7. **流式失败要按「首字节是否已出」分层处理**：HTTP 状态在第一个字节写出后才不可逆。网关在首 chunk 前保持响应未提交（VT 不再提前 `flushBuffer()`），上游失败就返回真正的 **502 + JSON**；一旦已发 chunk，只能带内报错 `event: error` 再补 `[DONE]`。**fallback 只允许在首 chunk 前发生**，否则两个上游的 chunk 会拼成一段语义错乱的回答。`bin/smoke-stream-errors.sh` 用 mock 的 `mock-fail-after-N` / `mock-eof-after-N` 标记覆盖这些边界，v5 时计数为 JVM 双引擎 55 项、单个 native 28 项（当前 67/34，见回归表）。
 8. **请求体只解析一次**：`GatewayPipeline.enter` 解析出的 `ParsedRequest` 挂在 `GatewayDecision` 上，两个 controller 直接复用，不再各 parse 一遍同一个 JSON。准入与转发共用一次反序列化结果，是网关热路径最基本的节约。
 9. **传输层 EOF ≠ 协议层完成**：上游干净关闭连接时 HTTP 客户端不会抛异常，代理若把「没报错」当成功、甚至替上游补一帧终止帧，就会把被截断的回答伪装成完整回答——客户端不报错、账单不记失败、上游故障被静默吞掉。本项目把「上游是否显式发出**该协议自己的终止帧**」作为唯一完成判据（chat=`data: [DONE]`、Responses=`response.completed`、Messages=`message_stop`；images / videos 无流式），两个引擎共用 `ProtocolCodec.truncatedMessage(kind)`；网关**永远不伪造终止帧**——带内错误后的 `[DONE]` 只对 CHAT 追加，responses / messages 的错误事件之后直接干净断流，绝不替上游补另一种协议的终止帧。这是透明代理与「自作主张的中间件」的分界线。
@@ -250,7 +250,7 @@ VID=$(curl -sS -X POST http://127.0.0.1:8080/v1/videos \
 curl -sS -H 'Authorization: Bearer sk-demo' http://127.0.0.1:8080/v1/videos/$VID   # queued → in_progress → completed
 curl -sS -H 'Authorization: Bearer sk-demo' http://127.0.0.1:8080/v1/videos/$VID/content -o out.mp4
 
-# 管理接口（默认本地演示、无鉴权；共享环境务必设置 LLMGW_ADMIN_TOKEN）
+# 管理接口（默认仅回环地址本地演示、无鉴权；共享环境务必设置 LLMGW_ADMIN_TOKEN）
 curl -sS http://127.0.0.1:8080/admin/snapshot
 curl -sS http://127.0.0.1:8080/admin/routes   # 只回显 apiKeyConfigured，不回显密钥
 curl -sS http://127.0.0.1:8080/admin/keys
@@ -290,7 +290,7 @@ curl -sS http://127.0.0.1:8080/admin/verify   # SDK 连通性验证
 
 关闭治理（纯透传对照用）：`--gateway.governance-enabled=false`
 
-**全量回归**（`mvn -B clean verify` 1230 项测试；默认 profile 双引擎 shell 冒烟 341 项、Python 冒烟 11 套；`-Predis`/`-Predis,jtokkit,otel` 各一轮；native webflux 84 项、vt 57 项。覆盖正常路径、401/400/402/409/413、上游不可达、非 2xx、fallback、首 chunk 后断流、静默截断、`[DONE]` 后断连、禁止拼接、缓存键、精确计量、计费预留与对账、幂等键、审批状态机、MCP 准入、管理接口脱敏与鉴权、快照重复恢复、断连结算、40 路并发 SSE、关联 ID、熔断开路、加权路由）：
+**全量回归**（`mvn -B clean verify` 1450 项测试；默认 profile 双引擎 shell 冒烟 341 项、Python 冒烟 11 套；`-Predis`/`-Predis,jtokkit,otel` 各一轮；native webflux 84 项、vt 57 项。覆盖正常路径、401/400/402/409/413、上游不可达、非 2xx、fallback、首 chunk 后断流、静默截断、`[DONE]` 后断连、禁止拼接、缓存键、精确计量、计费预留与对账、幂等键、审批状态机、MCP 准入、管理接口脱敏与鉴权、快照重复恢复、断连结算、40 路并发 SSE、关联 ID、熔断开路、加权路由）：
 
 ```bash
 # 结构校验：能力域布局（CI 每次 PR 也跑，新增域自动纳入）
@@ -322,7 +322,7 @@ python3 bin/smoke-jwt-auth.py                # JWT 声明/audience/expiry（双�
 python3 bin/smoke-heartbeat-deadline.py      # 心跳与首字节/空闲超时（双引擎）
 python3 bin/smoke-sse-line-limit.py          # SSE 单行上限与恢复（双引擎）
 python3 bin/smoke-billing.py                 # 计费 24 项（双引擎）
-python3 bin/smoke-billing-recovery.py        # 备份/恢复演练 8 项
+python3 bin/smoke-billing-recovery.py        # 备份/恢复演练 14 项（含终态证据恢复）
 python3 bin/smoke-gemini.py                  # Gemini 18 项
 python3 bin/smoke-conversion-sdk.py --out DIR
 python3 bin/smoke-sdk-compatibility.py --out DIR   # 官方 SDK（需 bin/requirements-sdk.txt）
@@ -417,7 +417,7 @@ JVM 冷启动 **3.538–6.946s**、native **0.387–0.560s**（矩阵实测，�
 | **Native 需按引擎分编** | AOT 构建期求值 `@Profile`，两个引擎各一个二进制 |
 | **token 计量在无 usage 帧时是估算** | `estimateTokens` 启发式（len/4 + CJK）；可用 `-Pjtokkit` 接入可选 tokenizer，模型覆盖需验证 |
 | **压测口径要一致** | 单机 directional；A/B 结论以同 worktree 基线为准，数据质量红线见 `bench/README.md` |
-| **剩余能力差距** | 见 [docs/gap-analysis.md](docs/gap-analysis.md)：OIDC/JWKS/SSO 身份联邦、分布式控制面、MCP 订阅/Tasks 扩展、跨平台 native 资产 |
+| **剩余能力差距** | 见 [docs/current-capabilities.md](docs/current-capabilities.md)：OIDC/JWKS/SSO 身份联邦、分布式控制面、MCP 订阅/Tasks 扩展、跨平台 native 资产 |
 ## 七、构建依赖版本（以 pom.xml 为准）
 
 - Spring Boot `4.1.2`
@@ -458,7 +458,7 @@ JVM 冷启动 **3.538–6.946s**、native **0.387–0.560s**（矩阵实测，�
 | [docs/EXTENSIONS.md](docs/EXTENSIONS.md) | 原生 SPI、多模块、配置与内部 API 迁移 |
 | [docs/control-plane-operations.md](docs/control-plane-operations.md) | 控制面部署、权限矩阵、升级与固定 JAR 验证 |
 | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | 历史性能结果、当前容量审查及证据归档 |
-| [docs/gap-analysis.md](docs/gap-analysis.md) | 当前能力边界、优先级与历史统一容器对照 |
+| [docs/current-capabilities.md](docs/current-capabilities.md) | 当前能力边界、兼容限制与验证入口 |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | 部署拓扑 / TLS 立场 / 单机范围 |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) / [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | 接口与配置全典（含计费、幂等、审批、MCP） |
 | [docs/adr/](docs/adr/) | 架构决策：单机交付、租户预付费计费、严格预算、Gemini、MCP、审批、幂等 |

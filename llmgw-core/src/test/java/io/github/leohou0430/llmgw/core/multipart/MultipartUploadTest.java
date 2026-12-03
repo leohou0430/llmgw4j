@@ -231,6 +231,28 @@ class MultipartUploadTest {
 	}
 
 	@Test
+	void digestIsStableAndDoesNotConsumeReplay() throws Exception {
+		Path dir = temp.resolve("digest");
+		try (SpoolManager mgr = manager(dir)) {
+			byte[] whole = body(pattern(40000));
+			MultipartUpload.Prepared prepared = MultipartUpload.prepare(new Client(whole, 7), B, BIG, mgr);
+			assertEquals("df075792d27e6d75a0d140984b4dbc752de42adc14cdc1c245171c994cc03553", prepared.sha256());
+			assertEquals(prepared.sha256(), prepared.sha256());
+			assertArrayEquals(whole, drain(prepared.body()));
+		}
+	}
+
+	@Test
+	void digestCoversMultipartBytesNotOnlyFileContent() throws Exception {
+		try (SpoolManager mgr = manager(temp.resolve("digest-different"))) {
+			MultipartUpload.Prepared first = MultipartUpload.prepare(new Client(body(pattern(40000)), 7), B, BIG, mgr);
+			MultipartUpload.Prepared second = MultipartUpload.prepare(new Client(body(pattern(40001)), 13), B, BIG,
+					mgr);
+			assertNotEquals(first.sha256(), second.sha256());
+		}
+	}
+
+	@Test
 	void closeWithoutConsumingBodyReleasesSpool() throws Exception {
 		Path dir = temp.resolve("f");
 		try (SpoolManager mgr = manager(dir)) {

@@ -21,7 +21,11 @@ cleanup() {
     kill "$PID" 2>/dev/null || true
     wait "$PID" 2>/dev/null || true
   fi
-  rm -rf "$TMP"
+  if [[ "${LLMGW_KEEP_SMOKE_STATE:-0}" == "1" ]]; then
+    echo "Smoke state retained: $TMP" >&2
+  else
+    rm -rf "$TMP"
+  fi
 }
 
 wait_health() {
@@ -32,6 +36,7 @@ wait_health() {
     sleep 1
   done
   echo "FAILED to become healthy" >&2
+  tail -100 "$TMP/gateway.log" >&2
   return 1
 }
 
@@ -58,6 +63,12 @@ stop() {
 start() {
   local engine="$1"; shift
   stop
+  local -a cmd
+  if [[ -n "${BINARY:-}" ]]; then
+    cmd=("$BINARY")
+  else
+    cmd=(java -jar "$JAR")
+  fi
   local -a defaults=("--gateway.upstream.base-url=http://127.0.0.1:$MOCK_PORT/mock/v1")
   local target="http://127.0.0.1:$MOCK_PORT/mock/v1"
   local mock_port="--gateway.mock.port=$MOCK_PORT"
@@ -72,7 +83,7 @@ start() {
   [[ -z "$mock_port" ]] || defaults+=("$mock_port")
   local state_dir
   state_dir="$(mktemp -d "$TMP/state.XXXXXX")"
-  LLMGW_CONTROL_DB="$state_dir/control.db" LLMGW_ROOT_KEY="$(printf 'bench-root-key-0123456789abcdefX' | base64)" java -jar "$JAR" --spring.profiles.active="$engine" --server.port="$PORT" "${defaults[@]}" \
+  LLMGW_CONTROL_DB="$state_dir/control.db" LLMGW_ROOT_KEY="$(printf 'bench-root-key-0123456789abcdefX' | base64)" "${cmd[@]}" --spring.profiles.active="$engine" --server.port="$PORT" "${defaults[@]}" \
     --gateway.admin-token-mode=migration \
     --gateway.governance.default-quota-tokens=2000000000 \
     --gateway.governance.rate-limit-tokens-per-second=2000000000 \

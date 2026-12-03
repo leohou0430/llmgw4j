@@ -3,6 +3,7 @@ package io.github.leohou0430.llmgw.engine.webflux;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
 import io.github.leohou0430.llmgw.core.protocol.ProtocolCodec;
 import io.github.leohou0430.llmgw.engine.EngineHeaders;
+import io.github.leohou0430.llmgw.engine.MaintenanceGate;
 import io.github.leohou0430.llmgw.engine.EngineReasons;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Semaphore;
@@ -29,6 +30,12 @@ public final class WebfluxCapacityAdmission implements HandlerAdapter, WebFilter
 	private final Semaphore requests;
 
 	private final RequestMappingHandlerAdapter delegate;
+
+	private volatile MaintenanceGate maintenanceGate;
+
+	public void maintenanceGate(MaintenanceGate maintenanceGate) {
+		this.maintenanceGate = maintenanceGate;
+	}
 
 	public WebfluxCapacityAdmission(GatewayProperties properties, RequestMappingHandlerAdapter delegate) {
 		this.requests = new Semaphore(properties.getMaxConcurrentRequests());
@@ -67,6 +74,16 @@ public final class WebfluxCapacityAdmission implements HandlerAdapter, WebFilter
 
 	@Override
 	public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+		MaintenanceGate gate = maintenanceGate;
+		if (gate != null && gate.isMaintenance()
+				&& MaintenanceGate.isDataPath(exchange.getRequest().getURI().getPath())) {
+			var response = exchange.getResponse();
+			response.setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
+			response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
+			response.getHeaders().set(EngineHeaders.RETRY_AFTER, "1");
+			byte[] body = ProtocolCodec.errorJson(EngineReasons.RECOVERY_MAINTENANCE).getBytes(StandardCharsets.UTF_8);
+			return response.writeWith(Mono.just(response.bufferFactory().wrap(body)));
+		}
 		return chain.filter(exchange).doFinally(signal -> {
 			if (exchange.getAttributes().remove(LEASE, requests))
 				requests.release();

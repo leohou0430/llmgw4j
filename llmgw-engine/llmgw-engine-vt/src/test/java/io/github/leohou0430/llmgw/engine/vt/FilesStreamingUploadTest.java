@@ -5,6 +5,8 @@ import io.github.leohou0430.llmgw.core.governance.*;
 import io.github.leohou0430.llmgw.core.protocol.*;
 import io.github.leohou0430.llmgw.core.routing.*;
 import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.recording.*;
+import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
@@ -80,6 +82,20 @@ class FilesStreamingUploadTest {
 	}
 
 	@Test
+	void mixedCaseAuthorizationAndRequestIdAreUsedForUpload() throws Exception {
+		var h = new Harness(4 << 20, 10, null, false);
+		var resp = h.response();
+		h.controller.handleFileUpload(
+				h.request(multipart(pattern(16)), "multipart/form-data; boundary=" + B,
+						Map.of("AUTHORIZATION", "Bearer mixed-upload", "X-REQUEST-ID", "mixed-upload-request")),
+				resp.proxy);
+		assertEquals(200, resp.status[0]);
+		assertEquals("Bearer mixed-upload", h.lastToken);
+		assertEquals("mixed-upload-request", resp.headers.get(EngineHeaders.REQUEST_ID));
+		h.controller.close();
+	}
+
+	@Test
 	void oversizedMultipartIs413AndSkipsUpstream() throws Exception {
 		byte[] body = multipart(pattern(40000));
 		var h = new Harness(100, 10, null, false); // whole-multipart bound = 100 bytes
@@ -132,6 +148,97 @@ class FilesStreamingUploadTest {
 				ok.proxy);
 		assertEquals(200, ok.status[0], "permit must be released after an upstream error");
 		h.controller.close();
+	}
+
+	@Test
+	void successfulFileUploadRecordsCompleteAfterResponseWrite() throws Exception {
+		var h = new Harness(4 << 20, 10, null, false);
+		var recording = new RecordingStoreStub();
+		h.controller.recordingStore(recording);
+		var resp = h.response();
+
+		h.controller.handleFileUpload(h.request(multipart(pattern(16)), "multipart/form-data; boundary=" + B),
+				resp.proxy);
+
+		assertEquals(200, resp.status[0]);
+		assertEquals(1, recording.starts.size());
+		assertEquals("files", recording.starts.getFirst().kind());
+		assertEquals(List.of(RecordingOutcome.COMPLETE), recording.outcomes);
+		assertTrue(recording.events.stream().anyMatch(event -> event.direction() == RecordedEvent.Direction.RESPONSE));
+		h.controller.close();
+	}
+
+	@Test
+	void failedFileResponseWriteRecordsIncomplete() throws Exception {
+		var h = new Harness(4 << 20, 10, null, false);
+		var recording = new RecordingStoreStub();
+		h.controller.recordingStore(recording);
+		var resp = h.response();
+		resp.failAllWrites = true;
+
+		h.controller.handleFileUpload(h.request(multipart(pattern(16)), "multipart/form-data; boundary=" + B),
+				resp.proxy);
+
+		assertEquals(1, h.provider.rawCalls.get());
+		assertEquals(1, recording.starts.size());
+		assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
+		h.controller.close();
+	}
+
+	private static final class RecordingStoreStub implements RecordingStore {
+
+		final List<RecordingStart> starts = new ArrayList<>();
+
+		final List<RecordedEvent> events = new ArrayList<>();
+
+		final List<RecordingOutcome> outcomes = new ArrayList<>();
+
+		public RecordingHandle open(RecordingStart start) {
+			starts.add(start);
+			return new RecordingHandle() {
+				private boolean terminal;
+
+				public String callId() {
+					return "upload-call-" + starts.size();
+				}
+
+				public void append(RecordedEvent event) {
+					events.add(event);
+				}
+
+				public void finish(RecordingOutcome outcome) {
+					if (!terminal) {
+						terminal = true;
+						outcomes.add(outcome);
+					}
+				}
+
+				public void close() {
+					finish(RecordingOutcome.INCOMPLETE);
+				}
+			};
+		}
+
+		public Optional<RecordingEntry> find(String callId) {
+			return Optional.empty();
+		}
+
+		public Optional<RecordingOwner> owner(String callId) {
+			return Optional.empty();
+		}
+
+		public Optional<String> read(String callId) {
+			return Optional.empty();
+		}
+
+		public boolean healthy() {
+			return true;
+		}
+
+		public int purgeExpired() {
+			return 0;
+		}
+
 	}
 
 	/**
@@ -232,20 +339,26 @@ class FilesStreamingUploadTest {
 
 		final ByteArrayOutputStream body = new ByteArrayOutputStream();
 
+		final Map<String, String> headers = new LinkedHashMap<>();
+
+		volatile boolean failAllWrites;
+
 		volatile boolean committed;
 
 		final HttpServletResponse proxy;
 
 		Resp() {
 			var out = new ServletOutputStream() {
-				public void write(int b) {
-					committed = true;
-					body.write(b);
+				public void write(int b) throws IOException {
+					write(new byte[] { (byte) b }, 0, 1);
 				}
 
 				@Override
-				public void write(byte[] b, int off, int len) {
+				public void write(byte[] b, int off, int len) throws IOException {
 					committed = true;
+					if (failAllWrites) {
+						throw new IOException("client closed during upload response write");
+					}
 					body.write(b, off, len);
 				}
 
@@ -263,7 +376,17 @@ class FilesStreamingUploadTest {
 							yield null;
 						}
 						case "getStatus" -> status[0];
+						case "setHeader" -> {
+							headers.put((String) a[0], (String) a[1]);
+							yield null;
+						}
 						case "setContentType" -> null;
+						case "flushBuffer" -> {
+							if (failAllWrites) {
+								throw new IOException("client closed during upload response flush");
+							}
+							yield null;
+						}
 						case "getOutputStream" -> out;
 						case "isCommitted" -> committed;
 						default -> defaultValue(m.getReturnType());
@@ -281,6 +404,8 @@ class FilesStreamingUploadTest {
 		final InMemoryTaskRouteSticky tasks = new InMemoryTaskRouteSticky(10, 60);
 
 		volatile GatewayDecision decision;
+
+		volatile String lastToken;
 
 		Harness(long maxRequestBytes, int maxConcurrent, GatewayDecision initialDecision, boolean failUpstream) {
 			this.decision = initialDecision;
@@ -309,6 +434,7 @@ class FilesStreamingUploadTest {
 			};
 			var chain = new GovernanceChain() {
 				public GatewayDecision enter(String token, ParsedRequest req, Route target) {
+					lastToken = token;
 					return decision != null ? decision : GatewayDecision.allow("tenant", req, target);
 				}
 
@@ -347,9 +473,17 @@ class FilesStreamingUploadTest {
 		}
 
 		HttpServletRequest request(byte[] body, String contentType) {
+			return request(body, contentType, Map.of());
+		}
+
+		HttpServletRequest request(byte[] body, String contentType, Map<String, String> extraHeaders) {
 			Map<String, String> headers = new LinkedHashMap<>();
 			headers.put("Authorization", "Bearer test-token");
 			headers.put("Content-Type", contentType);
+			extraHeaders.forEach((name, value) -> {
+				headers.keySet().removeIf(existing -> existing.equalsIgnoreCase(name));
+				headers.put(name, value);
+			});
 			var in = new ServletInputStream() {
 				final ByteArrayInputStream src = new ByteArrayInputStream(body);
 

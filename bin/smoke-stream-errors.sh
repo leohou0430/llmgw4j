@@ -8,7 +8,7 @@ JAR="${LLMGW_TEST_JAR:-$ROOT/llmgw-app/target/llmgw-app-0.5.0.jar}"
 PORT="${PORT:-8080}"
 MOCK_PORT="${MOCK_PORT:-9090}"
 GOOD_URL="http://127.0.0.1:$MOCK_PORT/mock/v1"
-BAD_URL="http://127.0.0.1:19999/mock/v1"
+BAD_URL="${BAD_URL:-http://127.0.0.1:19999/mock/v1}"
 ENGINES="${1:-webflux vt}"
 TMP="$(mktemp -d)"
 trap 'cleanup' EXIT
@@ -46,6 +46,11 @@ free_ports() {
   done
   return 1
 }
+
+if curl --noproxy '*' -sS --max-time 1 "$BAD_URL" >/dev/null 2>&1; then
+  echo "BAD_URL already serves HTTP; set BAD_URL to an unused port before running this suite" >&2
+  exit 2
+fi
 
 stop() {
   if [[ -n "$PID" ]]; then

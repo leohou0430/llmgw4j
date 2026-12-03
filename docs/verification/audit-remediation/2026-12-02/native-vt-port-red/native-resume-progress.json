@@ -1,0 +1,48 @@
+{
+  "state": "failed",
+  "stage": "vt-contracts",
+  "completed": [
+    {
+      "stage": "webflux-contracts",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-smokes.py",
+        "--artifact",
+        "/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+        "--native",
+        "--engine",
+        "webflux",
+        "--name",
+        "native-webflux-aot-fixed"
+      ],
+      "exit_code": 0,
+      "seconds": 197.67626905441284
+    },
+    {
+      "stage": "vt-build",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-native.py",
+        "vt"
+      ],
+      "exit_code": 0,
+      "seconds": 568.0544731616974
+    },
+    {
+      "stage": "vt-contracts",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-smokes.py",
+        "--artifact",
+        "/tmp/llmgw-remediation-20261201/llmgw-vt-final",
+        "--native",
+        "--engine",
+        "vt",
+        "--name",
+        "native-vt-aot-fixed"
+      ],
+      "exit_code": 1,
+      "seconds": 93.91999912261963
+    }
+  ]
+}

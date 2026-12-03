@@ -3,6 +3,10 @@ package io.github.leohou0430.llmgw.billing.sqlite;
 import io.github.leohou0430.llmgw.billing.BillingLedger;
 import io.github.leohou0430.llmgw.billing.Price;
 import io.github.leohou0430.llmgw.billing.ReversalCommand;
+import io.github.leohou0430.llmgw.billing.TerminalEvidence;
+import io.github.leohou0430.llmgw.billing.Unit;
+import io.github.leohou0430.llmgw.billing.UsageEvidence;
+import io.github.leohou0430.llmgw.persistence.DatabaseContext;
 import io.github.leohou0430.llmgw.persistence.sqlite.Migration;
 import io.github.leohou0430.llmgw.persistence.sqlite.Migrations;
 import io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigrator;
@@ -11,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -44,6 +49,13 @@ class SqliteBillingLedgerTest {
 
 	private static Price price(long in, long out) {
 		return new Price(1, "m", in, out, 0);
+	}
+
+	@Test
+	void accountReadDoesNotCreateAnAccount() throws Exception {
+		var ledger = ledger(directory.resolve("read-only.db"));
+		assertTrue(ledger.account("absent").isEmpty());
+		assertTrue(ledger.account("absent").isEmpty());
 	}
 
 	@Test
@@ -94,6 +106,21 @@ class SqliteBillingLedgerTest {
 		assertEquals(1_000, settle.postedNano());
 		assertEquals(500, settle.carryNano());
 		assertTrue(restarted.pendingVerifications("t1").isEmpty());
+	}
+
+	@Test
+	void interruptedReservationBecomesPendingVerificationOnRestart() throws Exception {
+		Path file = directory.resolve("interrupted.db");
+		var ledger = ledger(file);
+		ledger.recharge("t1", 1_000_000, "V-INIT", "ops-1");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 1_000);
+
+		var restarted = ledger(file);
+
+		assertEquals(List.of(reservation.id()),
+				restarted.pendingVerifications("t1").stream().map(r -> r.id()).toList());
+		assertEquals(reservation.amountNano(), restarted.reservedNano("t1"));
+		assertEquals(1_000_000, restarted.account("t1").orElseThrow().balanceNano());
 	}
 
 	@Test
@@ -154,6 +181,176 @@ class SqliteBillingLedgerTest {
 	}
 
 	@Test
+	void oversizedAdmissionFailsClosedWithoutLeavingAReservation() throws Exception {
+		var ledger = ledger(directory.resolve("overflow-admission.db"));
+		ledger.setOverdraft("t1", Long.MAX_VALUE);
+
+		assertThrows(ArithmeticException.class, () -> ledger.reserve("t1", "p1", "m", 1, Long.MAX_VALUE));
+		assertEquals(0, ledger.reservedNano("t1"));
+	}
+
+	@Test
+	void oversizedTokenSettlementFailsClosedAndKeepsTheReservation() throws Exception {
+		var ledger = ledger(directory.resolve("overflow-settle.db"));
+		ledger.setOverdraft("t1", 1_000);
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 1_000);
+
+		assertThrows(ArithmeticException.class, () -> ledger.settle(reservation.id(), Long.MAX_VALUE, Long.MAX_VALUE,
+				price(Long.MAX_VALUE, Long.MAX_VALUE)));
+		assertEquals(1_000, ledger.reservedNano("t1"));
+	}
+
+	@Test
+	void settleNanoRejectsCarryOverflowAndCanRetryTheSameReservation() throws Exception {
+		var ledger = ledger(directory.resolve("overflow-carry.db"));
+		ledger.recharge("t1", 10_000, "V-CARRY", "ops-1");
+		var first = ledger.reserve("t1", "p1", "m", 1, 1_000);
+		assertEquals(999, ledger.settleNano(first.id(), 999).carryNano());
+		var second = ledger.reserve("t1", "p1", "m", 1, 1_000);
+
+		assertThrows(ArithmeticException.class, () -> ledger.settleNano(second.id(), Long.MAX_VALUE));
+		assertEquals(1_000, ledger.reservedNano("t1"));
+		assertEquals(999, ledger.account("t1").orElseThrow().carryNano());
+		assertEquals(10_000, ledger.account("t1").orElseThrow().balanceNano());
+
+		var settled = ledger.settleNano(second.id(), 1);
+		assertEquals(1_000, settled.postedNano());
+		assertEquals(0, settled.carryNano());
+	}
+
+	@Test
+	void settlePendingRejectsCarryOverflowAndKeepsVerificationPending() throws Exception {
+		var ledger = ledger(directory.resolve("overflow-pending.db"));
+		ledger.recharge("t1", 10_000, "V-PENDING", "ops-1");
+		var first = ledger.reserve("t1", "p1", "m", 1, 1_000);
+		assertEquals(999, ledger.settleNano(first.id(), 999).carryNano());
+		var second = ledger.reserve("t1", "p1", "m", 1, 1_000);
+		ledger.markPendingVerify(second.id(), "upstream outcome unknown");
+
+		assertThrows(ArithmeticException.class,
+				() -> ledger.settlePending(second.id(), Long.MAX_VALUE, "verified", "ops-1"));
+		assertEquals(List.of(second.id()), ledger.pendingVerifications("t1").stream().map(r -> r.id()).toList());
+		assertEquals(999, ledger.account("t1").orElseThrow().carryNano());
+
+		var settled = ledger.settlePending(second.id(), 1, "verified", "ops-1");
+		assertEquals(1_000, settled.postedNano());
+		assertEquals(0, settled.carryNano());
+	}
+
+	@Test
+	void terminalEvidenceSurvivesRestartAndTokenRetryPostsOnlyOnce() throws Exception {
+		Path file = directory.resolve("terminal-token.db");
+		var ledger = ledger(file);
+		ledger.recharge("t1", 1_000_000, "V-TOKEN", "ops-1");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 10_000);
+		var frozen = price(1_000_000, 2_000_000);
+		var evidence = evidence(reservation, UsageEvidence.known(1_000, 500), null, null, 0, null);
+		ledger.recordTerminalEvidence(evidence);
+
+		var restarted = ledger(file);
+		assertTrue(restarted.terminalEvidence(reservation.id()).isPresent());
+		assertEquals(List.of(reservation.id()),
+				restarted.pendingVerifications("t1").stream().map(r -> r.id()).toList());
+		var first = restarted.retryTerminal(reservation.id(), "recovered", "ops-1");
+		var replay = restarted.retryTerminal(reservation.id(), "recovered", "ops-1");
+		assertEquals("settled", first.status());
+		assertEquals(2_000, first.postedNano());
+		assertEquals(replay, first);
+		assertEquals(998_000, restarted.account("t1").orElseThrow().balanceNano());
+		assertTrue(restarted.terminalEvidence(reservation.id()).isEmpty());
+	}
+
+	@Test
+	void nanoEvidenceRetryIsIdempotentAndConflictingEvidenceIsRejected() throws Exception {
+		var ledger = ledger(directory.resolve("terminal-nano.db"));
+		ledger.recharge("t1", 1_000_000, "V-NANO", "ops-1");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 10_000);
+		var evidence = evidence(reservation, UsageEvidence.known(0, 0), 2_500L, null, 0, null);
+		ledger.recordTerminalEvidence(evidence);
+		ledger.recordTerminalEvidence(evidence);
+		assertThrows(IllegalStateException.class, () -> ledger
+			.recordTerminalEvidence(evidence(reservation, UsageEvidence.known(0, 0), 3_000L, null, 0, null)));
+
+		var first = ledger.retryTerminal(reservation.id(), "recovered", "ops-1");
+		assertEquals(2_000, first.postedNano());
+		assertEquals(500, first.carryNano());
+		assertEquals(first, ledger.retryTerminal(reservation.id(), "recovered", "ops-1"));
+		assertEquals(998_000, ledger.account("t1").orElseThrow().balanceNano());
+	}
+
+	@Test
+	void terminalRetryAfterCommitAcknowledgementLossDoesNotDoublePost() throws Exception {
+		Path file = directory.resolve("terminal-commit.db");
+		try (var db = new SqliteContext(file, 1000)) {
+			new SchemaMigrator(db).migrate(allMigrations());
+		}
+		try (var db = new SqliteContext(file, 1000)) {
+			var ledger = new SqliteBillingLedger(db);
+			ledger.recharge("t1", 1_000_000, "V-COMMIT", "ops-1");
+			var reservation = ledger.reserve("t1", "p1", "m", 1, 10_000);
+			ledger.recordTerminalEvidence(evidence(reservation, UsageEvidence.known(1_000, 500), null, null, 0, null));
+			boolean[] loseAcknowledgement = { false };
+			DatabaseContext ambiguous = new DatabaseContext() {
+				@Override
+				public <T> T transaction(SqlWork<T> work) throws SQLException {
+					T result = db.transaction(work);
+					if (loseAcknowledgement[0]) {
+						loseAcknowledgement[0] = false;
+						throw new IllegalStateException("commit acknowledgement lost");
+					}
+					return result;
+				}
+
+				@Override
+				public java.sql.Connection connection() throws SQLException {
+					return db.connection();
+				}
+
+				@Override
+				public void close() {
+					db.close();
+				}
+			};
+			var recovered = new SqliteBillingLedger(ambiguous);
+			loseAcknowledgement[0] = true;
+			assertThrows(IllegalStateException.class,
+					() -> recovered.retryTerminal(reservation.id(), "recovered", "ops-1"));
+			var replay = recovered.retryTerminal(reservation.id(), "recovered", "ops-1");
+			assertEquals(2_000, replay.postedNano());
+			assertEquals(998_000, recovered.account("t1").orElseThrow().balanceNano());
+		}
+	}
+
+	@Test
+	void calculationFailureRequiresVerifiedAmountInsteadOfDefaultingToZero() throws Exception {
+		var ledger = ledger(directory.resolve("terminal-calculation.db"));
+		ledger.recharge("t1", 1_000_000, "V-CALC", "ops-1");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 10_000);
+		ledger.recordTerminalEvidence(evidence(reservation, UsageEvidence.known(1, 1), null, "images", 2, Unit.IMAGES));
+
+		assertThrows(IllegalStateException.class, () -> ledger.retryTerminal(reservation.id(), "recovered", "ops-1"));
+		assertTrue(ledger.terminalEvidence(reservation.id()).isPresent());
+		var settled = ledger.settlePending(reservation.id(), 2_500, "operator verified", "ops-1");
+		assertEquals(2_000, settled.postedNano());
+		assertEquals(500, settled.carryNano());
+		assertTrue(ledger.terminalEvidence(reservation.id()).isEmpty());
+	}
+
+	@Test
+	void unknownTerminalRetryKeepsReservationUntilRelease() throws Exception {
+		var ledger = ledger(directory.resolve("terminal-unknown.db"));
+		ledger.recharge("t1", 1_000_000, "V-UNKNOWN", "ops-1");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 10_000);
+		ledger.recordTerminalEvidence(evidence(reservation, UsageEvidence.unknown(), null, null, 0, null));
+
+		assertEquals("pendingVerify", ledger.retryTerminal(reservation.id(), "unknown", "ops-1").status());
+		assertEquals(10_000, ledger.reservedNano("t1"));
+		ledger.releasePending(reservation.id(), "verified failure", "ops-1");
+		assertEquals(0, ledger.reservedNano("t1"));
+		assertEquals("released", ledger.retryTerminal(reservation.id(), "verified failure", "ops-1").status());
+	}
+
+	@Test
 	void projectSublimitGatesAdmission() throws Exception {
 		var ledger = ledger(directory.resolve("b8.db"));
 		ledger.setOverdraft("t1", 1_000_000);
@@ -197,6 +394,42 @@ class SqliteBillingLedgerTest {
 		// 跨租户引用原流水 = 拒绝。
 		assertThrows(IllegalArgumentException.class,
 				() -> ledger.reverse(new ReversalCommand(entry.entryId(), "t2", "ops-1", "cross tenant", "R-003")));
+	}
+
+	@Test
+	void v13UpgradeAddsRecoveryEvidenceWithoutLosingLegacyReservations() throws Exception {
+		Path file = directory.resolve("v13-upgrade.db");
+		try (var db = new SqliteContext(file, 1000)) {
+			new SchemaMigrator(db)
+				.migrate(Migrations.all().stream().filter(migration -> migration.version() < 14).toList());
+			db.transaction(connection -> {
+				try (var statement = connection.createStatement()) {
+					statement.execute("INSERT INTO billing_account (tenant_id,balance_nano,updated_at) "
+							+ "VALUES ('t1',1000000,1)");
+					statement.execute("INSERT INTO billing_reservation "
+							+ "(id,tenant_id,project_id,model,price_version,amount_nano,status,created_at) "
+							+ "VALUES ('legacy-open','t1','p1','m',1,1000,'reserved',1)");
+					statement.execute("INSERT INTO billing_reservation "
+							+ "(id,tenant_id,project_id,model,price_version,amount_nano,status,created_at) "
+							+ "VALUES ('legacy-pending','t1','p1','m',1,1000,'pendingVerify',1)");
+				}
+				return null;
+			});
+			new SchemaMigrator(db).migrate(Migrations.all());
+		}
+		var upgraded = new SqliteBillingLedger(new SqliteContext(file, 1000));
+		assertEquals(List.of("legacy-open", "legacy-pending"),
+				upgraded.pendingVerifications("t1").stream().map(BillingLedger.Reservation::id).sorted().toList());
+		assertEquals(2_000, upgraded.reservedNano("t1"));
+		assertTrue(upgraded.terminalEvidence("legacy-open").isEmpty());
+	}
+
+	private static TerminalEvidence evidence(BillingLedger.Reservation reservation, UsageEvidence usage,
+			Long actualNano, String protocol, long units, Unit unit) {
+		return new TerminalEvidence(reservation.id(), reservation.tenantId(), reservation.projectId(),
+				reservation.model(), "attempt-1", "route-1", "v1", "upstream-1", true, "SUCCEEDED", usage, actualNano,
+				protocol, units, unit, price(1_000_000, 2_000_000), "terminal-write", "PersistenceException",
+				"disk failure", 1);
 	}
 
 }

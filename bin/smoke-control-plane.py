@@ -79,6 +79,7 @@ class Client:
         except urllib.error.HTTPError as failure:
             response = failure
         with response:
+            self.last_headers = response.headers
             status, raw = response.status, response.read()
             assert status == expected, f'{method} {path}: expected {expected}, got {status}: {raw[:500]!r}'
             return json.loads(raw) if raw else {}
@@ -119,6 +120,7 @@ def verify(jar, engine, binary=False):
                        'LLMGW_CONTROL_DB': str(database), 'LLMGW_ROOT_KEY': base64.b64encode(secrets.token_bytes(32)).decode()}
         command = ([str(jar)] if binary else ['java', '-jar', str(jar)]) + [f'--spring.profiles.active={engine}', f'--server.port={port}',
             '--server.address=127.0.0.1', '--gateway.production=false', '--gateway.mock.enabled=true',
+            '--gateway.recording.enabled=true',
             f'--gateway.mock.port={mock}', f'--gateway.upstream.base-url={urls[0]}',
             '--gateway.routes[0].id=initial', '--gateway.routes[0].model=*', f'--gateway.routes[0].target-url={urls[0]}']
         process = None
@@ -168,6 +170,21 @@ def verify(jar, engine, binary=False):
                     'name': 'key', 'quotaTokens': 10000})['plaintext'])
             chat = {'model': 'm', 'messages': [{'role': 'user', 'content': 'scope acceptance'}]}
             assert admin.request('/v1/chat/completions', 'POST', chat, token=issued[0])['choices'][0]['message']['content'] == 'source-A'
+            # Runtime-enabled recording must reach both engine and control-plane bridges in AOT.
+            call_id = admin.last_headers.get('X-LLMGW-Call-Id')
+            assert call_id and call_id.startswith('rec-'), admin.last_headers
+            for _ in range(100):
+                meta = admin.request('/control/recordings/' + call_id)
+                if meta['outcome'] != 'OPEN':
+                    break
+                time.sleep(.05)
+            assert meta['outcome'] == 'COMPLETE', meta
+            assert meta['tenantId'] == scopes[0]['tenantId'] and meta['projectId'] == scopes[0]['projectId'], meta
+            events = admin.request('/control/recordings/' + call_id + '/body?offset=0&maxBytes=1024')
+            assert isinstance(events, list) and events, events
+            assert int(admin.last_headers['X-LLMGW-Next-Offset']) > 0
+            exported = admin.request('/control/recordings/' + call_id + '/export?offset=0&maxBytes=1024')
+            assert exported['nextOffset'] > 0 and exported['content'] and isinstance(exported['eof'], bool), exported
             # Every project viewer sees only its real tenant/project and its own usage/keys.
             for index, scope in enumerate(scopes):
                 viewer = Client(port)
@@ -263,7 +280,7 @@ def verify(jar, engine, binary=False):
                 limiter.request('/control/login', 'POST', {'username': 'invalid', 'password': 'wrong'}, expected=401)
             limiter.request('/control/login', 'POST', {'username': 'invalid', 'password': 'wrong'}, expected=429)
             print(json.dumps({'engine': engine, 'result': 'PASS', 'artifactSha256': hashlib.sha256(jar.read_bytes()).hexdigest(),
-                'scenarios': ['four-project scope matrix', 'key create/call/rotate/revoke', 'in-flight revoke settles', 'in-flight reconciliation rejected', 'same-project resources and pinned source survive restart', 'durable usage',
+                'scenarios': ['runtime recording engine/control bridges and bounded pages', 'four-project scope matrix', 'key create/call/rotate/revoke', 'in-flight revoke settles', 'in-flight reconciliation rejected', 'same-project resources and pinned source survive restart', 'durable usage',
                               'route publish/rollback actual source', 'audit rollback', 'restart session/CSRF', 'HTTP login limit']}, ensure_ascii=False), flush=True)
         except Exception:
             log.flush()

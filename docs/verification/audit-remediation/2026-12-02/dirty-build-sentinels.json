@@ -1,0 +1,6 @@
+[
+  "target/classes/audit/LLMGW_F09_STALE.class",
+  "llmgw-core/target/classes/audit/LLMGW_F09_STALE.class",
+  "llmgw-provider/llmgw-provider-http-jdk/target/classes/audit/LLMGW_F09_STALE.class",
+  "llmgw-app/target/classes/audit/LLMGW_F09_STALE.class"
+]

@@ -127,6 +127,42 @@ class CapacityAdmissionTest {
 		}
 	}
 
+	@Test
+	void maintenanceRejectsBeforeBodyResolutionAndLeavesControlRoutesAvailable() {
+		try (var fixture = new Fixture()) {
+			var gate = new io.github.leohou0430.llmgw.engine.MaintenanceGate() {
+				public boolean isMaintenance() {
+					return true;
+				}
+			};
+			fixture.admission().maintenanceGate(gate);
+			var denied = fixture.request("/v1/chat/completions", "{bad");
+			assertEquals(HttpStatus.SERVICE_UNAVAILABLE, denied.getStatusCode());
+			assertEquals("1", denied.getHeaders().getFirst("Retry-After"));
+			assertEquals(ProtocolCodec.errorJson("gateway is in recovery maintenance"),
+					denied.getBodyAsString().block());
+			assertEquals(0, fixture.adapter().calls.get());
+			assertEquals(0, fixture.provider.calls.get());
+			var mcpDenied = fixture.request("/mcp/demo", "{}");
+			assertEquals(HttpStatus.SERVICE_UNAVAILABLE, mcpDenied.getStatusCode());
+			assertEquals("1", mcpDenied.getHeaders().getFirst("Retry-After"));
+			assertEquals(0, fixture.adapter().calls.get());
+			assertEquals(HttpStatus.OK, fixture.request(HttpMethod.GET, "/admin/capacity-probe", "").getStatusCode());
+			assertTrue(fixture.slots.tryAcquire());
+			fixture.slots.release();
+		}
+	}
+
+	@Test
+	void maintenanceGateIsInstanceScoped() {
+		try (var one = new Fixture(); var two = new Fixture()) {
+			one.admission().maintenanceGate(() -> true);
+			assertEquals(HttpStatus.SERVICE_UNAVAILABLE, one.request("/v1/chat/completions", BODY).getStatusCode());
+			two.provider.pending.complete(OK);
+			assertEquals(HttpStatus.OK, two.request("/v1/chat/completions", BODY).getStatusCode());
+		}
+	}
+
 	@RestController
 	static class ProbeAdminController {
 
@@ -287,6 +323,10 @@ class CapacityAdmissionTest {
 			handler = WebHttpHandlerBuilder.applicationContext(context).build();
 			slots = (Semaphore) org.springframework.test.util.ReflectionTestUtils
 				.getField(context.getBean(WebfluxCapacityAdmission.class), "requests");
+		}
+
+		WebfluxCapacityAdmission admission() {
+			return context.getBean(WebfluxCapacityAdmission.class);
 		}
 
 		CountingAdapter adapter() {

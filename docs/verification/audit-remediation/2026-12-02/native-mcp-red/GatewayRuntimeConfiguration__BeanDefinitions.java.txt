@@ -1,0 +1,500 @@
+package io.github.leohou0430.llmgw.app;
+
+import io.github.leohou0430.llmgw.approval.ApprovalService;
+import io.github.leohou0430.llmgw.conversion.ConversionService;
+import io.github.leohou0430.llmgw.core.config.GatewayProperties;
+import io.github.leohou0430.llmgw.core.extension.ExtensionContext;
+import io.github.leohou0430.llmgw.core.governance.AuditSink;
+import io.github.leohou0430.llmgw.core.governance.BudgetLedger;
+import io.github.leohou0430.llmgw.core.governance.Embedder;
+import io.github.leohou0430.llmgw.core.governance.GovernanceChain;
+import io.github.leohou0430.llmgw.core.governance.Guardrail;
+import io.github.leohou0430.llmgw.core.governance.RequestLogSink;
+import io.github.leohou0430.llmgw.core.governance.SemanticCache;
+import io.github.leohou0430.llmgw.core.governance.SnapshotStore;
+import io.github.leohou0430.llmgw.core.governance.TokenLimiter;
+import io.github.leohou0430.llmgw.core.governance.TokenValidator;
+import io.github.leohou0430.llmgw.core.model.ModelCatalog;
+import io.github.leohou0430.llmgw.core.routing.RouteConfigSource;
+import io.github.leohou0430.llmgw.core.routing.Router;
+import io.github.leohou0430.llmgw.core.routing.TaskRouteSticky;
+import io.github.leohou0430.llmgw.core.upstream.CircuitBreaker;
+import io.github.leohou0430.llmgw.core.upstream.HeaderPolicy;
+import io.github.leohou0430.llmgw.governance.inmemory.DynamicGovernanceSettings;
+import io.github.leohou0430.llmgw.governance.inmemory.GovernanceMetrics;
+import io.github.leohou0430.llmgw.idempotency.IdempotencyStore;
+import io.github.leohou0430.llmgw.provider.UpstreamProvider;
+import java.util.concurrent.ExecutorService;
+import org.springframework.aot.generate.Generated;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.aot.BeanInstanceSupplier;
+import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.beans.factory.support.RootBeanDefinition;
+import org.springframework.core.env.Environment;
+
+/**
+ * Bean definitions for {@link GatewayRuntimeConfiguration}.
+ */
+@Generated
+public class GatewayRuntimeConfiguration__BeanDefinitions {
+  /**
+   * Get the bean definition for 'gatewayRuntimeConfiguration'.
+   */
+  public static BeanDefinition getGatewayRuntimeConfigurationBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(GatewayRuntimeConfiguration.class);
+    beanDefinition.setInstanceSupplier(GatewayRuntimeConfiguration::new);
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'gatewayRuntime'.
+   */
+  private static BeanInstanceSupplier<ExtensionContext> getGatewayRuntimeInstanceSupplier() {
+    return BeanInstanceSupplier.<ExtensionContext>forFactoryMethod(GatewayRuntimeConfiguration.class, "gatewayRuntime", GatewayProperties.class, ObjectProvider.class, Environment.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).gatewayRuntime(args.get(0), args.get(1), args.get(2)));
+  }
+
+  /**
+   * Get the bean definition for 'gatewayRuntime'.
+   */
+  public static BeanDefinition getGatewayRuntimeBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(ExtensionContext.class);
+    beanDefinition.setDestroyMethodNames("close");
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getGatewayRuntimeInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'upstreamProvider'.
+   */
+  private static BeanInstanceSupplier<UpstreamProvider> getUpstreamProviderInstanceSupplier() {
+    return BeanInstanceSupplier.<UpstreamProvider>forFactoryMethod(GatewayRuntimeConfiguration.class, "upstreamProvider", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).upstreamProvider(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'upstreamProvider'.
+   */
+  public static BeanDefinition getUpstreamProviderBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(UpstreamProvider.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getUpstreamProviderInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'apiKeyRegistry'.
+   */
+  private static BeanInstanceSupplier<SqliteApiKeyRegistry> getApiKeyRegistryInstanceSupplier() {
+    return BeanInstanceSupplier.<SqliteApiKeyRegistry>forFactoryMethod(GatewayRuntimeConfiguration.class, "apiKeyRegistry", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).apiKeyRegistry(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'apiKeyRegistry'.
+   */
+  public static BeanDefinition getApiKeyRegistryBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(SqliteApiKeyRegistry.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getApiKeyRegistryInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'tokenLimiter'.
+   */
+  private static BeanInstanceSupplier<TokenLimiter> getTokenLimiterInstanceSupplier() {
+    return BeanInstanceSupplier.<TokenLimiter>forFactoryMethod(GatewayRuntimeConfiguration.class, "tokenLimiter", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).tokenLimiter(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'tokenLimiter'.
+   */
+  public static BeanDefinition getTokenLimiterBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(TokenLimiter.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getTokenLimiterInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'budgetLedger'.
+   */
+  private static BeanInstanceSupplier<BudgetLedger> getBudgetLedgerInstanceSupplier() {
+    return BeanInstanceSupplier.<BudgetLedger>forFactoryMethod(GatewayRuntimeConfiguration.class, "budgetLedger", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).budgetLedger(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'budgetLedger'.
+   */
+  public static BeanDefinition getBudgetLedgerBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(BudgetLedger.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getBudgetLedgerInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'requestLogSink'.
+   */
+  private static BeanInstanceSupplier<RequestLogSink> getRequestLogSinkInstanceSupplier() {
+    return BeanInstanceSupplier.<RequestLogSink>forFactoryMethod(GatewayRuntimeConfiguration.class, "requestLogSink", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).requestLogSink(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'requestLogSink'.
+   */
+  public static BeanDefinition getRequestLogSinkBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(RequestLogSink.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getRequestLogSinkInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'guardrail'.
+   */
+  private static BeanInstanceSupplier<Guardrail> getGuardrailInstanceSupplier() {
+    return BeanInstanceSupplier.<Guardrail>forFactoryMethod(GatewayRuntimeConfiguration.class, "guardrail", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).guardrail(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'guardrail'.
+   */
+  public static BeanDefinition getGuardrailBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(Guardrail.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getGuardrailInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'embedder'.
+   */
+  private static BeanInstanceSupplier<Embedder> getEmbedderInstanceSupplier() {
+    return BeanInstanceSupplier.<Embedder>forFactoryMethod(GatewayRuntimeConfiguration.class, "embedder", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).embedder(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'embedder'.
+   */
+  public static BeanDefinition getEmbedderBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(Embedder.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getEmbedderInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'tokenValidator'.
+   */
+  private static BeanInstanceSupplier<TokenValidator> getTokenValidatorInstanceSupplier() {
+    return BeanInstanceSupplier.<TokenValidator>forFactoryMethod(GatewayRuntimeConfiguration.class, "tokenValidator", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).tokenValidator(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'tokenValidator'.
+   */
+  public static BeanDefinition getTokenValidatorBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(TokenValidator.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getTokenValidatorInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'taskRouteSticky'.
+   */
+  private static BeanInstanceSupplier<TaskRouteSticky> getTaskRouteStickyInstanceSupplier() {
+    return BeanInstanceSupplier.<TaskRouteSticky>forFactoryMethod(GatewayRuntimeConfiguration.class, "taskRouteSticky", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).taskRouteSticky(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'taskRouteSticky'.
+   */
+  public static BeanDefinition getTaskRouteStickyBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(TaskRouteSticky.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getTaskRouteStickyInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'semanticCache'.
+   */
+  private static BeanInstanceSupplier<SemanticCache> getSemanticCacheInstanceSupplier() {
+    return BeanInstanceSupplier.<SemanticCache>forFactoryMethod(GatewayRuntimeConfiguration.class, "semanticCache", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).semanticCache(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'semanticCache'.
+   */
+  public static BeanDefinition getSemanticCacheBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(SemanticCache.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getSemanticCacheInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'auditSink'.
+   */
+  private static BeanInstanceSupplier<AuditSink> getAuditSinkInstanceSupplier() {
+    return BeanInstanceSupplier.<AuditSink>forFactoryMethod(GatewayRuntimeConfiguration.class, "auditSink", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).auditSink(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'auditSink'.
+   */
+  public static BeanDefinition getAuditSinkBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(AuditSink.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getAuditSinkInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'governanceMetrics'.
+   */
+  private static BeanInstanceSupplier<GovernanceMetrics> getGovernanceMetricsInstanceSupplier() {
+    return BeanInstanceSupplier.<GovernanceMetrics>forFactoryMethod(GatewayRuntimeConfiguration.class, "governanceMetrics", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).governanceMetrics(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'governanceMetrics'.
+   */
+  public static BeanDefinition getGovernanceMetricsBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(GovernanceMetrics.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getGovernanceMetricsInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'snapshotStore'.
+   */
+  private static BeanInstanceSupplier<SnapshotStore> getSnapshotStoreInstanceSupplier() {
+    return BeanInstanceSupplier.<SnapshotStore>forFactoryMethod(GatewayRuntimeConfiguration.class, "snapshotStore", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).snapshotStore(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'snapshotStore'.
+   */
+  public static BeanDefinition getSnapshotStoreBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(SnapshotStore.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getSnapshotStoreInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'routeConfigSource'.
+   */
+  private static BeanInstanceSupplier<RouteConfigSource> getRouteConfigSourceInstanceSupplier() {
+    return BeanInstanceSupplier.<RouteConfigSource>forFactoryMethod(GatewayRuntimeConfiguration.class, "routeConfigSource", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).routeConfigSource(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'routeConfigSource'.
+   */
+  public static BeanDefinition getRouteConfigSourceBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(RouteConfigSource.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getRouteConfigSourceInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'router'.
+   */
+  private static BeanInstanceSupplier<Router> getRouterInstanceSupplier() {
+    return BeanInstanceSupplier.<Router>forFactoryMethod(GatewayRuntimeConfiguration.class, "router", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).router(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'router'.
+   */
+  public static BeanDefinition getRouterBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(Router.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getRouterInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'circuitBreaker'.
+   */
+  private static BeanInstanceSupplier<CircuitBreaker> getCircuitBreakerInstanceSupplier() {
+    return BeanInstanceSupplier.<CircuitBreaker>forFactoryMethod(GatewayRuntimeConfiguration.class, "circuitBreaker", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).circuitBreaker(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'circuitBreaker'.
+   */
+  public static BeanDefinition getCircuitBreakerBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(CircuitBreaker.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getCircuitBreakerInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'headerPolicy'.
+   */
+  private static BeanInstanceSupplier<HeaderPolicy> getHeaderPolicyInstanceSupplier() {
+    return BeanInstanceSupplier.<HeaderPolicy>forFactoryMethod(GatewayRuntimeConfiguration.class, "headerPolicy", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).headerPolicy(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'headerPolicy'.
+   */
+  public static BeanDefinition getHeaderPolicyBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(HeaderPolicy.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getHeaderPolicyInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'modelCatalog'.
+   */
+  private static BeanInstanceSupplier<ModelCatalog> getModelCatalogInstanceSupplier() {
+    return BeanInstanceSupplier.<ModelCatalog>forFactoryMethod(GatewayRuntimeConfiguration.class, "modelCatalog", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).modelCatalog(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'modelCatalog'.
+   */
+  public static BeanDefinition getModelCatalogBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(ModelCatalog.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getModelCatalogInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'governanceChain'.
+   */
+  private static BeanInstanceSupplier<GovernanceChain> getGovernanceChainInstanceSupplier() {
+    return BeanInstanceSupplier.<GovernanceChain>forFactoryMethod(GatewayRuntimeConfiguration.class, "governanceChain", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).governanceChain(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'governanceChain'.
+   */
+  public static BeanDefinition getGovernanceChainBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(GovernanceChain.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getGovernanceChainInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'executorService'.
+   */
+  private static BeanInstanceSupplier<ExecutorService> getExecutorServiceInstanceSupplier() {
+    return BeanInstanceSupplier.<ExecutorService>forFactoryMethod(GatewayRuntimeConfiguration.class, "executorService", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).executorService(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'executorService'.
+   */
+  public static BeanDefinition getExecutorServiceBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(ExecutorService.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getExecutorServiceInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'dynamicGovernanceSettings'.
+   */
+  private static BeanInstanceSupplier<DynamicGovernanceSettings> getDynamicGovernanceSettingsInstanceSupplier(
+      ) {
+    return BeanInstanceSupplier.<DynamicGovernanceSettings>forFactoryMethod(GatewayRuntimeConfiguration.class, "dynamicGovernanceSettings", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).dynamicGovernanceSettings(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'dynamicGovernanceSettings'.
+   */
+  public static BeanDefinition getDynamicGovernanceSettingsBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(DynamicGovernanceSettings.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getDynamicGovernanceSettingsInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'conversionService'.
+   */
+  private static BeanInstanceSupplier<ConversionService> getConversionServiceInstanceSupplier() {
+    return BeanInstanceSupplier.<ConversionService>forFactoryMethod(GatewayRuntimeConfiguration.class, "conversionService", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).conversionService(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'conversionService'.
+   */
+  public static BeanDefinition getConversionServiceBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(ConversionService.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getConversionServiceInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'idempotencyStore'.
+   */
+  private static BeanInstanceSupplier<IdempotencyStore> getIdempotencyStoreInstanceSupplier() {
+    return BeanInstanceSupplier.<IdempotencyStore>forFactoryMethod(GatewayRuntimeConfiguration.class, "idempotencyStore", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).idempotencyStore(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'idempotencyStore'.
+   */
+  public static BeanDefinition getIdempotencyStoreBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(IdempotencyStore.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getIdempotencyStoreInstanceSupplier());
+    return beanDefinition;
+  }
+
+  /**
+   * Get the bean instance supplier for 'approvalService'.
+   */
+  private static BeanInstanceSupplier<ApprovalService> getApprovalServiceInstanceSupplier() {
+    return BeanInstanceSupplier.<ApprovalService>forFactoryMethod(GatewayRuntimeConfiguration.class, "approvalService", ExtensionContext.class)
+            .withGenerator((registeredBean, args) -> registeredBean.getBeanFactory().getBean("gatewayRuntimeConfiguration", GatewayRuntimeConfiguration.class).approvalService(args.get(0)));
+  }
+
+  /**
+   * Get the bean definition for 'approvalService'.
+   */
+  public static BeanDefinition getApprovalServiceBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(ApprovalService.class);
+    beanDefinition.setFactoryBeanName("gatewayRuntimeConfiguration");
+    beanDefinition.setInstanceSupplier(getApprovalServiceInstanceSupplier());
+    return beanDefinition;
+  }
+}

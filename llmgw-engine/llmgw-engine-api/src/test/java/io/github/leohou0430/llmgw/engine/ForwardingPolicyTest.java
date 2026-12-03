@@ -11,7 +11,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -163,6 +165,20 @@ class ForwardingPolicyTest {
 			}
 		}
 		return plan;
+	}
+
+	@Test
+	void retryWaitMustLeaveEnoughBudgetForTheNextAttempt() {
+		var budget = ForwardingPolicy.AttemptBudget.of(2000, 0, System.currentTimeMillis(), System.nanoTime());
+		assertThrows(ForwardingPolicy.DeadlineExceededException.class, () -> budget.checkDelayBeforeAttempt(5000, 2));
+		assertDoesNotThrow(() -> budget.checkDelayBeforeAttempt(100, 2));
+	}
+
+	@Test
+	void exhaustedBudgetRejectsEvenAnImmediateRetry() {
+		var budget = ForwardingPolicy.AttemptBudget.of(500, 0, System.currentTimeMillis(), System.nanoTime());
+		assertThrows(ForwardingPolicy.DeadlineExceededException.class, () -> budget.checkDelayBeforeAttempt(0, 2));
+		assertDoesNotThrow(() -> ForwardingPolicy.AttemptBudget.unlimited().checkDelayBeforeAttempt(Long.MAX_VALUE, 2));
 	}
 
 }

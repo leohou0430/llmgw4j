@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -71,11 +72,12 @@ public class ControlApprovalController {
 			@RequestParam(value = "projectId", required = false) String projectId,
 			@CookieValue(name = "llmgw_sid", required = false) String sid) {
 		var account = account(sid);
-		require(account, Action.APPROVAL_READ,
-				new Target(tenantId, projectId == null ? account.scope().projectId() : projectId));
+		var target = new Target(tenantId,
+				projectId == null || projectId.isBlank() ? account.scope().projectId() : projectId);
+		require(account, Action.APPROVAL_READ, target);
 		List<Map<String, Object>> items = approvalsOr501().pending(tenantId)
 			.stream()
-			.filter(a -> projectId == null || projectId.isBlank() || a.projectId().equals(projectId))
+			.filter(a -> target.projectId().isBlank() || a.projectId().equals(target.projectId()))
 			.map(ControlApprovalController::view)
 			.toList();
 		Map<String, Object> out = new LinkedHashMap<>();
@@ -84,39 +86,57 @@ public class ControlApprovalController {
 		return out;
 	}
 
+	/** 单条查询以审批实际归属授权，不接受调用者提供的tenant/project覆盖。 */
+	@GetMapping("/{id}")
+	public Map<String, Object> get(@PathVariable("id") String id,
+			@CookieValue(name = "llmgw_sid", required = false) String sid) {
+		var account = account(sid);
+		var approval = approvalsOr501().get(id)
+			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "unknown approval"));
+		require(account, Action.APPROVAL_READ, new Target(approval.tenantId(), approval.projectId()));
+		return view(approval);
+	}
+
 	/** 决策：approve=true 批准 / false 拒绝。重复决策幂等（状态机吸收）。 */
 	@PostMapping("/{id}/decide")
 	public Map<String, Object> decide(@PathVariable("id") String id, @RequestBody DecisionRequest request,
-			@CookieValue(name = "llmgw_sid", required = false) String sid) {
+			@CookieValue(name = "llmgw_sid", required = false) String sid,
+			@RequestHeader(name = "X-CSRF-Token", required = false) String csrf) {
 		var account = account(sid);
 		if (request.reason() == null || request.reason().isBlank()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "reason is required");
 		}
-		var approval = approvalsOr501().get(id)
+		var service = approvalsOr501();
+		var approval = service.get(id)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "unknown approval"));
-		require(account, Action.APPROVAL_DECIDE, new Target(approval.tenantId(), approval.projectId()));
-		var decided = approvalsOr501().decide(id, request.approve(), account.id(), request.reason(),
-				System.currentTimeMillis());
-		audit.record(account.id(), decided.tenantId(), decided.projectId(), "APPROVAL_DECIDE",
-				"approval=" + id + " decision=" + decided.state() + " target=" + decided.targetKind() + "/"
-						+ decided.targetName() + " reason=" + request.reason());
+		var target = new Target(approval.tenantId(), approval.projectId());
+		ControlAccess.require(authorizer, sid, csrf, true, Action.APPROVAL_DECIDE, target);
+		String detail = "approval=" + id + " decision=" + request.approve() + " target=" + approval.targetKind() + "/"
+				+ approval.targetName() + " reason=" + request.reason();
+		var decided = audit.change(account.id(), approval.tenantId(), approval.projectId(), "APPROVAL_DECIDE", detail,
+				() -> service.decide(id, request.approve(), account.id(), request.reason(),
+						System.currentTimeMillis()));
 		return view(decided);
 	}
 
 	/** 撤销：仅已批准可撤销；撤销后执行方 revalidate 一律 false。 */
 	@PostMapping("/{id}/revoke")
 	public Map<String, Object> revoke(@PathVariable("id") String id, @RequestBody DecisionRequest request,
-			@CookieValue(name = "llmgw_sid", required = false) String sid) {
+			@CookieValue(name = "llmgw_sid", required = false) String sid,
+			@RequestHeader(name = "X-CSRF-Token", required = false) String csrf) {
 		var account = account(sid);
 		if (request.reason() == null || request.reason().isBlank()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "reason is required");
 		}
-		var approval = approvalsOr501().get(id)
+		var service = approvalsOr501();
+		var approval = service.get(id)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "unknown approval"));
-		require(account, Action.APPROVAL_DECIDE, new Target(approval.tenantId(), approval.projectId()));
-		var revoked = approvalsOr501().revoke(id, account.id(), request.reason(), System.currentTimeMillis());
-		audit.record(account.id(), revoked.tenantId(), revoked.projectId(), "APPROVAL_REVOKE", "approval=" + id
-				+ " target=" + revoked.targetKind() + "/" + revoked.targetName() + " reason=" + request.reason());
+		var target = new Target(approval.tenantId(), approval.projectId());
+		ControlAccess.require(authorizer, sid, csrf, true, Action.APPROVAL_DECIDE, target);
+		String detail = "approval=" + id + " target=" + approval.targetKind() + "/" + approval.targetName() + " reason="
+				+ request.reason();
+		var revoked = audit.change(account.id(), approval.tenantId(), approval.projectId(), "APPROVAL_REVOKE", detail,
+				() -> service.revoke(id, account.id(), request.reason(), System.currentTimeMillis()));
 		return view(revoked);
 	}
 

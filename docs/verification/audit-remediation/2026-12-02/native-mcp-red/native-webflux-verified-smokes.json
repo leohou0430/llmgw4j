@@ -1,0 +1,84 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+  "sha256": "7854ba6ef6307dafc1865450bceeba066a6e9cbefe12eeaaf7548b55fed6a9bd",
+  "native": true,
+  "engine": "webflux",
+  "commands": [
+    {
+      "script": "smoke-retry-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-retry-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 7.471,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-verified-smoke-retry-deadline.py.log",
+      "ports": {
+        "PORT": "60481",
+        "MOCK_PORT": "60482",
+        "BAD_URL": "http://127.0.0.1:60483/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-heartbeat-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 5.379,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-verified-smoke-heartbeat-deadline.py.log",
+      "ports": {
+        "PORT": "60679",
+        "MOCK_PORT": "60680",
+        "BAD_URL": "http://127.0.0.1:60681/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-sse-line-limit.py",
+      "command": [
+        "python3",
+        "bin/smoke-sse-line-limit.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.496,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-verified-smoke-sse-line-limit.py.log",
+      "ports": {
+        "PORT": "60768",
+        "MOCK_PORT": "60769",
+        "BAD_URL": "http://127.0.0.1:60770/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-mcp.py",
+      "command": [
+        "python3",
+        "bin/smoke-mcp.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 1,
+      "seconds": 3.24,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-verified-smoke-mcp.py.log",
+      "ports": {
+        "PORT": "60840",
+        "MOCK_PORT": "60841",
+        "BAD_URL": "http://127.0.0.1:60842/mock/v1"
+      }
+    }
+  ]
+}

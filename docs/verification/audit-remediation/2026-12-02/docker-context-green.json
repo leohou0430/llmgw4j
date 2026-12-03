@@ -1,0 +1,10 @@
+{
+  "docker_build_exit": 0,
+  "exported_files": [
+    ".dockerignore",
+    "Dockerfile",
+    "llmgw-core/src/main/java/Kept.java"
+  ],
+  "all_target_sentinels_excluded": true,
+  "source_preserved": true
+}

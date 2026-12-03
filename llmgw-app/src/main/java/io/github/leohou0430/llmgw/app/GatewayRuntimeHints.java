@@ -24,6 +24,7 @@ public class GatewayRuntimeHints {
 			MemberCategory[] all = MemberCategory.values();
 			registerProperties(hints, GatewayProperties.class, all);
 			registerNamedExtensions(hints, classLoader);
+			registerSqliteMigrations(hints, classLoader);
 			hints.reflection().registerType(ParsedRequest.class, all);
 			hints.reflection().registerType(Route.class, all);
 			hints.reflection().registerType(GatewayDecision.class, all);
@@ -57,6 +58,7 @@ public class GatewayRuntimeHints {
 			hints.reflection().registerType(ControlRouteController.RollbackBody.class, all);
 			hints.reflection().registerType(ControlSecretController.SecretBody.class, all);
 			hints.reflection().registerType(ControlAccountController.Body.class, all);
+			hints.reflection().registerType(ControlRecoveryController.OpenBody.class, all);
 			hints.reflection().registerType(ControlKeyController.ScopeBody.class, all);
 			hints.reflection().registerType(ControlQuotaController.QuotaBody.class, all);
 			hints.reflection().registerType(ControlQuotaController.ReconcileBody.class, all);
@@ -112,6 +114,27 @@ public class GatewayRuntimeHints {
 			}
 			catch (ClassNotFoundException | LinkageError optional) {
 				throw new IllegalStateException("required extension missing during AOT: " + name, optional);
+			}
+		}
+
+		/**
+		 * Migrations.all() resolves the billing/idempotency/approval migration holders by
+		 * name at runtime because persistence must not depend on those packs at compile
+		 * time. Without hints the native image cannot load them, V10-V14 migrations
+		 * silently never run, and the first store bean fails on a missing table.
+		 */
+		private static void registerSqliteMigrations(RuntimeHints hints, ClassLoader requestedLoader) {
+			ClassLoader loader = requestedLoader == null ? GatewayRuntimeHints.class.getClassLoader() : requestedLoader;
+			for (String name : new String[] { "io.github.leohou0430.llmgw.billing.sqlite.BillingMigrations",
+					"io.github.leohou0430.llmgw.idempotency.sqlite.IdempotencyMigrations",
+					"io.github.leohou0430.llmgw.approval.sqlite.ApprovalMigrations" }) {
+				try {
+					Class<?> type = Class.forName(name, false, loader);
+					hints.reflection().registerType(type, MemberCategory.values());
+				}
+				catch (ClassNotFoundException | LinkageError optional) {
+					// pack not on the classpath: its migrations stay absent, same as JVM.
+				}
 			}
 		}
 

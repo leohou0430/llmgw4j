@@ -4,8 +4,13 @@ import io.github.leohou0430.llmgw.billing.BillingAccount;
 import io.github.leohou0430.llmgw.billing.BillingLedger;
 import io.github.leohou0430.llmgw.billing.Price;
 import io.github.leohou0430.llmgw.billing.ReversalCommand;
+import io.github.leohou0430.llmgw.billing.TerminalEvidence;
+import io.github.leohou0430.llmgw.billing.TerminalRecovery;
+import io.github.leohou0430.llmgw.billing.Unit;
+import io.github.leohou0430.llmgw.billing.UsageEvidence;
 import io.github.leohou0430.llmgw.persistence.DatabaseContext;
 
+import java.math.BigInteger;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +28,7 @@ import java.util.UUID;
  * rounds the estimate UP to a whole micro-CNY; settlement posts the merged whole-micro
  * amount and keeps the per-tenant carry remainder.
  */
-public final class SqliteBillingLedger implements BillingLedger {
+public final class SqliteBillingLedger implements BillingLedger, TerminalRecovery {
 
 	private static final int POST_UNIT = 1000; // 1 micro-CNY = 1000 nano
 
@@ -31,6 +36,17 @@ public final class SqliteBillingLedger implements BillingLedger {
 
 	public SqliteBillingLedger(DatabaseContext database) {
 		this.database = database;
+		// A single-process ledger is constructed once; leftover reserved rows belong to
+		// an interrupted process.
+		inTx(conn -> {
+			try (var update = conn.prepareStatement("UPDATE billing_reservation SET status='pendingVerify', reason=?"
+					+ " WHERE status='reserved' AND NOT EXISTS (SELECT 1 FROM billing_terminal_evidence e"
+					+ " WHERE e.reservation_id=billing_reservation.id)")) {
+				update.setString(1, "process restart before terminal settlement");
+				update.executeUpdate();
+			}
+			return null;
+		});
 	}
 
 	@Override
@@ -78,28 +94,7 @@ public final class SqliteBillingLedger implements BillingLedger {
 				throw new IllegalStateException("reservation " + reservationId + " is not in reserved state");
 			}
 			long raw = rawNano(actualInputTokens, actualOutputTokens, frozen);
-			// Merge the tenant carry remainder, post the whole-micro amount.
-			long carry = readCarry(conn, row.tenantId());
-			long merged = raw + carry;
-			long posted = merged - (merged % POST_UNIT);
-			long newCarry = merged - posted;
-			long now = System.currentTimeMillis();
-			try (var update = conn.prepareStatement(
-					"UPDATE billing_reservation SET status='settled', settled_at=?," + " settled_nano=? WHERE id=?")) {
-				update.setLong(1, now);
-				update.setLong(2, posted);
-				update.setString(3, reservationId);
-				update.executeUpdate();
-			}
-			try (var post = conn.prepareStatement("UPDATE billing_account SET balance_nano = balance_nano - ?,"
-					+ " carry_nano = ?, updated_at = ? WHERE tenant_id = ?")) {
-				post.setLong(1, posted);
-				post.setLong(2, newCarry);
-				post.setLong(3, now);
-				post.setString(4, row.tenantId());
-				post.executeUpdate();
-			}
-			return new SettleResult(reservationId, posted, newCarry);
+			return postSettlement(conn, row, raw, null, null, System.currentTimeMillis());
 		});
 	}
 
@@ -110,28 +105,7 @@ public final class SqliteBillingLedger implements BillingLedger {
 			if (row == null || !"reserved".equals(row.status())) {
 				throw new IllegalStateException("reservation " + reservationId + " is not in reserved state");
 			}
-			// 与 token 结算相同的入账：合并租户尾数，入账 whole micro。
-			long carry = readCarry(conn, row.tenantId());
-			long merged = Math.max(0, actualNano) + carry;
-			long posted = merged - (merged % POST_UNIT);
-			long newCarry = merged - posted;
-			long now = System.currentTimeMillis();
-			try (var update = conn.prepareStatement(
-					"UPDATE billing_reservation SET status='settled', settled_at=?," + " settled_nano=? WHERE id=?")) {
-				update.setLong(1, now);
-				update.setLong(2, posted);
-				update.setString(3, reservationId);
-				update.executeUpdate();
-			}
-			try (var post = conn.prepareStatement("UPDATE billing_account SET balance_nano = balance_nano - ?,"
-					+ " carry_nano = ?, updated_at = ? WHERE tenant_id = ?")) {
-				post.setLong(1, posted);
-				post.setLong(2, newCarry);
-				post.setLong(3, now);
-				post.setString(4, row.tenantId());
-				post.executeUpdate();
-			}
-			return new SettleResult(reservationId, posted, newCarry);
+			return postSettlement(conn, row, actualNano, null, null, System.currentTimeMillis());
 		});
 	}
 
@@ -142,7 +116,9 @@ public final class SqliteBillingLedger implements BillingLedger {
 					+ " WHERE id=? AND status='reserved'")) {
 				update.setString(1, reason);
 				update.setString(2, reservationId);
-				update.executeUpdate();
+				if (update.executeUpdate() == 1) {
+					deleteEvidence(conn, reservationId);
+				}
 			}
 			return null;
 		});
@@ -157,7 +133,9 @@ public final class SqliteBillingLedger implements BillingLedger {
 				update.setString(1, reason);
 				update.setString(2, operatorId);
 				update.setString(3, reservationId);
-				update.executeUpdate();
+				if (update.executeUpdate() == 1) {
+					deleteEvidence(conn, reservationId);
+				}
 			}
 			return null;
 		});
@@ -167,32 +145,11 @@ public final class SqliteBillingLedger implements BillingLedger {
 	public SettleResult settlePending(String reservationId, long actualNano, String reason, String operatorId) {
 		return inTx(conn -> {
 			var row = readReservation(conn, reservationId);
-			if (row == null || !"pendingVerify".equals(row.status())) {
-				throw new IllegalStateException("reservation " + reservationId + " is not pendingVerify");
+			if (row == null || (!"pendingVerify".equals(row.status())
+					&& !("reserved".equals(row.status()) && hasEvidence(conn, reservationId)))) {
+				throw new IllegalStateException("reservation " + reservationId + " is not pending verification");
 			}
-			long carry = readCarry(conn, row.tenantId());
-			long merged = Math.max(0, actualNano) + carry;
-			long posted = merged - (merged % POST_UNIT);
-			long newCarry = merged - posted;
-			long now = System.currentTimeMillis();
-			try (var update = conn.prepareStatement("UPDATE billing_reservation SET status='settled', settled_at=?,"
-					+ " settled_nano=?, reason=?, operator_id=? WHERE id=?")) {
-				update.setLong(1, now);
-				update.setLong(2, posted);
-				update.setString(3, reason);
-				update.setString(4, operatorId);
-				update.setString(5, reservationId);
-				update.executeUpdate();
-			}
-			try (var post = conn.prepareStatement("UPDATE billing_account SET balance_nano = balance_nano - ?,"
-					+ " carry_nano = ?, updated_at = ? WHERE tenant_id = ?")) {
-				post.setLong(1, posted);
-				post.setLong(2, newCarry);
-				post.setLong(3, now);
-				post.setString(4, row.tenantId());
-				post.executeUpdate();
-			}
-			return new SettleResult(reservationId, posted, newCarry);
+			return postSettlement(conn, row, actualNano, reason, operatorId, System.currentTimeMillis());
 		});
 	}
 
@@ -201,11 +158,14 @@ public final class SqliteBillingLedger implements BillingLedger {
 		inTx(conn -> {
 			try (var update = conn
 				.prepareStatement("UPDATE billing_reservation SET status='released', reason=?, operator_id=?"
-						+ " WHERE id=? AND status='pendingVerify'")) {
+						+ " WHERE id=? AND (status='pendingVerify' OR (status='reserved' AND EXISTS"
+						+ " (SELECT 1 FROM billing_terminal_evidence e WHERE e.reservation_id=billing_reservation.id)))")) {
 				update.setString(1, reason);
 				update.setString(2, operatorId);
 				update.setString(3, reservationId);
-				update.executeUpdate();
+				if (update.executeUpdate() == 1) {
+					deleteEvidence(conn, reservationId);
+				}
 			}
 			return null;
 		});
@@ -216,8 +176,9 @@ public final class SqliteBillingLedger implements BillingLedger {
 		return inRead(conn -> {
 			var list = new ArrayList<Reservation>();
 			try (var query = conn.prepareStatement("SELECT id, tenant_id, project_id, model, price_version, amount_nano"
-					+ " FROM billing_reservation WHERE tenant_id=? AND status='pendingVerify'"
-					+ " ORDER BY created_at")) {
+					+ " FROM billing_reservation WHERE tenant_id=? AND (status='pendingVerify' OR"
+					+ " (status='reserved' AND EXISTS (SELECT 1 FROM billing_terminal_evidence e"
+					+ " WHERE e.reservation_id=billing_reservation.id)))" + " ORDER BY created_at")) {
 				query.setString(1, tenantId);
 				try (var rows = query.executeQuery()) {
 					while (rows.next()) {
@@ -227,6 +188,96 @@ public final class SqliteBillingLedger implements BillingLedger {
 				}
 			}
 			return List.copyOf(list);
+		});
+	}
+
+	@Override
+	public void recordTerminalEvidence(TerminalEvidence evidence) {
+		inTx(conn -> {
+			var row = readReservation(conn, evidence.reservationId());
+			if (row == null || (!"reserved".equals(row.status()) && !"pendingVerify".equals(row.status()))
+					|| !row.tenantId().equals(evidence.tenantId()) || !row.projectId().equals(evidence.projectId())
+					|| !row.model().equals(evidence.model())) {
+				throw new IllegalStateException("terminal evidence does not match an open reservation");
+			}
+			String sql = "INSERT INTO billing_terminal_evidence (reservation_id,fingerprint,tenant_id,project_id,model,"
+					+ "attempt_id,route_id,source_version,upstream_request_id,submitted,outcome,evidence_known,"
+					+ "input_tokens,output_tokens,actual_nano,protocol,units,unit,price_version,input_nano_per_million,"
+					+ "output_nano_per_million,frozen_at,nano_per_image,nano_per_task,nano_per_second,failure_stage,"
+					+ "failure_type,failure_message,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+					+ " ON CONFLICT(reservation_id) DO NOTHING";
+			try (var insert = conn.prepareStatement(sql)) {
+				bindEvidence(insert, evidence);
+				if (insert.executeUpdate() == 0) {
+					try (var query = conn
+						.prepareStatement("SELECT fingerprint FROM billing_terminal_evidence WHERE reservation_id=?")) {
+						query.setString(1, evidence.reservationId());
+						try (var rows = query.executeQuery()) {
+							if (!rows.next() || !rows.getString(1).equals(evidence.fingerprint())) {
+								throw new IllegalStateException(
+										"conflicting terminal evidence for " + evidence.reservationId());
+							}
+						}
+					}
+					try (var update = conn.prepareStatement("UPDATE billing_terminal_evidence SET failure_stage=?,"
+							+ " failure_type=?,failure_message=?,updated_at=? WHERE reservation_id=?")) {
+						update.setString(1, evidence.failureStage());
+						update.setString(2, evidence.failureType());
+						update.setString(3, evidence.failureMessage());
+						update.setLong(4, evidence.updatedAt());
+						update.setString(5, evidence.reservationId());
+						update.executeUpdate();
+					}
+				}
+			}
+			return null;
+		});
+	}
+
+	@Override
+	public Optional<TerminalEvidence> terminalEvidence(String reservationId) {
+		return inRead(conn -> readEvidence(conn, reservationId));
+	}
+
+	@Override
+	public TerminalRetryResult retryTerminal(String reservationId, String reason, String operatorId) {
+		return inTx(conn -> {
+			var row = readReservation(conn, reservationId);
+			if (row == null) {
+				throw new IllegalStateException("unknown reservation " + reservationId);
+			}
+			if ("settled".equals(row.status()) || "released".equals(row.status())) {
+				return new TerminalRetryResult(reservationId, row.status(), row.settledNano(),
+						readCarry(conn, row.tenantId()));
+			}
+			if ("pendingVerify".equals(row.status())) {
+				return new TerminalRetryResult(reservationId, row.status(), 0, readCarry(conn, row.tenantId()));
+			}
+			var evidence = readEvidence(conn, reservationId)
+				.orElseThrow(() -> new IllegalStateException("no terminal evidence for " + reservationId));
+			if (evidence.calculationRequired()) {
+				throw new IllegalStateException("terminal amount requires verified actualNano");
+			}
+			if (evidence.actualNano() != null) {
+				var result = postSettlement(conn, row, evidence.actualNano(), reason, operatorId,
+						System.currentTimeMillis());
+				return new TerminalRetryResult(reservationId, "settled", result.postedNano(), result.carryNano());
+			}
+			if (!evidence.usage().known()) {
+				try (var update = conn
+					.prepareStatement("UPDATE billing_reservation SET status='pendingVerify', reason=?"
+							+ " WHERE id=? AND status='reserved'")) {
+					update.setString(1, reason);
+					update.setString(2, reservationId);
+					if (update.executeUpdate() != 1) {
+						throw new IllegalStateException("reservation state changed during terminal retry");
+					}
+				}
+				return new TerminalRetryResult(reservationId, "pendingVerify", 0, readCarry(conn, row.tenantId()));
+			}
+			long raw = rawNano(evidence.usage().inputTokens(), evidence.usage().outputTokens(), evidence.frozen());
+			var result = postSettlement(conn, row, raw, reason, operatorId, System.currentTimeMillis());
+			return new TerminalRetryResult(reservationId, "settled", result.postedNano(), result.carryNano());
 		});
 	}
 
@@ -337,7 +388,6 @@ public final class SqliteBillingLedger implements BillingLedger {
 	@Override
 	public Optional<BillingAccount> account(String tenantId) {
 		return inRead(conn -> {
-			ensureAccount(conn, tenantId, System.currentTimeMillis());
 			try (var query = conn
 				.prepareStatement("SELECT tenant_id, currency, balance_nano, overdraft_nano, carry_nano"
 						+ " FROM billing_account WHERE tenant_id = ?")) {
@@ -432,23 +482,149 @@ public final class SqliteBillingLedger implements BillingLedger {
 		}
 	}
 
-	private record ReservationRow(String id, String tenantId, long amountNano, String status) {
+	private record ReservationRow(String id, String tenantId, String projectId, String model, long settledNano,
+			String status) {
 	}
 
 	private ReservationRow readReservation(java.sql.Connection conn, String reservationId) {
-		try (var query = conn
-			.prepareStatement("SELECT id, tenant_id, amount_nano, status FROM billing_reservation WHERE id = ?")) {
+		try (var query = conn.prepareStatement("SELECT id, tenant_id, project_id, model, COALESCE(settled_nano,0),"
+				+ " status FROM billing_reservation WHERE id = ?")) {
 			query.setString(1, reservationId);
 			try (var rows = query.executeQuery()) {
 				if (!rows.next()) {
 					return null;
 				}
-				return new ReservationRow(rows.getString(1), rows.getString(2), rows.getLong(3), rows.getString(4));
+				return new ReservationRow(rows.getString(1), rows.getString(2), rows.getString(3), rows.getString(4),
+						rows.getLong(5), rows.getString(6));
 			}
 		}
 		catch (SQLException e) {
 			throw new IllegalStateException(e);
 		}
+	}
+
+	private SettleResult postSettlement(java.sql.Connection conn, ReservationRow row, long actualNano, String reason,
+			String operatorId, long now) throws SQLException {
+		long carry = readCarry(conn, row.tenantId());
+		long merged = Math.addExact(Math.max(0, actualNano), carry);
+		long posted = merged - (merged % POST_UNIT);
+		long newCarry = merged - posted;
+		String sql = "UPDATE billing_reservation SET status='settled', settled_at=?, settled_nano=?";
+		if (reason != null) {
+			sql += ", reason=?, operator_id=?";
+		}
+		sql += " WHERE id=? AND status IN ('reserved','pendingVerify')";
+		try (var update = conn.prepareStatement(sql)) {
+			update.setLong(1, now);
+			update.setLong(2, posted);
+			int index = 3;
+			if (reason != null) {
+				update.setString(index++, reason);
+				update.setString(index++, operatorId);
+			}
+			update.setString(index, row.id());
+			if (update.executeUpdate() != 1) {
+				throw new IllegalStateException("reservation state changed during settlement");
+			}
+		}
+		try (var post = conn.prepareStatement("UPDATE billing_account SET balance_nano = balance_nano - ?,"
+				+ " carry_nano = ?, updated_at = ? WHERE tenant_id = ?")) {
+			post.setLong(1, posted);
+			post.setLong(2, newCarry);
+			post.setLong(3, now);
+			post.setString(4, row.tenantId());
+			if (post.executeUpdate() != 1) {
+				throw new IllegalStateException("billing account missing for " + row.tenantId());
+			}
+		}
+		deleteEvidence(conn, row.id());
+		return new SettleResult(row.id(), posted, newCarry);
+	}
+
+	private boolean hasEvidence(java.sql.Connection conn, String reservationId) throws SQLException {
+		try (var query = conn.prepareStatement("SELECT 1 FROM billing_terminal_evidence WHERE reservation_id=?")) {
+			query.setString(1, reservationId);
+			try (var rows = query.executeQuery()) {
+				return rows.next();
+			}
+		}
+	}
+
+	private void deleteEvidence(java.sql.Connection conn, String reservationId) throws SQLException {
+		try (var delete = conn.prepareStatement("DELETE FROM billing_terminal_evidence WHERE reservation_id=?")) {
+			delete.setString(1, reservationId);
+			delete.executeUpdate();
+		}
+	}
+
+	private Optional<TerminalEvidence> readEvidence(java.sql.Connection conn, String reservationId)
+			throws SQLException {
+		try (var query = conn.prepareStatement("SELECT reservation_id,tenant_id,project_id,model,attempt_id,route_id,"
+				+ "source_version,upstream_request_id,submitted,outcome,evidence_known,input_tokens,output_tokens,"
+				+ "actual_nano,protocol,units,unit,price_version,input_nano_per_million,output_nano_per_million,frozen_at,"
+				+ "nano_per_image,nano_per_task,nano_per_second,failure_stage,failure_type,failure_message,updated_at"
+				+ " FROM billing_terminal_evidence WHERE reservation_id=?")) {
+			query.setString(1, reservationId);
+			try (var rows = query.executeQuery()) {
+				if (!rows.next()) {
+					return Optional.empty();
+				}
+				String unit = rows.getString("unit");
+				Price frozen = new Price(rows.getLong("price_version"), rows.getString("model"),
+						rows.getLong("input_nano_per_million"), rows.getLong("output_nano_per_million"),
+						rows.getLong("frozen_at"), rows.getLong("nano_per_image"), rows.getLong("nano_per_task"),
+						rows.getLong("nano_per_second"));
+				long actual = rows.getLong("actual_nano");
+				boolean actualNull = rows.wasNull();
+				return Optional.of(new TerminalEvidence(rows.getString("reservation_id"), rows.getString("tenant_id"),
+						rows.getString("project_id"), rows.getString("model"), rows.getString("attempt_id"),
+						rows.getString("route_id"), rows.getString("source_version"),
+						rows.getString("upstream_request_id"), rows.getBoolean("submitted"), rows.getString("outcome"),
+						new UsageEvidence(rows.getBoolean("evidence_known"), rows.getLong("input_tokens"),
+								rows.getLong("output_tokens")),
+						actualNull ? null : actual, rows.getString("protocol"), rows.getLong("units"),
+						unit == null ? null : Unit.valueOf(unit), frozen, rows.getString("failure_stage"),
+						rows.getString("failure_type"), rows.getString("failure_message"), rows.getLong("updated_at")));
+			}
+		}
+	}
+
+	private void bindEvidence(java.sql.PreparedStatement statement, TerminalEvidence evidence) throws SQLException {
+		Price frozen = evidence.frozen();
+		statement.setString(1, evidence.reservationId());
+		statement.setString(2, evidence.fingerprint());
+		statement.setString(3, evidence.tenantId());
+		statement.setString(4, evidence.projectId());
+		statement.setString(5, evidence.model());
+		statement.setString(6, evidence.attemptId());
+		statement.setString(7, evidence.routeId());
+		statement.setString(8, evidence.sourceVersion());
+		statement.setString(9, evidence.upstreamRequestId());
+		statement.setBoolean(10, evidence.submitted());
+		statement.setString(11, evidence.outcome());
+		statement.setBoolean(12, evidence.usage().known());
+		statement.setLong(13, evidence.usage().inputTokens());
+		statement.setLong(14, evidence.usage().outputTokens());
+		if (evidence.actualNano() == null) {
+			statement.setNull(15, java.sql.Types.BIGINT);
+		}
+		else {
+			statement.setLong(15, evidence.actualNano());
+		}
+		statement.setString(16, evidence.protocol());
+		statement.setLong(17, evidence.units());
+		statement.setString(18, evidence.unit() == null ? null : evidence.unit().name());
+		statement.setLong(19, frozen.version());
+		statement.setLong(20, frozen.inputNanoPerMillion());
+		statement.setLong(21, frozen.outputNanoPerMillion());
+		statement.setLong(22, frozen.frozenAt());
+		statement.setLong(23, frozen.nanoPerImage());
+		statement.setLong(24, frozen.nanoPerTask());
+		statement.setLong(25, frozen.nanoPerSecond());
+		statement.setString(26, evidence.failureStage());
+		statement.setString(27, evidence.failureType());
+		statement.setString(28, evidence.failureMessage());
+		statement.setLong(29, evidence.updatedAt());
 	}
 
 	private long readCarry(java.sql.Connection conn, String tenantId) {
@@ -547,7 +723,9 @@ public final class SqliteBillingLedger implements BillingLedger {
 						if (!limitRows.next()) {
 							return true;
 						}
-						return used + amount <= limitRows.getLong(1);
+						return BigInteger.valueOf(used)
+							.add(BigInteger.valueOf(amount))
+							.compareTo(BigInteger.valueOf(limitRows.getLong(1))) <= 0;
 					}
 				}
 			}
@@ -558,13 +736,26 @@ public final class SqliteBillingLedger implements BillingLedger {
 		if (nano <= 0) {
 			return POST_UNIT;
 		}
-		return ((nano + POST_UNIT - 1) / POST_UNIT) * POST_UNIT;
+		BigInteger rounded = BigInteger.valueOf(nano)
+			.add(BigInteger.valueOf(POST_UNIT - 1))
+			.divide(BigInteger.valueOf(POST_UNIT))
+			.multiply(BigInteger.valueOf(POST_UNIT));
+		if (rounded.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+			throw new ArithmeticException("billing amount exceeds long range");
+		}
+		return rounded.longValueExact();
 	}
 
 	private static long rawNano(long inputTokens, long outputTokens, Price frozen) {
-		long in = Math.max(0, inputTokens) * Math.max(0, frozen.inputNanoPerMillion());
-		long out = Math.max(0, outputTokens) * Math.max(0, frozen.outputNanoPerMillion());
-		return (in + out + 500_000) / 1_000_000; // nano-CNY, rounded half-up
+		BigInteger in = BigInteger.valueOf(Math.max(0, inputTokens))
+			.multiply(BigInteger.valueOf(Math.max(0, frozen.inputNanoPerMillion())));
+		BigInteger out = BigInteger.valueOf(Math.max(0, outputTokens))
+			.multiply(BigInteger.valueOf(Math.max(0, frozen.outputNanoPerMillion())));
+		BigInteger raw = in.add(out).add(BigInteger.valueOf(500_000)).divide(BigInteger.valueOf(1_000_000));
+		if (raw.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+			throw new ArithmeticException("billing amount exceeds long range");
+		}
+		return raw.longValueExact();
 	}
 
 }

@@ -1,0 +1,1 @@
+BAD_URL already serves HTTP; set BAD_URL to an unused port before running this suite

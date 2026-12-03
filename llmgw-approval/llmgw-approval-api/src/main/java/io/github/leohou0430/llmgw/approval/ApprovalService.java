@@ -26,6 +26,24 @@ import java.util.Optional;
  */
 public interface ApprovalService {
 
+	/** 完整执行绑定；审批记录与所有字段一致才可原子认领一次执行。 */
+	record ExecutionRequest(String approvalId, String subjectRef, String tenantId, String projectId, String targetKind,
+			String targetName, String toolVersion, String paramsDigest) {
+	}
+
+	enum ExecutionDecision {
+
+		CLAIMED, INVALID, ALREADY_CLAIMED
+
+	}
+
+	/**
+	 * 在同一持久事务中重新校验完整绑定并认领单次执行。认领记录跨重启保留； 下游结果未知或上游失败都不得清除认领后自动重发。未实现的扩展默认拒绝。
+	 */
+	default ExecutionDecision claimExecution(ExecutionRequest request, long nowEpochMs) {
+		return ExecutionDecision.INVALID;
+	}
+
 	/** 审批状态：PENDING 未决；APPROVED 已批准（可被 REVOKED）；其余为终态。 */
 	enum State {
 

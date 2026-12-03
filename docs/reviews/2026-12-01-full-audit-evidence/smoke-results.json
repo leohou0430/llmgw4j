@@ -1,0 +1,50 @@
+[
+  {
+    "script": "smoke-v13-extensions.sh",
+    "exit": 0
+  },
+  {
+    "script": "smoke-v13-hardening.sh",
+    "exit": 0
+  },
+  {
+    "script": "smoke-tenant-isolation.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-admin-auth.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-jwt-auth.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-control-plane.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-mcp.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-gemini.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-heartbeat-deadline.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-sse-line-limit.py",
+    "exit": 0
+  },
+  {
+    "script": "smoke-stream-errors.sh",
+    "exit": 2
+  },
+  {
+    "script": "smoke-billing.py",
+    "exit": 0
+  }
+]

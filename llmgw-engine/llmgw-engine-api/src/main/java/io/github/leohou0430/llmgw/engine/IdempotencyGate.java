@@ -97,8 +97,28 @@ public final class IdempotencyGate {
 		if (store == null || isDuplicate() || !settled.compareAndSet(false, true)) {
 			return;
 		}
-		store.complete(scopeKey, idempotencyKey, digest, result.beginToken(), billingCallId, requestId, outcomeKnown,
-				System.currentTimeMillis());
+		try {
+			store.complete(scopeKey, idempotencyKey, digest, result.beginToken(), billingCallId, requestId,
+					outcomeKnown, System.currentTimeMillis());
+		}
+		catch (RuntimeException | Error failure) {
+			settled.set(false);
+			throw failure;
+		}
+	}
+
+	/** 准入阶段拒绝且尚未提交上游时撤回占位，允许同一键修正后重试。 */
+	public void abort() {
+		if (store == null || isDuplicate() || !settled.compareAndSet(false, true)) {
+			return;
+		}
+		try {
+			store.abort(scopeKey, idempotencyKey, digest, result.beginToken());
+		}
+		catch (RuntimeException | Error failure) {
+			settled.set(false);
+			throw failure;
+		}
 	}
 
 }

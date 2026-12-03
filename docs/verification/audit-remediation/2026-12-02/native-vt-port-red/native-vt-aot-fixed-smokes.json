@@ -1,0 +1,189 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final",
+  "sha256": "9304339a07ee8fe69e56b22c70f8d07183e2cad73a34747fc7d8a4681f004423",
+  "native": true,
+  "engine": "vt",
+  "commands": [
+    {
+      "script": "smoke-retry-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-retry-deadline.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 4.166,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-retry-deadline.py.log",
+      "ports": {
+        "PORT": "53984",
+        "MOCK_PORT": "53985",
+        "BAD_URL": "http://127.0.0.1:53986/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-heartbeat-deadline.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.272,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-heartbeat-deadline.py.log",
+      "ports": {
+        "PORT": "54076",
+        "MOCK_PORT": "54077",
+        "BAD_URL": "http://127.0.0.1:54078/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-sse-line-limit.py",
+      "command": [
+        "python3",
+        "bin/smoke-sse-line-limit.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 1.463,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-sse-line-limit.py.log",
+      "ports": {
+        "PORT": "54144",
+        "MOCK_PORT": "54145",
+        "BAD_URL": "http://127.0.0.1:54146/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-mcp.py",
+      "command": [
+        "python3",
+        "bin/smoke-mcp.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 1.574,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-mcp.py.log",
+      "ports": {
+        "PORT": "54188",
+        "MOCK_PORT": "54189",
+        "BAD_URL": "http://127.0.0.1:54190/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-control-plane.py",
+      "command": [
+        "python3",
+        "bin/smoke-control-plane.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 6.361,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-control-plane.py.log",
+      "ports": {
+        "PORT": "54235",
+        "MOCK_PORT": "54236",
+        "BAD_URL": "http://127.0.0.1:54237/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-jwt-auth.py",
+      "command": [
+        "python3",
+        "bin/smoke-jwt-auth.py",
+        "--engine",
+        "vt",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-vt-final"
+      ],
+      "exit_code": 0,
+      "seconds": 1.235,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-jwt-auth.py.log",
+      "ports": {
+        "PORT": "54480",
+        "MOCK_PORT": "54481",
+        "BAD_URL": "http://127.0.0.1:54482/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-gemini.py",
+      "command": [
+        "python3",
+        "bin/smoke-gemini.py",
+        "--engine",
+        "vt",
+        "--binary"
+      ],
+      "exit_code": 0,
+      "seconds": 1.702,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-gemini.py.log",
+      "ports": {
+        "PORT": "54571",
+        "MOCK_PORT": "54572",
+        "BAD_URL": "http://127.0.0.1:54573/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-billing.py",
+      "command": [
+        "python3",
+        "bin/smoke-billing.py",
+        "--engine",
+        "vt",
+        "--binary"
+      ],
+      "exit_code": 0,
+      "seconds": 1.713,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-billing.py.log",
+      "ports": {
+        "PORT": "54598",
+        "MOCK_PORT": "54599",
+        "BAD_URL": "http://127.0.0.1:54600/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-tenant-isolation.py",
+      "command": [
+        "python3",
+        "bin/smoke-tenant-isolation.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.708,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-tenant-isolation.py.log",
+      "ports": {
+        "PORT": "54630",
+        "MOCK_PORT": "54631",
+        "BAD_URL": "http://127.0.0.1:54632/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-stream-errors.sh",
+      "command": [
+        "bash",
+        "bin/smoke-stream-errors.sh",
+        "vt"
+      ],
+      "exit_code": 1,
+      "seconds": 62.076,
+      "log": "/tmp/llmgw-remediation-20261201/native-vt-aot-fixed-smoke-stream-errors.sh.log",
+      "ports": {
+        "PORT": "54730",
+        "MOCK_PORT": "54731",
+        "BAD_URL": "http://127.0.0.1:54732/mock/v1"
+      }
+    }
+  ]
+}

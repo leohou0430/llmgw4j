@@ -1,0 +1,87 @@
+{
+  "all_explicit_requirements_proved": true,
+  "requirements": [
+    {
+      "id": "F01",
+      "verified": true,
+      "evidence": "default-aot-fixed-smoke-retry-deadline.py.log.txt",
+      "finding": "退避前检查剩余预算，VT只等待一次最终延迟"
+    },
+    {
+      "id": "F02",
+      "verified": true,
+      "evidence": "native-vt-aot-fixed-smoke-retry-deadline.py.log.txt",
+      "finding": "VT保留有类型上游异常；429与上下文超限双引擎调用次数正确"
+    },
+    {
+      "id": "F03",
+      "verified": true,
+      "evidence": "mcp/mcp-freeze-green.log.txt",
+      "finding": "MCP正文全过程截止、限额及正常完成/取消/关闭回归"
+    },
+    {
+      "id": "F04",
+      "verified": true,
+      "evidence": "native-vt-aot-fixed-smoke-mcp.py.log.txt",
+      "finding": "持久审批、完整绑定、实时准入与单次claim，失败后不清claim"
+    },
+    {
+      "id": "F05",
+      "verified": true,
+      "evidence": "persistence/README.md",
+      "finding": "V15同事务三维累计、旧库重建及真实JDBC十万/百万规模"
+    },
+    {
+      "id": "F06",
+      "verified": true,
+      "evidence": "../../recording-bounds/2026-12-02/README.md",
+      "finding": "清理全部索引、阻止迟到写入复活"
+    },
+    {
+      "id": "F07",
+      "verified": true,
+      "evidence": "native-vt-aot-fixed-smoke-control-plane.py.log.txt",
+      "finding": "队列/事件字节预算、有界启动与完整行分页、关闭退款与最终资源释放"
+    },
+    {
+      "id": "F08",
+      "verified": true,
+      "evidence": "persistence/README.md",
+      "finding": "V16完整13列版本化流式摘要；旧摘要损坏拒绝升级"
+    },
+    {
+      "id": "F09",
+      "verified": true,
+      "evidence": "dirty-build-aot-fixed-check.json",
+      "finding": "递归排除target、干净编译、上下文与最终JAR哨兵检查"
+    },
+    {
+      "id": "F10",
+      "verified": true,
+      "evidence": "default-aot-fixed.log.txt",
+      "finding": "共享attempt/计量终态决策，HTTP写入与背压留在适配器"
+    },
+    {
+      "id": "F11",
+      "verified": true,
+      "evidence": "../../../current-capabilities.md",
+      "finding": "当前矩阵、配置与未发布V17口径一致，历史性能保持原归属"
+    },
+    {
+      "id": "F12",
+      "verified": true,
+      "evidence": "mcp/mcp-freeze-green.log.txt",
+      "finding": "MCP按SSE事件分帧、多data/CRLF与RPC id匹配"
+    }
+  ],
+  "additional_AOT_runtime_flags_verified": true,
+  "external_heartbeat_fixture_sha256": "550d7385d7a5021d831c7cb0cde5a590643d2ffce354e47abc95d67e94dd67f7",
+  "cleanup": {
+    "owned_native_processes_remaining": [],
+    "backup_volume_detached": true,
+    "owned_sparse_image_removed": true,
+    "workspace_jar_restored": "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-app/target/llmgw-app-0.5.0.jar",
+    "workspace_jar_sha256": "30a046d751b6ce28256ef9898353217e61078e909850e3386ded81f902630950"
+  },
+  "scope": "F01-F12 plus necessary runtime/native repairs; no release or commit"
+}

@@ -259,7 +259,7 @@ public class GatewayProperties {
 
 	private int maxConcurrentRequests = 64;
 
-	/** Empty = admin endpoints open (local demo). Set it in any shared environment. */
+	/** Empty = loopback-only admin local demo. Set it in any shared environment. */
 	private String adminToken = "";
 
 	/**
@@ -645,8 +645,9 @@ public class GatewayProperties {
 
 		/**
 		 * Same-route retry before the fallback chain. attempts=1 keeps v12 behavior
-		 * exactly; 5xx/408/429 and transport failures are retryable, other 4xx are not
-		 * (see ForwardingPolicy.retryable).
+		 * except that retries require explicit 429 rejection or proven-unsent connection
+		 * failure. Ordinary 5xx/timeouts/resets stop; context overflow may use a
+		 * compatible fallback.
 		 */
 		public static class Retry {
 
@@ -1113,6 +1114,17 @@ public class GatewayProperties {
 			private boolean legacy;
 
 			private String credential = "";
+
+			/** Deployment-declared tool/server revision used when binding approvals. */
+			private String version = "";
+
+			public String getVersion() {
+				return version;
+			}
+
+			public void setVersion(String v) {
+				this.version = v == null ? "" : v.trim();
+			}
 
 			public String getName() {
 				return name;

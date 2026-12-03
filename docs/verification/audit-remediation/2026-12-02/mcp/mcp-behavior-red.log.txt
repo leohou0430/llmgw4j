@@ -1,0 +1,213 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] llmgw4j                                                            [pom]
+[INFO] llmgw-core                                                         [jar]
+[INFO] llmgw-mcp                                                          [pom]
+[INFO] llmgw-mcp-api                                                      [jar]
+[INFO] llmgw-mcp-default                                                  [jar]
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-parent >------------------
+[INFO] Building llmgw4j 0.5.0                                             [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-parent ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] ------------------< io.github.leohou0430:llmgw-core >-------------------
+[INFO] Building llmgw-core 0.5.0                                          [2/5]
+[INFO]   from llmgw-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-core ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-core ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-core ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-core ---
+[INFO] 
+[INFO] -------------------< io.github.leohou0430:llmgw-mcp >-------------------
+[INFO] Building llmgw-mcp 0.5.0                                           [3/5]
+[INFO]   from llmgw-mcp/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-mcp ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-mcp ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-mcp ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-mcp-api >-----------------
+[INFO] Building llmgw-mcp-api 0.5.0                                       [4/5]
+[INFO]   from llmgw-mcp/llmgw-mcp-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-mcp-api ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-mcp-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-mcp-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-mcp-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-mcp/llmgw-mcp-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-mcp/llmgw-mcp-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-mcp-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-mcp-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-mcp/llmgw-mcp-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-mcp-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-mcp-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------< io.github.leohou0430:llmgw-mcp-default >---------------
+[INFO] Building llmgw-mcp-default 0.5.0                                   [5/5]
+[INFO]   from llmgw-mcp/llmgw-mcp-default/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-mcp-default ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-mcp-default ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-mcp-default ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-mcp-default ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-mcp-default ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-mcp-default ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-mcp/llmgw-mcp-default/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-mcp-default ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-mcp-default ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest
+[ERROR] Tests run: 25, Failures: 2, Errors: 2, Skipped: 0, Time elapsed: 5.444 s <<< FAILURE! -- in io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest
+[ERROR] io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.stalledResponseBodyHonorsConfiguredTimeout -- Time elapsed: 2.043 s <<< ERROR!
+java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:206)
+	at io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.stalledResponseBodyHonorsConfiguredTimeout(DefaultMcpGatewayServiceTest.java:505)
+
+[ERROR] io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.sseSelectsMatchingResponseRatherThanLastNotification -- Time elapsed: 0.026 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:35)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:195)
+	at io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.sseSelectsMatchingResponseRatherThanLastNotification(DefaultMcpGatewayServiceTest.java:546)
+
+[ERROR] io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.wrongJsonRpcResponseIdIsNotSuccessful -- Time elapsed: 0.023 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <502> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:147)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:558)
+	at io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.wrongJsonRpcResponseIdIsNotSuccessful(DefaultMcpGatewayServiceTest.java:555)
+
+[ERROR] io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.multilineSseDataIsOneJsonRpcResponse -- Time elapsed: 0.029 s <<< ERROR!
+tools.jackson.core.exc.StreamReadException: 
+Unexpected character (':' (code 58)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+	at tools.jackson.core.JsonParser._constructReadException(JsonParser.java:1856)
+	at tools.jackson.core.base.ParserMinimalBase._reportUnexpectedChar(ParserMinimalBase.java:1049)
+	at tools.jackson.core.json.ReaderBasedJsonParser._handleOddValue(ReaderBasedJsonParser.java:2089)
+	at tools.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:809)
+	at tools.jackson.databind.ObjectMapper._verifyNoTrailingTokens(ObjectMapper.java:2749)
+	at tools.jackson.databind.ObjectMapper._readTreeAndClose(ObjectMapper.java:2682)
+	at tools.jackson.databind.ObjectMapper.readTree(ObjectMapper.java:1154)
+	at io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.parseBody(DefaultMcpGatewayServiceTest.java:187)
+	at io.github.leohou0430.llmgw.mcp.defaultgate.DefaultMcpGatewayServiceTest.multilineSseDataIsOneJsonRpcResponse(DefaultMcpGatewayServiceTest.java:532)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DefaultMcpGatewayServiceTest.sseSelectsMatchingResponseRatherThanLastNotification:546 expected: <true> but was: <false>
+[ERROR]   DefaultMcpGatewayServiceTest.wrongJsonRpcResponseIdIsNotSuccessful:555 expected: <502> but was: <200>
+[ERROR] Errors: 
+[ERROR]   DefaultMcpGatewayServiceTest.multilineSseDataIsOneJsonRpcResponse:532->parseBody:187 » StreamRead Unexpected character (':' (code 58)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+[ERROR]   DefaultMcpGatewayServiceTest.stalledResponseBodyHonorsConfiguredTimeout:505 » Timeout
+[INFO] 
+[ERROR] Tests run: 25, Failures: 2, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for llmgw4j 0.5.0:
+[INFO] 
+[INFO] llmgw4j ............................................ SUCCESS [  3.381 s]
+[INFO] llmgw-core ......................................... SUCCESS [  3.646 s]
+[INFO] llmgw-mcp .......................................... SUCCESS [  0.048 s]
+[INFO] llmgw-mcp-api ...................................... SUCCESS [  0.346 s]
+[INFO] llmgw-mcp-default .................................. FAILURE [ 16.216 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.066 s
+[INFO] Finished at: 2026-12-01T11:19:58+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project llmgw-mcp-default: There are test failures.
+[ERROR] 
+[ERROR] See /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-mcp/llmgw-mcp-default/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :llmgw-mcp-default

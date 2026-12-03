@@ -181,7 +181,6 @@
       <dependency>
         <groupId>io.github.leohou0430</groupId><artifactId>llmgw-governance-redis</artifactId><version>${project.version}</version>
       </dependency>
-      <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-persistence-api</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-persistence-sqlite</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-catalog-api</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-catalog-default</artifactId><version>${project.version}</version></dependency>

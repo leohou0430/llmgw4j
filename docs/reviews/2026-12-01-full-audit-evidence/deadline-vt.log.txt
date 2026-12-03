@@ -1,0 +1,29 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-01T00:48:23.417+08:00  INFO 64499 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting LlmGatewayApplication v0.5.0 using Java 25 with PID 64499 (/private/tmp/llmgw-audit-20261201/llmgw-app-0.5.0.jar started by leo in /private/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/llmgw-deadline-audit-pytu24kc)
+2026-12-01T00:48:23.430+08:00  INFO 64499 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "vt"
+2026-12-01T00:48:29.170+08:00  INFO 64499 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 59345 (http)
+2026-12-01T00:48:29.238+08:00  INFO 64499 --- [llmgw] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T00:48:29.239+08:00  INFO 64499 --- [llmgw] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-01T00:48:29.365+08:00  INFO 64499 --- [llmgw] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 5676 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (jar:nested:/private/tmp/llmgw-audit-20261201/llmgw-app-0.5.0.jar/!BOOT-INF/lib/sqlite-jdbc-3.53.4.0.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-01T00:48:37.702+08:00  INFO 64499 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-01T00:48:37.926+08:00  INFO 64499 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 59345 (http) with context path '/'
+2026-12-01T00:48:37.947+08:00  INFO 64499 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Started LlmGatewayApplication in 21.333 seconds (process running for 26.36)
+2026-12-01T00:48:38.138+08:00  INFO 64499 --- [llmgw] [omcat-handler-0] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T00:48:38.139+08:00  INFO 64499 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T00:48:38.145+08:00  INFO 64499 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2026-12-01T00:48:43.811+08:00  INFO 64499 --- [llmgw] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-01T00:48:43.818+08:00  INFO 64499 --- [llmgw] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete

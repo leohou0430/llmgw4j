@@ -40,11 +40,19 @@ class AdminTokenGuardTest {
 	}
 
 	@Test
-	void unconfiguredDemoIsNotGated() {
-		AdminTokenDecision decision = guard(AdminTokenMode.DISABLED, "", false).evaluate("203.0.113.5");
+	void unconfiguredDemoOnlyAllowsLoopback() {
+		AdminTokenGuard guard = guard(AdminTokenMode.DISABLED, "", false);
 
-		assertTrue(decision.allowed());
-		assertFalse(decision.emergencyPlatform());
+		for (String address : new String[] { "127.0.0.1", "::1", "::ffff:127.0.0.1" }) {
+			AdminTokenDecision decision = guard.evaluate(address);
+			assertTrue(decision.allowed(), address);
+			assertFalse(decision.emergencyPlatform(), address);
+		}
+		for (String address : new String[] { "203.0.113.5", null }) {
+			AdminTokenDecision decision = guard.evaluate(address);
+			assertFalse(decision.allowed(), address);
+			assertFalse(decision.emergencyPlatform(), address);
+		}
 	}
 
 }

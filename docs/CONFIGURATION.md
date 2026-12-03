@@ -232,19 +232,23 @@ API key ID 不得使用 `model:` / `group:` 前缀，以免与模型限流、群
 | 键 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `gateway.mcp.enabled` | bool | `false` | MCP 网关开关（/mcp/{server} 端点） |
-| `gateway.mcp.servers[].name/url/legacy/credential` | list | — | 出口白名单：服务器逻辑名、上游 URL、是否 Legacy（单次交换隔离桥接）、上游凭证引用（受控注入，绝不透传调用方 Authorization） |
+| `gateway.mcp.servers[].name/url/legacy/credential/version` | list | — | 出口白名单：服务器逻辑名、上游 URL、是否 Legacy（单次交换隔离桥接）、上游凭证引用（受控注入，绝不透传调用方 Authorization）、显式工具/服务版本（默认空，仍绑定配置目标指纹） |
 | `gateway.mcp.rules[].subject/server/tool/action` | list | — | 授权规则（首条命中生效）：`subject` 主体模式（`prefix*`/`*`）、`server`/`tool` 通配、`action` ∈ allow/deny/require-approval。**默认拒绝**：无匹配规则即 403 |
 | `gateway.mcp.allowed-origins` | list | `[]` | Origin 白名单（空 = 不校验） |
-| `gateway.mcp.max-body-bytes` | long | `1048576` | 入站报文上限（实现额外设定值，配置来源声明） |
-| `gateway.mcp.upstream-timeout-ms` | long | `30000` | 上游单次交换超时 |
+| `gateway.mcp.max-body-bytes` | long | `1048576` | 入站报文与上游响应正文的字节上限 |
+| `gateway.mcp.upstream-timeout-ms` | long | `30000` | 单次MCP调用的整体截止（含正文；Legacy的initialize/initialized/目标RPC共享） |
 
 合同要点：四步准入（认证 → 协议校验 → 授权 → 转发）；镜像头按 §9.8.1 校验（Mcp-Method 必需且一致；Mcp-Name 仅 tools/call、resources/read、prompts/get 必需并镜像自身参数，其余方法不强制）；`subscriptions/*`、`tasks/*` 默认关闭（403 显式说明）；每次调用写审计（mcp.request / mcp.denied）。
 
 ### 3.13 审批工作流（Chapter-9 §9.5.4，ADR-0011）
 
-- 控制面端点：`GET /control/approvals?tenantId=&projectId=`（APPROVAL_READ，观察者可读）、`POST /control/approvals/{id}/decide`、`POST /control/approvals/{id}/revoke`（APPROVAL_DECIDE，按审批自身范围 RBAC；原因必填，写管理审计）。
+- 控制面端点：`GET /control/approvals?tenantId=&projectId=`、`GET /control/approvals/{id}`（APPROVAL_READ，观察者可读）、`POST /control/approvals/{id}/decide`、`POST /control/approvals/{id}/revoke`（APPROVAL_DECIDE，按审批自身范围 RBAC；原因必填，写管理审计）。
 - 状态机：`PENDING → APPROVED | REJECTED | EXPIRED`，`APPROVED → REVOKED`；全部持久 CAS，并发/重复回调只成功一次。
-- 批准 ≠ 放行：执行方在真正执行前必须经 `ApprovalService.revalidate(id, subjectRef, paramsDigest, now)` 重校验；审批超时不降级为只读，拒绝不隐式替换工具/参数，结果未知交由业务对账。
+- MCP高风险工具命中`require-approval`会持久创建审批，返回202、`approvalId`、`approvalPath`和`Location`。查询路径是控制面路径，需要有范围权限的管理会话；工具调用方不能用API key直接读取管理接口。默认有效期15分钟。
+- 批准 ≠ 放行：调用方使用原始参数与`X-LLMGW-Approval-Id`头重新调用。待决且绑定一致时返回同一审批202；批准后重新检查当前身份/授权，再按主体、tenant/project、方法、服务器/工具、配置版本与参数SHA-256在同一事务认领一次执行。JSON对象字段顺序不影响参数摘要，数组顺序影响。
+- 认领记录持久保留：成功后重提或上游失败/结果未知后重提均409，不自动重发副作用。旧的只读`revalidate`不是执行防重凭据；真正放行使用`ApprovalService.claimExecution`。撤销、过期、换参数/目标/版本返回403，策略已变deny也返回403。
+- `servers[].version`用于部署方声明工具/服务器版本，工具升级必须推进版本；空版本仍以服务器名、URL、Legacy、凭据及版本的配置指纹绑定。指纹不能自动感知上游工具schema变化。审批头只在入口消费，不透传给上游。
+- 审批超时不降级为只读，拒绝不隐式替换工具/参数，结果未知交由业务查询或对账。数据库新增V17执行认领表；备份与恢复须包含此表，否则不能维持执行防重。
 
 ### 3.14 归因关联头（Chapter-9 §9.4.5）
 

@@ -43,6 +43,19 @@ public final class ApprovalMigrations {
 					}
 				}
 			}
+		}, new Migration() {
+			@Override
+			public int version() {
+				return 17;
+			}
+
+			@Override
+			public void apply(Connection connection) throws SQLException {
+				try (Statement jdbc = connection.createStatement()) {
+					jdbc.execute(
+							"CREATE TABLE approval_execution (approval_id TEXT PRIMARY KEY REFERENCES approval_record(id), claimed_at INTEGER NOT NULL)");
+				}
+			}
 		});
 	}
 

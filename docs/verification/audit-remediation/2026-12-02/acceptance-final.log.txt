@@ -1,0 +1,13 @@
+...................................................usage: python3.15 -m unittest [-h] [--dry-run] [--scenarios SCENARIOS]
+                              [--fixtures FIXTURES] [--out-dir OUT_DIR]
+                              [--base-url BASE_URL] [--model MODEL]
+                              [--route-id ROUTE_ID]
+                              [--gateway-pid GATEWAY_PID]
+                              [--window-seconds WINDOW_SECONDS] [--cap CAP]
+python3.15 -m unittest: error: unrecognized arguments: --api-key sk-FAKE-SECRET-DO-NOT-LEAK-1234567890
+..........................
+----------------------------------------------------------------------
+Ran 77 tests in 0.266s
+
+OK
+{"run_id": "f1e29e9f772c451c9ab454986ac536f0", "mode": "dry-run", "scenario_count": 27, "used": 27, "cap": 60, "report_path": "/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/tmpsr2azrvo/report.json", "ledger_path": "/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/tmpsr2azrvo/ledger.jsonl"}

@@ -119,6 +119,7 @@ def verify(engine, jar, binary=False):
             "--gateway.mock.enabled=false", "--gateway.billing.enabled=true",
             f"--gateway.routes[0].target-url=http://127.0.0.1:{mock_port}/mock",
             "--gateway.routes[0].provider=gemini",
+            "--gateway.routes[0].api-key=gemini-route-secret",
             "--gateway.api-keys[0].id=static-smoke",
             "--gateway.api-keys[0].token=static-smoke-key",
             "--gateway.api-keys[0].metadata.llmgw.tenantId=static-smoke",
@@ -163,7 +164,7 @@ def verify(engine, jar, binary=False):
             check(f"{engine}: native generation succeeds with candidates passthrough",
                   status == 200 and text == "ok", f"status={status} text={text!r}")
             check(f"{engine}: route key rides x-goog-api-key",
-                  GeminiUpstream.auth is not None and len(GeminiUpstream.auth) > 0,
+                  GeminiUpstream.auth == "gemini-route-secret",
                   f"auth={GeminiUpstream.auth}")
             check(f"{engine}: caller key never forwarded upstream",
                   GeminiUpstream.bearer is None, f"bearer={GeminiUpstream.bearer}")

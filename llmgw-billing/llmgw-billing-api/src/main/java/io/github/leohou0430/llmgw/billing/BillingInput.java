@@ -13,8 +13,8 @@ import java.util.Objects;
  * @param kind 协议种类（决定计量单位与计价公式）
  * @param estimatedInputTokens 输入 token 估计（准入 token 数）
  * @param estimatedOutputTokens 输出 token 估计（max_tokens 或缺省）
- * @param units 单位数量（IMAGES 的 n；其余 1）
- * @param bytes 请求体字节（音频/文件类估算时长）
+ * @param units 单位数量（IMAGES 的张数；SECONDS 的显式时长上界；0 表示未知；其余 1）
+ * @param bytes 已确认的音频文件字节；不得使用 JSON 请求体长度
  * @param outputBoundExplicit 输出上界是否来自请求显式参数
  */
 public record BillingInput(String kind, long estimatedInputTokens, long estimatedOutputTokens, long units, long bytes,

@@ -136,7 +136,7 @@ public final class SqliteUsageLedger implements UsageLedger {
 					return false;
 				execute(c, "INSERT INTO token_reservation(id,key_id,project_scope,tokens) VALUES(?,?,?,?)", r.id(),
 						r.keyId(), scope, r.tokens());
-				active.add(r.id());
+				db.afterCommit(() -> active.add(r.id()));
 				return true;
 			});
 		}
@@ -156,7 +156,7 @@ public final class SqliteUsageLedger implements UsageLedger {
 				db.transaction(c -> {
 					execute(c, "UPDATE token_reservation SET success=-1 WHERE id=? AND key_id=? AND settled=0", id,
 							r.keyId());
-					active.remove(id);
+					db.afterCommit(() -> active.remove(id));
 					return null;
 				});
 			}
@@ -173,7 +173,7 @@ public final class SqliteUsageLedger implements UsageLedger {
 						"UPDATE token_reservation SET settled=1,prompt=?,completion=?,success=? WHERE id=? AND key_id=? AND settled=0",
 						r.success() ? r.promptTokens() : 0, r.success() ? r.completionTokens() : 0, r.success() ? 1 : 0,
 						id, r.keyId());
-				active.remove(id);
+				db.afterCommit(() -> active.remove(id));
 				return null;
 			});
 		}
@@ -195,8 +195,9 @@ public final class SqliteUsageLedger implements UsageLedger {
 		try {
 			return db.read(c -> {
 				Map<String, UsageSummary> out = new HashMap<>();
-				String sql = "SELECT key_id,COUNT(*),SUM(prompt),SUM(completion),SUM(CASE WHEN success<>1 THEN 1 ELSE 0 END) FROM token_reservation WHERE (settled=1 OR success=-1)"
-						+ (scope == null ? "" : " AND project_scope=?") + " GROUP BY key_id";
+				String sql = "SELECT " + (scope == null ? "scope_id" : "key_id")
+						+ ",requests,prompt,completion,errors FROM token_usage_total WHERE requests>0 AND dimension='"
+						+ (scope == null ? "key'" : "project_key' AND scope_id=?");
 				try (var s = c.prepareStatement(sql)) {
 					if (scope != null)
 						s.setString(1, scope);
@@ -253,10 +254,8 @@ public final class SqliteUsageLedger implements UsageLedger {
 	}
 
 	private static long total(Connection c, String column, String scope) throws SQLException {
-		return scalar(c,
-				"SELECT COALESCE(SUM(CASE WHEN settled=0 THEN tokens ELSE prompt+completion END),0) FROM token_reservation WHERE "
-						+ column + "=?",
-				scope);
+		return scalar(c, "SELECT tokens FROM token_usage_total WHERE dimension=? AND scope_id=? AND key_id=''",
+				column.equals("key_id") ? "key" : "project", scope);
 	}
 
 	private static long quota(Connection c, String scope, long fallback) throws SQLException {

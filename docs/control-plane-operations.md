@@ -14,7 +14,7 @@
 
 供应商凭据使用 `LLMGW_ROOT_KEY`（Base64 AES密钥）加密；根密钥缺失时供应商凭据控制接口写入返回503。根密钥必须随备份单独管理，不能保存在仓库或与数据库一同公开。目录的内部来源快照与凭据不通过控制API暴露。供应商凭据轮换后应发布引用该secretId的路由版本，以显式激活新凭据；已有资源继续使用其创建来源快照，需为后续资源操作保留有效的来源访问凭据。
 
-旧 `/admin` token API 仅为显式迁移模式；生产配置legacy凭据以退出无凭据本地演示例外，并保持默认disabled策略，不应把旧token写旁路作为控制面权限替代。`docs/openapi.yaml` 描述 `/control` API；`bin/check-openapi.py` 会拒绝整组控制操作遗漏。
+旧 `/admin` token API 仅为显式迁移模式；未配置legacy凭据时仅直连loopback可访问旧`/admin`，远程匿名请求返回403。生产配置legacy凭据以退出无凭据本地演示例外，并保持默认disabled策略，不应把旧token写旁路作为控制面权限替代。`docs/openapi.yaml` 描述 `/control` API；`bin/check-openapi.py` 会拒绝整组控制操作遗漏。
 
 可通过固定产物验证，避免并行 profile/AOT 构建覆盖默认target：
 
@@ -33,7 +33,9 @@ LLMGW_TEST_JAR=/absolute/path/verified.jar python3 bin/smoke-jwt-auth.py
 `billing_reservation_archive`，并持久高水位与 SHA-256 摘要（`billing_archive_watermark`）。
 账户锚点（`billing_account`）与充值幂等索引（`billing_recharge` 的
 UNIQUE(tenant_id, voucher_no)）永不归档：归档前后余额/累计/在途不变，凭证重放在归档后
-仍被幂等拒绝。活动（reserved）与未知（pendingVerify）预留不能归档。摘要损坏时
+仍被幂等拒绝。活动（reserved）与未知（pendingVerify）预留不能归档。单进程账本首次初始化时，会把没有
+终态证据的遗留 reserved 转为 pendingVerify，保留原金额并继续占额，须人工核实后结算或释放；
+带已知终态证据的 reserved 保持 reserved，并在待核验列表中暴露证据，可按原证据结算、人工核验金额或释放。摘要损坏时
 `verifyDigest()` 抛出异常——恢复必须拒绝。
 
 ### 备份与恢复
@@ -47,17 +49,33 @@ python3 bin/restore-control.py --backup /vol-backup/llmgw/control-<stamp>.db \
   --target /data/llmgw-recovery/control.db
 ```
 
-备份写入 `<backup>.manifest.json`（SHA-256）。恢复流程：核验通过后把备份放到恢复目标，
-网关以 maintenance 启动；缺口核对（归档高水位之后的活动记录对账）结果**显式记录**后调用
-`RecoveryGate.open(evidence)` 开闸——空证据不开闸。已吊销 Key 不因旧备份自动有效（密钥
+备份写入 `<backup>.manifest.json`（SHA-256 与 schemaVersion）。恢复流程：核验通过后把备份放到恢复目标，
+以 `LLMGW_RECOVERY_MAINTENANCE=true` 启动网关；数据面 `/v1/*`、`/v1beta/*`、`/mcp` 与 `/mcp/*` 返回 503 和
+`Retry-After: 1`，health 与控制面仍可用。完成缺口核对（归档高水位之后的活动记录对账）后，
+平台管理员携带有效 `llmgw_sid` 会话和 `X-CSRF-Token` 调用：
+
+```sh
+curl -X POST "https://gateway/control/recovery/open" \
+  -H "X-CSRF-Token: $CSRF_TOKEN" -b "llmgw_sid=$SESSION_ID" \
+  -H 'Content-Type: application/json' \
+  --data '{"reconciliationEvidence":"watermark=...; gaps=0; revocations verified"}'
+```
+
+证据不得为空；审计先提交 `recovery.open` 与证据 SHA-256，再打开内存闸门，审计失败时保持关闸，
+响应不返回证据正文。空证据或非平台管理员不能开闸。已吊销 Key 不因旧备份自动有效（密钥
 状态随控制库恢复，恢复后仍为吊销态）。
 
 ### 演练
 
 ```sh
-python3 bin/smoke-billing-recovery.py   # 全流程 ≤4 小时预算；恢复点 ≤1 小时
+python3 bin/smoke-billing-recovery.py --engine vt --backup-dir /vol-backup/llmgw-recovery/
+python3 bin/smoke-billing-recovery.py --engine webflux --backup-dir /vol-backup/llmgw-recovery/
 ```
 
-演练覆盖：实时结算 → 在线备份 → 同盘拒绝 → 篡改拒绝（摘要不匹配闸门保持关闭）→
-独立目标核验恢复 → 余额/高水位一致 → 计时预算。恢复闸门组件合同（关闸→证据→开闸）
-由 `RecoveryGateTest` 覆盖。
+`--backup-dir` 必须已存在且与工作区位于不同存储设备；脚本拒绝同设备备份。逻辑异设备验证不等同于物理独立故障域，生产备份域仍由操作者保证。
+
+演练覆盖：实时结算 → 同盘备份拒绝 → 在线备份与恢复点计时 → 篡改拒绝（摘要不匹配闸门保持关闭）→
+独立目标核验恢复 → 余额一致 → 无证据遗留 reserved 重启后进入待核验且继续占额 →
+已知终态证据预留保持 reserved、按原证据结算、重放幂等且证据清除 → 恢复进程默认关闸 → 数据面与 MCP 503 及 health/控制面可用 →
+未携 CSRF 及空证据拒绝 → 平台管理员审计后开闸 → 数据面恢复与审计摘要核验 → 4 小时总预算。
+恢复点按最后一笔已结算流量到备份 manifest 创建时间的间隔计算；脚本不跨越归档阈值，因此不虚构高水位断言。

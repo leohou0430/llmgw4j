@@ -40,6 +40,10 @@ info:
     Attribution — optional `X-LLMGW-Session-Id` / `X-LLMGW-Turn-Id` headers are
     sanitized, bound to the authenticated subject, recorded in audit/ledger and
     echoed back; missing attribution stays unattributed, never fabricated.
+    Recording identity — `X-Request-Id` is optional caller-controlled correlation.
+    When a call is admitted for recording, the gateway generates a distinct
+    `rec-<UUID>` identifier and returns it as `X-LLMGW-Call-Id`; only that server
+    identifier authorizes control-plane metadata, body and export reads.
     Governance dependency outages (Redis) fail closed with 503 + Retry-After: 1
     per gateway.redis.failure-policy; only the explicitly chosen
     fail-open-limits mode allows token-bucket reads to proceed.
@@ -940,6 +944,50 @@ paths:
           description: 登录限速
         '503':
           description: 空间、容量或根密钥不可用
+  /control/recovery/open:
+    post:
+      summary: 平台管理员凭恢复核对证据打开数据面闸门
+      tags:
+      - control
+      security:
+      - controlSession: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - reconciliationEvidence
+              properties:
+                reconciliationEvidence:
+                  type: string
+                  minLength: 1
+                  description: 非空恢复核对证据；仅审计其 SHA-256，不在响应中回显
+      responses:
+        '200':
+          description: 审计提交成功后开闸
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  maintenance:
+                    type: boolean
+        '400':
+          description: 核对证据为空
+        '401':
+          description: 无效会话
+        '403':
+          description: 非平台管理员或 CSRF 拒绝
+        '500':
+          description: 审计提交失败，闸门保持关闭
   /control/routes/publish:
     post:
       summary: 仅平台管理员原子发布并激活全局JSON路由，版本冲突409
@@ -1031,7 +1079,7 @@ paths:
       summary: MCP 网关（Modern 2026-07-28；gateway.mcp.enabled=true 时可用）
       tags:
       - mcp
-      security: []
+      security: [{ mcpBearerAuth: [] }]
       parameters:
       - name: server
         in: path
@@ -1039,28 +1087,111 @@ paths:
         schema:
           type: string
         description: 配置声明的 MCP 服务器逻辑名（出口白名单）
+      - name: Accept
+        in: header
+        required: true
+        schema:
+          type: string
+          example: application/json, text/event-stream
+        description: 必须包含 application/json 或 text/event-stream
+      - name: MCP-Protocol-Version
+        in: header
+        required: true
+        schema:
+          type: string
+          const: '2026-07-28'
+        description: 必须与 params._meta 中的协议版本一致
+      - name: Mcp-Method
+        in: header
+        required: true
+        schema:
+          type: string
+          example: tools/list
+        description: 必须与 JSON-RPC method 一致
+      - name: Mcp-Name
+        in: header
+        required: false
+        schema:
+          type: string
+        description: tools/call 与 prompts/get 必须镜像 params.name；resources/read 必须镜像 params.uri
+      - name: X-LLMGW-Approval-Id
+        in: header
+        required: false
+        schema:
+          type: string
+        description: require-approval返回的审批ID；待决重提返回同一202，批准后按完整绑定认领一次执行，已认领返回409
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              description: JSON-RPC 2.0；params._meta 必须携带 io.modelcontextprotocol/protocolVersion=2026-07-28 与 clientCapabilities（可为空对象）
+              $ref: '#/components/schemas/McpRequest'
       responses:
         '200':
-          description: JSON-RPC result（上游响应重构后返回；tools/list 已按授权谓词过滤）
+          description: JSON-RPC 响应（tools/list 已按授权谓词过滤）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpResponse'
         '202':
-          description: 审批挂起（高风险工具 require-approval；审批未决不得执行）
+          description: 审批挂起（高风险工具 require-approval；审批未决不得执行；默认15分钟有效）
+          headers:
+            Location:
+              description: 管理会话下可查询审批详情的控制面路径
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpApprovalPending'
         '400':
-          description: 协议校验失败（_meta 缺失/版本不支持/镜像头不一致/报文超限）
+          description: 协议校验失败（JSON-RPC、_meta、镜像头或 Accept/Content-Type 不符合合同）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
         '401':
-          description: 无效凭据或无归属主体
+          description: 无效 API key 或无 tenant/project 归属主体
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
         '403':
           description: 默认拒绝（无匹配授权规则）或 Origin 不在白名单；订阅/Tasks 扩展默认关闭
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
         '404':
           description: 未知服务器路由或网关未启用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
+        '409':
+          description: 审批执行已经被认领；即使先前上游失败或结果未知，也不自动重复执行
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
+        '503':
+          description: 当前授权要求审批但持久审批服务不可用（默认拒绝）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
+        '413':
+          description: 请求体超过 gateway.mcp.max-body-bytes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpError'
         '502':
-          description: 上游不可达（Legacy 桥接握手失败）
+          description: 上游不可达、正文/Legacy共享总截止超时、桥接握手失败、响应超过上限或无匹配JSON-RPC结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/McpResponse'
   /control/approvals:
     get:
       summary: 待决审批列表（APPROVAL_READ，按调用者 scope）
@@ -1086,6 +1217,27 @@ paths:
           description: 角色、scope、CSRF拒绝
         '501':
           description: 控制数据库不可用
+  /control/approvals/{id}:
+    get:
+      summary: 查询单条审批（APPROVAL_READ，按记录实际tenant/project授权）
+      tags: [control]
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 审批快照；不包含工具参数原文
+        '401':
+          description: 无效管理会话
+        '403':
+          description: 无记录所属scope的读取权限
+        '404':
+          description: 审批不存在
+        '501':
+          description: 持久审批服务不可用
   /control/approvals/{id}/decide:
     post:
       summary: 审批决策（批准/拒绝；批准 ≠ 放行，执行前仍需 revalidate）
@@ -1097,6 +1249,12 @@ paths:
         required: true
         schema:
           type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 当前会话签发的 CSRF token
       requestBody:
         required: true
         content:
@@ -1131,6 +1289,12 @@ paths:
         required: true
         schema:
           type: string
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 当前会话签发的 CSRF token
       requestBody:
         required: true
         content:
@@ -1198,6 +1362,9 @@ paths:
           description: |
             Upstream answer passed through byte-for-byte. When `stream: true`,
             the body is `text/event-stream` whose terminator is `data: [DONE]`.
+          headers:
+            X-LLMGW-Call-Id:
+              $ref: '#/components/headers/RecordingCallId'
           content:
             application/json:
               schema:
@@ -1246,6 +1413,9 @@ paths:
             delta frames are `response.output_text.delta` and the terminator is
             `response.completed` (usage inside `response.usage.output_tokens`).
             There is NO `[DONE]` line.
+          headers:
+            X-LLMGW-Call-Id:
+              $ref: '#/components/headers/RecordingCallId'
           content:
             application/json:
               schema:
@@ -1308,6 +1478,9 @@ paths:
             delta frames are `content_block_delta`, usage arrives in
             `message_delta`, and the terminator is `message_stop`.
             There is NO `[DONE]` line.
+          headers:
+            X-LLMGW-Call-Id:
+              $ref: '#/components/headers/RecordingCallId'
           content:
             application/json:
               schema:
@@ -2142,15 +2315,33 @@ paths:
   /control/recordings/{callId}:
     get:
       summary: 正文记录元数据（RECORDING_READ，观察者仅元数据）
+      description: 按服务端返回的 callId 查找实际 tenant/project 后再授权；客户端 X-Request-Id 不是资源标识。
       tags: [control]
       security:
       - controlSession: []
       parameters:
       - {name: callId, in: path, required: true, schema: {type: string}}
       responses:
-        '200': {description: 事件行数/终态/字节，不含正文}
-        '403': {description: 角色、scope或CSRF拒绝}
-        '404': {description: 记录不存在}
+        '200':
+          description: 事件行数、终态与字节数，不含正文
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [callId, requestId, tenantId, projectId, kind, eventLines, outcome, bytes]
+                properties:
+                  callId: {type: string, description: 服务端生成的记录标识}
+                  requestId: {type: string, description: 客户端提供的关联标识}
+                  tenantId: {type: string}
+                  projectId: {type: string}
+                  kind: {type: string}
+                  eventLines: {type: integer, minimum: 0}
+                  outcome: {type: string, enum: [OPEN, COMPLETE, INCOMPLETE]}
+                  bytes: {type: integer, minimum: 0}
+        '401': {description: 会话缺失或无效}
+        '403': {description: 角色或实际资源 scope 拒绝}
+        '404': {description: 记录不存在或旧记录缺少 owner 元数据}
+        '501': {description: 录制能力未启用}
   /control/recordings/{callId}/body:
     get:
       summary: 正文事件（BODY_READ 三级管理员可见且写审计；观察者不可见）
@@ -2159,10 +2350,32 @@ paths:
       - controlSession: []
       parameters:
       - {name: callId, in: path, required: true, schema: {type: string}}
+      - {name: offset, in: query, required: false, schema: {type: integer, minimum: 0, default: 0}, description: UTF-8字节偏移，须为完整JSONL行边界或上一页返回的偏移}
+      - {name: maxBytes, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 1048576, default: 65536}}
       responses:
-        '200': {description: 已消毒事件行}
+        '200':
+          description: 有界完整事件行；数组形状保持，依据响应头继续下一页；每页先授权和审计
+          headers:
+            X-LLMGW-Next-Offset:
+              schema: {type: integer, minimum: 0}
+              description: 下一页UTF-8字节偏移
+            X-LLMGW-EOF:
+              schema: {type: boolean}
+              description: 是否到达当前文件末尾
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [line]
+                  properties:
+                    line: {type: string}
+        '400': {description: 偏移非法、页大小超限或首行超过页字节上限；不截断UTF-8/JSONL行}
+        '401': {description: 会话缺失或无效}
         '403': {description: BODY_READ 拒绝}
         '404': {description: 记录不存在}
+        '501': {description: 录制能力未启用}
   /control/recordings/{callId}/export:
     get:
       summary: 记录导出（BODY_EXPORT 仅平台管理员，数据离开边界写审计）
@@ -2171,10 +2384,26 @@ paths:
       - controlSession: []
       parameters:
       - {name: callId, in: path, required: true, schema: {type: string}}
+      - {name: offset, in: query, required: false, schema: {type: integer, minimum: 0, default: 0}, description: UTF-8字节偏移，须为完整JSONL行边界或上一页返回的偏移}
+      - {name: maxBytes, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 1048576, default: 65536}}
       responses:
-        '200': {description: 完整 JSONL 内容}
+        '200':
+          description: 有界完整JSONL行页；eof=false时使用nextOffset继续读取，不再整包导出
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [callId, content, nextOffset, eof]
+                properties:
+                  callId: {type: string}
+                  content: {type: string}
+                  nextOffset: {type: integer, minimum: 0}
+                  eof: {type: boolean}
+        '400': {description: 偏移非法、页大小超限或首行超过页字节上限；不截断UTF-8/JSONL行}
+        '401': {description: 会话缺失或无效}
         '403': {description: 非平台管理员}
         '404': {description: 记录不存在}
+        '501': {description: 录制能力未启用}
 components:
   securitySchemes:
     controlSession:
@@ -2195,7 +2424,90 @@ components:
       type: http
       scheme: bearer
       description: Gateway API key (default demo key `sk-demo`) or an HS256 JWT when gateway.auth.jwt-secret is configured. Configured issuer/audience and provided time claims are validated.
+    mcpBearerAuth:
+      type: http
+      scheme: bearer
+      description: MCP 端点仅接受网关 API key；不接受 JWT 虚拟 key。
+  headers:
+    RecordingCallId:
+      description: 录制启用且调用获准录制时返回的服务端记录标识；与客户端 X-Request-Id 不同。
+      schema:
+        type: string
+        pattern: '^rec-[0-9a-f-]{36}$'
   schemas:
+    McpRequest:
+      type: object
+      required: [jsonrpc, method, params]
+      properties:
+        jsonrpc:
+          type: string
+          const: '2.0'
+        id:
+          type: [string, number, 'null']
+        method:
+          type: string
+        params:
+          type: object
+          required: [_meta]
+          properties:
+            _meta:
+              type: object
+              required:
+              - io.modelcontextprotocol/protocolVersion
+              - io.modelcontextprotocol/clientCapabilities
+              properties:
+                io.modelcontextprotocol/protocolVersion:
+                  type: string
+                  const: '2026-07-28'
+                io.modelcontextprotocol/clientCapabilities:
+                  type: object
+                io.modelcontextprotocol/clientInfo:
+                  type: object
+    McpApprovalPending:
+      type: object
+      required: [approvalRequired, approvalId, approvalPath, approvalTarget, note]
+      properties:
+        approvalRequired:
+          type: boolean
+          const: true
+        approvalId:
+          type: string
+        approvalPath:
+          type: string
+        approvalTarget:
+          type: string
+        note:
+          type: string
+    McpResponse:
+      type: object
+      required: [jsonrpc]
+      properties:
+        jsonrpc:
+          type: string
+          const: '2.0'
+        id:
+          type: [string, number, 'null']
+        result: {}
+        error:
+          $ref: '#/components/schemas/McpErrorDetail'
+    McpError:
+      type: object
+      required: [jsonrpc, error]
+      properties:
+        jsonrpc:
+          type: string
+          const: '2.0'
+        error:
+          $ref: '#/components/schemas/McpErrorDetail'
+    McpErrorDetail:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
     VideoTask:
       type: object
       properties:

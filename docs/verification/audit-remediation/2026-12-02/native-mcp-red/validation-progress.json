@@ -1,0 +1,84 @@
+{
+  "current_stage": "native-webflux-contracts",
+  "state": "failed",
+  "completed": [
+    {
+      "stage": "redis-verified",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-profile.py",
+        "redis-verified",
+        "-Predis",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 155.788
+    },
+    {
+      "stage": "jtokkit-verified",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-profile.py",
+        "jtokkit-verified",
+        "-Pjtokkit",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 167.275
+    },
+    {
+      "stage": "otel-verified",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-profile.py",
+        "otel-verified",
+        "-Potel",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 207.393
+    },
+    {
+      "stage": "combined-verified",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-profile.py",
+        "combined-verified",
+        "-Predis,jtokkit,otel",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 165.202
+    },
+    {
+      "stage": "native-webflux-build",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-native.py",
+        "webflux"
+      ],
+      "exit_code": 0,
+      "seconds": 730.356
+    },
+    {
+      "stage": "native-webflux-contracts",
+      "command": [
+        "python3",
+        "/tmp/llmgw-remediation-20261201/run-smokes.py",
+        "--artifact",
+        "/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+        "--native",
+        "--engine",
+        "webflux",
+        "--name",
+        "native-webflux-verified"
+      ],
+      "exit_code": 1,
+      "seconds": 23.461
+    }
+  ]
+}

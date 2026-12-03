@@ -1,0 +1,22 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-01T00:48:49.900+08:00  INFO 65289 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting LlmGatewayApplication v0.5.0 using Java 25 with PID 65289 (/private/tmp/llmgw-audit-20261201/llmgw-app-0.5.0.jar started by leo in /private/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/llmgw-deadline-audit-686ygni9)
+2026-12-01T00:48:49.911+08:00  INFO 65289 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "webflux"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (jar:nested:/private/tmp/llmgw-audit-20261201/llmgw-app-0.5.0.jar/!BOOT-INF/lib/sqlite-jdbc-3.53.4.0.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-01T00:49:03.587+08:00  INFO 65289 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-01T00:49:06.831+08:00  INFO 65289 --- [llmgw] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 59956 (http)
+2026-12-01T00:49:07.031+08:00  INFO 65289 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Started LlmGatewayApplication in 20.153 seconds (process running for 22.938)
+2026-12-01T00:49:18.804+08:00  INFO 65289 --- [llmgw] [ionShutdownHook] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-01T00:49:18.810+08:00  INFO 65289 --- [llmgw] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete

@@ -11,6 +11,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class UpstreamResponseLimitTest {
 
 	@Test
+	void blockingAndAsyncCompletionsPreserveArbitraryAudioBytes() throws Exception {
+		byte[] body = { 0, (byte) 0xff, (byte) 0xc3, (byte) 0x28, (byte) 0x80, 13, 10 };
+		var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+		server.createContext("/", exchange -> {
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		server.start();
+		var upstream = new JdkHttpUpstream(new GatewayProperties());
+		var request = new UpstreamRequest("", "http://127.0.0.1:" + server.getAddress().getPort(), "", "", false, 1000,
+				"/", UpstreamMethod.GET);
+		try {
+			assertArrayEquals(body, upstream.completeRawBytes(request));
+			assertArrayEquals(body, upstream.completeRawBytesAsync(request).join());
+		}
+		finally {
+			upstream.close();
+			server.stop(0);
+		}
+	}
+
+	@Test
 	void blockingAndAsyncDownloadsRejectOversizedResponses() throws Exception {
 		var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
 		server.createContext("/", exchange -> {

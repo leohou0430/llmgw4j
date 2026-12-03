@@ -1,0 +1,26 @@
+PASS vt: call succeeds with billing enabled
+PASS vt: settlement posts one micro unit :: balance=9999000
+PASS vt: reservation carries a frozen price version :: version=[(2,)]
+PASS vt: call after price update succeeds
+PASS vt: missing price rejected 402 :: status=402
+PASS vt: missing-price rejection never reached upstream :: hits=1 before=1
+PASS vt: control login for billing management :: csrf=9WKrfosY...
+PASS vt: HTTP recharge by platform admin :: status=200 body=b'{"entryId":"rcg-e4edf8fa-3852-457f-b49f-48ee0b04f42e","tenantId":"static-smoke","amountNano":1,"voucherNo":"V-CP-HTTP","'
+PASS vt: HTTP voucher replay idempotent :: body=b'{"entryId":"rcg-e4edf8fa-3852-457f-b49f-48ee0b04f42e","tenantId":"static-smoke","amountNano":1,"voucherNo":"V-CP-HTTP","'
+PASS vt: anonymous billing write rejected :: status=401
+PASS vt: insufficient funds rejected 402 :: status=402
+PASS vt: insufficient funds never reached upstream
+PASS webflux: call succeeds with billing enabled
+PASS webflux: settlement posts one micro unit :: balance=9999000
+PASS webflux: reservation carries a frozen price version :: version=[(2,)]
+PASS webflux: call after price update succeeds
+PASS webflux: missing price rejected 402 :: status=402
+PASS webflux: missing-price rejection never reached upstream :: hits=1 before=1
+PASS webflux: control login for billing management :: csrf=Tia3Au5O...
+PASS webflux: HTTP recharge by platform admin :: status=200 body=b'{"entryId":"rcg-1d7d48f5-e2c1-4c24-8b78-c8c6a7896f1d","tenantId":"static-smoke","amountNano":1,"voucherNo":"V-CP-HTTP","'
+PASS webflux: HTTP voucher replay idempotent :: body=b'{"entryId":"rcg-1d7d48f5-e2c1-4c24-8b78-c8c6a7896f1d","tenantId":"static-smoke","amountNano":1,"voucherNo":"V-CP-HTTP","'
+PASS webflux: anonymous billing write rejected :: status=401
+PASS webflux: insufficient funds rejected 402 :: status=402
+PASS webflux: insufficient funds never reached upstream
+
+24/24 checks passed

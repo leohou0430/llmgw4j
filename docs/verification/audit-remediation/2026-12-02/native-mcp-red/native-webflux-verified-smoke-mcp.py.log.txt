@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/bin/smoke-mcp.py", line 267, in <module>
+    verify(engine, artifact, bool(args.binary))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/bin/smoke-mcp.py", line 170, in verify
+    assert status == 200, (engine, status, response)
+           ^^^^^^^^^^^^^
+AssertionError: ('webflux', 404, b'{"jsonrpc":"2.0","error":{"code":-32600,"message":"mcp gateway disabled"}}')

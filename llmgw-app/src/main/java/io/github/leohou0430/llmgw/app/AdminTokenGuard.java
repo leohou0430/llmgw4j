@@ -9,11 +9,12 @@ import java.util.Objects;
 
 /**
  * Applies the legacy X-Admin-Token policy to the old /admin surface. A deployment with no
- * legacy token configured is the explicit local demo and is left unchanged; once a token
- * or read token exists, migration mode and the operator's restricted network decide
- * access.
+ * legacy token configured is an explicit loopback-only local demo; once a token or read
+ * token exists, migration mode and the operator's restricted network decide access.
  */
 public final class AdminTokenGuard {
+
+	private static final RestrictedNetworks LOOPBACK = new RestrictedNetworks("127.0.0.0/8,::1");
 
 	private final AdminTokenPolicy policy;
 
@@ -37,7 +38,9 @@ public final class AdminTokenGuard {
 
 	public AdminTokenDecision evaluate(String clientAddress) {
 		if (!legacyTokenConfigured) {
-			return new AdminTokenDecision(true, false, "legacy admin token is not configured");
+			return LOOPBACK.matches(clientAddress)
+					? new AdminTokenDecision(true, false, "legacy admin token is not configured; local demo mode")
+					: AdminTokenDecision.deny("remote legacy admin access requires a configured token");
 		}
 		return policy.evaluate(mode, clientAddress, restrictedNetworks.matches(clientAddress));
 	}

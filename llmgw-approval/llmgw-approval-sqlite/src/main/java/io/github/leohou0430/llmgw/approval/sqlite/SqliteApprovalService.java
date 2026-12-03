@@ -131,6 +131,31 @@ public final class SqliteApprovalService implements ApprovalService {
 	}
 
 	@Override
+	public ExecutionDecision claimExecution(ExecutionRequest request, long nowEpochMs) {
+		java.util.Objects.requireNonNull(request, "request");
+		requireText(request.approvalId(), "approvalId");
+		return inTx(conn -> {
+			Approval current = read(conn, request.approvalId()).orElse(null);
+			if (current == null || current.state() != State.APPROVED || nowEpochMs > current.expiresAtEpochMs()
+					|| !current.subjectRef().equals(request.subjectRef())
+					|| !current.tenantId().equals(request.tenantId())
+					|| !current.projectId().equals(request.projectId())
+					|| !current.targetKind().equals(request.targetKind())
+					|| !current.targetName().equals(request.targetName())
+					|| !current.toolVersion().equals(request.toolVersion())
+					|| !current.paramsDigest().equals(request.paramsDigest())) {
+				return ExecutionDecision.INVALID;
+			}
+			try (var claim = conn.prepareStatement(
+					"INSERT INTO approval_execution(approval_id,claimed_at) VALUES(?,?) ON CONFLICT(approval_id) DO NOTHING")) {
+				claim.setString(1, request.approvalId());
+				claim.setLong(2, nowEpochMs);
+				return claim.executeUpdate() == 1 ? ExecutionDecision.CLAIMED : ExecutionDecision.ALREADY_CLAIMED;
+			}
+		});
+	}
+
+	@Override
 	public Approval revoke(String id, String revokedBy, String reason, long nowEpochMs) {
 		requireText(id, "id");
 		requireText(revokedBy, "revokedBy");

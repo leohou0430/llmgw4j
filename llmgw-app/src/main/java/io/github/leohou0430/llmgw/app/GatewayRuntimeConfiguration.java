@@ -220,37 +220,35 @@ public class GatewayRuntimeConfiguration {
 		return c.get(ConversionService.class);
 	}
 
-	/** ADR-0007 billing pack beans; only bound when gateway.billing.enabled=true. */
+	/** Keep AOT definitions; the runtime billing flag still gates all billing exports. */
 	@Bean(destroyMethod = "")
-	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "gateway.billing.enabled",
-			havingValue = "true")
-	public io.github.leohou0430.llmgw.billing.BillingLedger billingLedger(ExtensionContext c) {
-		return c.get(io.github.leohou0430.llmgw.billing.BillingLedger.class);
+	public io.github.leohou0430.llmgw.billing.BillingLedger billingLedger(ExtensionContext c,
+			GatewayProperties properties) {
+		return properties.getBilling().isEnabled() && c.contains(io.github.leohou0430.llmgw.billing.BillingLedger.class)
+				? c.get(io.github.leohou0430.llmgw.billing.BillingLedger.class) : null;
 	}
 
 	@Bean(destroyMethod = "")
-	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "gateway.billing.enabled",
-			havingValue = "true")
-	public io.github.leohou0430.llmgw.billing.PriceBook priceBook(ExtensionContext c) {
-		return c.get(io.github.leohou0430.llmgw.billing.PriceBook.class);
+	public io.github.leohou0430.llmgw.billing.PriceBook priceBook(ExtensionContext c, GatewayProperties properties) {
+		return properties.getBilling().isEnabled() && c.contains(io.github.leohou0430.llmgw.billing.PriceBook.class)
+				? c.get(io.github.leohou0430.llmgw.billing.PriceBook.class) : null;
 	}
 
 	@Bean(destroyMethod = "")
-	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "gateway.billing.enabled",
-			havingValue = "true")
-	public io.github.leohou0430.llmgw.billing.BillingMeter billingMeter(ExtensionContext c) {
-		return c.get(io.github.leohou0430.llmgw.billing.BillingMeter.class);
+	public io.github.leohou0430.llmgw.billing.BillingMeter billingMeter(ExtensionContext c,
+			GatewayProperties properties) {
+		return properties.getBilling().isEnabled() && c.contains(io.github.leohou0430.llmgw.billing.BillingMeter.class)
+				? c.get(io.github.leohou0430.llmgw.billing.BillingMeter.class) : null;
 	}
 
 	/**
-	 * Task-5 bounded body recording beans; only bound when
-	 * gateway.recording.enabled=true.
+	 * Keep the AOT definition; honor the runtime flag before exporting a native binding.
 	 */
 	@Bean(destroyMethod = "")
-	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "gateway.recording.enabled",
-			havingValue = "true")
 	public io.github.leohou0430.llmgw.recording.RecordingStore recordingStore(ExtensionContext c) {
-		return c.get(io.github.leohou0430.llmgw.recording.RecordingStore.class);
+		return c.get(GatewayProperties.class).getRecording().isEnabled()
+				&& c.contains(io.github.leohou0430.llmgw.recording.RecordingStore.class)
+						? c.get(io.github.leohou0430.llmgw.recording.RecordingStore.class) : null;
 	}
 
 	/** Chapter-9 §9.4.5 客户幂等键存储（持久 SQLite，随控制面数据库装配）。 */
@@ -265,12 +263,15 @@ public class GatewayRuntimeConfiguration {
 		return c.get(io.github.leohou0430.llmgw.approval.ApprovalService.class);
 	}
 
-	/** Chapter-9 §9.3（ADR-0010）MCP 网关；仅 gateway.mcp.enabled=true 时装配。 */
+	/**
+	 * Keep the AOT definition; explicit module loading does not override the runtime MCP
+	 * flag.
+	 */
 	@Bean(destroyMethod = "")
-	@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "gateway.mcp.enabled",
-			havingValue = "true")
 	public io.github.leohou0430.llmgw.mcp.McpGatewayService mcpGatewayService(ExtensionContext c) {
-		return c.get(io.github.leohou0430.llmgw.mcp.McpGatewayService.class);
+		return c.get(GatewayProperties.class).getMcp().isEnabled()
+				&& c.contains(io.github.leohou0430.llmgw.mcp.McpGatewayService.class)
+						? c.get(io.github.leohou0430.llmgw.mcp.McpGatewayService.class) : null;
 	}
 
 	/** GatewayProperties.Mcp → 领域设置（出口白名单与默认拒绝规则）。 */
@@ -279,7 +280,7 @@ public class GatewayRuntimeConfiguration {
 		List<io.github.leohou0430.llmgw.mcp.McpServerDef> servers = new java.util.ArrayList<>();
 		for (GatewayProperties.Mcp.McpServerDef def : mcp.getServers()) {
 			servers.add(new io.github.leohou0430.llmgw.mcp.McpServerDef(def.getName(), def.getUrl(), def.isLegacy(),
-					def.getCredential()));
+					def.getCredential(), def.getVersion()));
 		}
 		List<io.github.leohou0430.llmgw.mcp.McpRule> rules = new java.util.ArrayList<>();
 		for (GatewayProperties.Mcp.McpRuleDef rule : mcp.getRules()) {

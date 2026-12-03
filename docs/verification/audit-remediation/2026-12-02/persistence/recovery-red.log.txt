@@ -1,0 +1,15 @@
+....REFUSED: manifest schemaVersion is missing or unsupported; restore gate stays closed
+F........
+======================================================================
+FAIL: test_current_schema_can_be_restored_and_requires_new_integrity_objects (test_control_recovery.ControlRecoveryTest.test_current_schema_can_be_restored_and_requires_new_integrity_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/bin/test_control_recovery.py", line 199, in test_current_schema_can_be_restored_and_requires_new_integrity_objects
+    self.assertEqual(0, restore_control.main())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.353s
+
+FAILED (failures=1)

@@ -13,6 +13,7 @@ import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import java.util.function.LongConsumer;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -37,6 +38,15 @@ final class BlockingSseBodySubscriber implements BodySubscriber<Stream<String>> 
 	private final CompletionStage<Stream<String>> body;
 
 	BlockingSseBodySubscriber(int heartbeatMs, ChunkSink sink) {
+		this(heartbeatMs, sink, null, null);
+	}
+
+	BlockingSseBodySubscriber(int heartbeatMs, ChunkSink sink, LongConsumer readActivity, LongConsumer outputProgress) {
+		this(heartbeatMs, sink, readActivity, outputProgress, null);
+	}
+
+	BlockingSseBodySubscriber(int heartbeatMs, ChunkSink sink, LongConsumer readActivity, LongConsumer outputProgress,
+			AtomicBoolean awaitingDataPayload) {
 		decoder = new SseLineDecoder(new Flow.Subscriber<String>() {
 			public void onSubscribe(Flow.Subscription subscription) {
 				lines = subscription;
@@ -60,7 +70,7 @@ final class BlockingSseBodySubscriber implements BodySubscriber<Stream<String>> 
 				if (terminal.compareAndSet(false, true))
 					signals.add(END);
 			}
-		});
+		}, readActivity, outputProgress, awaitingDataPayload);
 		var reader = new Spliterators.AbstractSpliterator<String>(Long.MAX_VALUE,
 				Spliterator.ORDERED | Spliterator.NONNULL) {
 			public boolean tryAdvance(Consumer<? super String> action) {

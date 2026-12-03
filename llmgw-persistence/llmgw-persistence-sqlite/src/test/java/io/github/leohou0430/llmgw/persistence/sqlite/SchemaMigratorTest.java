@@ -83,9 +83,9 @@ class SchemaMigratorTest {
 						+ " VALUES ('r-old', 'p1', 'file', 'up-1', 'route-a', 'deepseek', 'v1', 1, 'ready', 0)");
 			}
 
-			assertEquals(11, migrator.migrate(Migrations.all()),
+			assertEquals(15, migrator.migrate(Migrations.all()),
 					"upgrade reaches the latest schema version (V11 payload)");
-			assertEquals(11, migrator.currentVersion());
+			assertEquals(15, migrator.currentVersion());
 
 			for (String table : List.of("key_store", "route_version", "account", "session", "upstream_secret")) {
 				assertTrue(tableExists(connection, table), "missing post-upgrade table: " + table);

@@ -1,0 +1,55 @@
+[
+  {
+    "command": [
+      "bash",
+      "bin/check-module-layout.sh"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/llmgw-remediation-20261201/static-final-0.log"
+  },
+  {
+    "command": [
+      "python3",
+      "bin/check-native-boundaries.py"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/llmgw-remediation-20261201/static-final-1.log"
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "bin",
+      "-p",
+      "test_native_*.py"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/llmgw-remediation-20261201/static-final-2.log"
+  },
+  {
+    "command": [
+      "python3",
+      "bin/check-openapi.py",
+      "docs/openapi.yaml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      "docker-compose.yml",
+      "docker-compose.redis.yml",
+      "llmgw-app/src/main/resources/application.yml"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/llmgw-remediation-20261201/static-final-3.log"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/llmgw-remediation-20261201/static-final-4.log"
+  }
+]

@@ -1,0 +1,7 @@
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+java=25+37-LTS-jvmci-b01 jdbc_driver=3.53.4.0
+rows=100000 migration_ms=269.839 jdbc_historical_two_sums_median_ms=45.338 fixed_two_lookups_median_ms=0.107 reserve_and_settle_median_ms=2.306
+java=25+37-LTS-jvmci-b01 jdbc_driver=3.53.4.0
+rows=1000000 migration_ms=4163.799 jdbc_historical_two_sums_median_ms=660.226 fixed_two_lookups_median_ms=0.061 reserve_and_settle_median_ms=1.942

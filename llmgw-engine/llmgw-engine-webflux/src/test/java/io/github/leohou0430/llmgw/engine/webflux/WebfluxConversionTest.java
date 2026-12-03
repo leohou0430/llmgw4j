@@ -20,9 +20,18 @@ import io.github.leohou0430.llmgw.core.upstream.CircuitBreaker;
 import io.github.leohou0430.llmgw.core.upstream.HeaderListener;
 import io.github.leohou0430.llmgw.core.upstream.HeaderPolicy;
 import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
+import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
+import io.github.leohou0430.llmgw.recording.RecordingHandle;
+import io.github.leohou0430.llmgw.recording.RecordingStart;
+import io.github.leohou0430.llmgw.recording.RecordingStore;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.reactivestreams.Subscription;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.core.io.buffer.DataBufferUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.HttpHandler;
@@ -30,8 +39,12 @@ import org.springframework.mock.http.server.reactive.MockServerHttpRequest;
 import org.springframework.mock.http.server.reactive.MockServerHttpResponse;
 import org.springframework.web.reactive.config.WebFluxConfigurationSupport;
 import org.springframework.web.server.adapter.WebHttpHandlerBuilder;
+import reactor.core.publisher.BaseSubscriber;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
+import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -45,6 +58,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.Flow;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -73,6 +88,19 @@ class WebfluxConversionTest {
 	static final String ENTRY_DELTA = "data: {\"id\":\"e\",\"object\":\"chat.completion.chunk\","
 			+ "\"choices\":[{\"index\":0,\"delta\":{\"content\":\"hi\"}}]}";
 	static final String UPSTREAM_DELTA = "data: {\"choices\":[{\"delta\":{\"content\":\"hello\"}}]}\n";
+
+	@org.junit.jupiter.api.Test
+	void recordingResponseUsesServerCallIdAndKeepsClientRequestIdAsCorrelation() {
+		var started = new AtomicReference<RecordingStart>();
+		try (var fixture = new Fixture(null)) {
+			fixture.controller.recordingStore(recordingStore("rec-server", started));
+			fixture.upstream.nonStreamBody = UPSTREAM_BODY;
+			var response = fixture.post("/v1/chat/completions", CHAT_BODY,
+					Map.of(EngineHeaders.REQUEST_ID, "client-request"));
+			assertEquals("rec-server", response.getHeaders().getFirst(EngineHeaders.CALL_ID));
+			assertEquals("client-request", started.get().requestId());
+		}
+	}
 
 	@org.junit.jupiter.api.Test
 	void nonStreamConversionSendsThePreparedPayloadAndReturnsTheEntryBody() {
@@ -371,6 +399,54 @@ class WebfluxConversionTest {
 	}
 
 	@org.junit.jupiter.api.Test
+	void streamClientCancellationBeforeTerminalClosesConversionAndCancelsUpstreamOnce() throws Exception {
+		var fake = new FakeConversion(true);
+		fake.prepared.entryLines = List.of(ENTRY_DELTA);
+		fake.prepared.completeLines = List.of("data: [DONE]");
+		fake.prepared.terminalAfterComplete = true;
+		try (var fixture = new Fixture(fake)) {
+			fixture.upstream.streamLines = List.of(UPSTREAM_DELTA, "data: [DONE]\n");
+			var response = new MockServerHttpResponse();
+			var current = new AtomicReference<Subscription>();
+			response.setWriteHandler(body -> Mono.create(sink -> body.subscribe(new BaseSubscriber<DataBuffer>() {
+				@Override
+				protected void hookOnSubscribe(Subscription subscription) {
+					current.set(subscription);
+					subscription.request(1);
+				}
+
+				@Override
+				protected void hookOnNext(DataBuffer buffer) {
+					DataBufferUtils.release(buffer);
+					current.get().cancel();
+				}
+
+				@Override
+				protected void hookOnComplete() {
+					sink.success();
+				}
+
+				@Override
+				protected void hookOnError(Throwable error) {
+					sink.error(error);
+				}
+			})));
+			var request = MockServerHttpRequest.post("/v1/chat/completions")
+				.contentType(MediaType.APPLICATION_JSON)
+				.header("Authorization", "Bearer test-token")
+				.body(Mono.just(response.bufferFactory().wrap(STREAM_BODY.getBytes(StandardCharsets.UTF_8))));
+
+			fixture.handler.handle(request, response).subscribe();
+
+			assertTrue(fake.prepared.closeEntered.await(5, TimeUnit.SECONDS), "conversion closes after cancellation");
+			assertTrue(fixture.upstream.cancelObserved.await(5, TimeUnit.SECONDS), "cancellation reaches upstream");
+			assertEquals(1, fake.prepared.closeCalls.get());
+			assertEquals(1, fixture.upstream.cancels.get());
+			assertEquals(List.of(false), fixture.chain.finished);
+		}
+	}
+
+	@org.junit.jupiter.api.Test
 	void streamPassthroughIsByteForByteWhenTheServiceIsNull() {
 		try (var fixture = new Fixture(null)) {
 			fixture.upstream.streamLines = List.of(UPSTREAM_DELTA, "data: [DONE]\n");
@@ -381,6 +457,26 @@ class WebfluxConversionTest {
 		}
 	}
 
+	@ParameterizedTest(name = "normal EOF records breaker success: {0}")
+	@MethodSource("emptyStreamShapes")
+	void emptyOrHeartbeatOnlyNormalEofRecordsCircuitSuccess(List<String> lines) {
+		var breaker = new RecordingBreaker();
+		try (var fixture = new Fixture(null, breaker)) {
+			fixture.upstream.streamLines = lines;
+			var response = fixture.post("/v1/chat/completions", STREAM_BODY, Map.of());
+
+			assertEquals(lines.isEmpty() ? HttpStatus.BAD_GATEWAY : HttpStatus.OK, response.getStatusCode());
+			assertEquals(1, breaker.successes.get(), "a clean upstream EOF is connectivity-healthy even without data");
+			assertEquals(0, breaker.failures.get());
+			assertEquals(0, fixture.upstream.cancels.get(), "normal EOF must not cancel the transport");
+			assertEquals(List.of(false), fixture.chain.finished, "protocol truncation remains a failed call");
+		}
+	}
+
+	private static Stream<List<String>> emptyStreamShapes() {
+		return Stream.of(List.of(), List.of(": keep-alive\n\n"));
+	}
+
 	// ---------- controlled upstream ----------
 
 	static final class ControlledUpstream implements UpstreamProvider {
@@ -388,6 +484,8 @@ class WebfluxConversionTest {
 		final List<UpstreamRequest> requests = new CopyOnWriteArrayList<>();
 
 		final AtomicInteger cancels = new AtomicInteger();
+
+		final CountDownLatch cancelObserved = new CountDownLatch(1);
 
 		volatile String nonStreamBody = UPSTREAM_BODY;
 
@@ -459,6 +557,7 @@ class WebfluxConversionTest {
 				public void cancel() {
 					cancelled = true;
 					cancels.incrementAndGet();
+					cancelObserved.countDown();
 				}
 			});
 		}
@@ -632,6 +731,29 @@ class WebfluxConversionTest {
 
 	}
 
+	static final class RecordingBreaker implements CircuitBreaker {
+
+		final AtomicInteger successes = new AtomicInteger();
+
+		final AtomicInteger failures = new AtomicInteger();
+
+		@Override
+		public boolean allow(Route route) {
+			return true;
+		}
+
+		@Override
+		public void recordSuccess(Route route) {
+			successes.incrementAndGet();
+		}
+
+		@Override
+		public void recordFailure(Route route) {
+			failures.incrementAndGet();
+		}
+
+	}
+
 	// ---------- harness ----------
 
 	static final class RecordingChain implements GovernanceChain {
@@ -675,6 +797,31 @@ class WebfluxConversionTest {
 
 	}
 
+	private static RecordingStore recordingStore(String callId, AtomicReference<RecordingStart> started) {
+		return (RecordingStore) Proxy.newProxyInstance(WebfluxConversionTest.class.getClassLoader(),
+				new Class<?>[] { RecordingStore.class }, (proxy, method, args) -> switch (method.getName()) {
+					case "open" -> {
+						started.set((RecordingStart) args[0]);
+						yield new RecordingHandle() {
+							public String callId() {
+								return callId;
+							}
+
+							public void append(io.github.leohou0430.llmgw.recording.RecordedEvent event) {
+							}
+
+							public void finish(io.github.leohou0430.llmgw.recording.RecordingOutcome outcome) {
+							}
+
+							public void close() {
+							}
+						};
+					}
+					case "find", "read" -> Optional.empty();
+					default -> throw new UnsupportedOperationException(method.getName());
+				});
+	}
+
 	static final class Fixture implements AutoCloseable {
 
 		final ControlledUpstream upstream = new ControlledUpstream();
@@ -689,10 +836,16 @@ class WebfluxConversionTest {
 
 		final HttpHandler handler;
 
+		final WebfluxGatewayController controller;
+
 		final Route route = new Route("test", "*", CALLER_MODEL, "deepseek-chat", "http://unused", "sk-test", "", 1,
 				List.of(), "chat");
 
 		Fixture(ConversionService conversion) {
+			this(conversion, CircuitBreaker.noop());
+		}
+
+		Fixture(ConversionService conversion, CircuitBreaker breaker) {
 			this.conversion = conversion;
 			var properties = new GatewayProperties();
 			properties.setMaxConcurrentRequests(10);
@@ -737,8 +890,9 @@ class WebfluxConversionTest {
 			context.getEnvironment().setActiveProfiles("webflux");
 			context.registerBean(GatewayProperties.class, () -> properties);
 			context.register(WebConfig.class, WebfluxEngineConfiguration.class);
-			context.registerBean(WebfluxGatewayController.class, () -> new WebfluxGatewayController(chain, router,
-					upstream, CircuitBreaker.noop(), properties, headers, tasks, conversion));
+			controller = new WebfluxGatewayController(chain, router, upstream, breaker, properties, headers, tasks,
+					conversion);
+			context.registerBean(WebfluxGatewayController.class, () -> controller);
 			context.refresh();
 			handler = WebHttpHandlerBuilder.applicationContext(context).build();
 		}

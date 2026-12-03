@@ -1,0 +1,14 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------< io.github.leohou0430:llmgw-recording-local >-------------
+[INFO] Building llmgw-recording-local 0.5.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:apply (default-cli) @ llmgw-recording-local ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.310 s
+[INFO] Finished at: 2026-12-02T20:58:21+08:00
+[INFO] ------------------------------------------------------------------------

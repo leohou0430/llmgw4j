@@ -131,6 +131,106 @@ class BillingArchiveServiceTest {
 		assertEquals(2, reopened.watermark().orElseThrow().archivedCount());
 	}
 
+	@org.junit.jupiter.params.ParameterizedTest
+	@org.junit.jupiter.params.provider.ValueSource(
+			strings = { "id", "tenant_id", "project_id", "model", "price_version", "amount_nano", "status",
+					"created_at", "settled_at", "settled_nano", "reason", "operator_id", "archived_at" })
+	void everyArchivedAttributionColumnIsProtected(String column) throws Exception {
+		var file = directory.resolve("protected-" + column + ".db");
+		var ledger = ledger(file);
+		var archive = archive(file);
+		ledger.recharge("t1", 1_000_000, "V-1", "ops");
+		var reservation = ledger.reserve("t1", "p1", "m", 1, 2_000);
+		ledger.settle(reservation.id(), 1, 1, frozen());
+		archive.archiveBefore(Long.MAX_VALUE / 2);
+		try (var db = new SqliteContext(file, 1000)) {
+			db.transaction(c -> {
+				try (var s = c.createStatement()) {
+					String value = java.util.Set
+						.of("price_version", "amount_nano", "created_at", "settled_at", "settled_nano", "archived_at")
+						.contains(column) ? "999999999" : "'changed|\nvalue'";
+					s.executeUpdate("UPDATE billing_reservation_archive SET " + column + "=" + value);
+				}
+				return null;
+			});
+		}
+		assertThrows(IllegalStateException.class, archive::verifyDigest);
+		assertThrows(IllegalStateException.class, () -> archive.archiveBefore(Long.MAX_VALUE / 2),
+				"archive must not silently re-sign existing corruption");
+	}
+
+	@Test
+	void legacyDigestIsVerifiedBeforeVersionedUpgrade() throws Exception {
+		var file = directory.resolve("legacy-digest.db");
+		try (var db = new SqliteContext(file, 1000)) {
+			new SchemaMigrator(db).migrate(Migrations.all().stream().filter(m -> m.version() < 15).toList());
+			legacyArchive(db, false);
+			new SchemaMigrator(db).migrate(Migrations.all());
+			var archive = new BillingArchiveService(db);
+			archive.verifyDigest();
+			assertEquals(2, db.<Integer>read(c -> {
+				try (var s = c.createStatement();
+						var rows = s.executeQuery("SELECT digest_version FROM billing_archive_watermark")) {
+					rows.next();
+					return rows.getInt(1);
+				}
+			}));
+			db.transaction(c -> {
+				try (var s = c.createStatement()) {
+					s.executeUpdate("UPDATE billing_reservation_archive SET project_id='changed'");
+				}
+				return null;
+			});
+			assertThrows(IllegalStateException.class, archive::verifyDigest);
+		}
+	}
+
+	@Test
+	void damagedLegacyDigestCannotBeReSignedByMigration() throws Exception {
+		try (var db = new SqliteContext(directory.resolve("legacy-damaged.db"), 1000)) {
+			var migrator = new SchemaMigrator(db);
+			migrator.migrate(Migrations.all().stream().filter(m -> m.version() < 15).toList());
+			legacyArchive(db, true);
+			assertThrows(java.sql.SQLException.class, () -> migrator.migrate(Migrations.all()));
+		}
+	}
+
+	@Test
+	void versionTwoEncodingHasStableNullUnicodeAndDelimiterBoundaries() throws Exception {
+		try (var db = new SqliteContext(directory.resolve("digest-golden.db"), 1000)) {
+			new SchemaMigrator(db).migrate(Migrations.all());
+			db.transaction(c -> {
+				try (var insert = c
+					.prepareStatement("INSERT INTO billing_reservation_archive VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")) {
+					Object[] values = { "r|1\n", "租户", "project", "m", 1L, 2000L, "released", 10L, null, null, null, "",
+							20L };
+					for (int j = 0; j < values.length; j++)
+						insert.setObject(j + 1, values[j]);
+					insert.executeUpdate();
+				}
+				assertEquals("5d1e41dee41742e4663f61e3fda3e180f6bbeef85cefe3c982085df8cf738894",
+						ArchiveDigest.current(c));
+				return null;
+			});
+		}
+	}
+
+	private static void legacyArchive(SqliteContext db, boolean damaged) throws Exception {
+		String canonical = "r1|t1|settled|2000|1000\n";
+		String digest = java.util.HexFormat.of()
+			.formatHex(java.security.MessageDigest.getInstance("SHA-256")
+				.digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+		db.transaction(c -> {
+			try (var s = c.createStatement()) {
+				s.execute(
+						"INSERT INTO billing_reservation_archive VALUES('r1','t1','p1','m',1,2000,'settled',1,2,1000,'verified','ops',3)");
+				s.execute("INSERT INTO billing_archive_watermark VALUES(1,2,'" + (damaged ? "broken" : digest)
+						+ "',1,3)");
+			}
+			return null;
+		});
+	}
+
 	private static io.github.leohou0430.llmgw.billing.Price frozen() {
 		return new io.github.leohou0430.llmgw.billing.Price(1, "m", 1_000_000, 2_000_000, 0);
 	}

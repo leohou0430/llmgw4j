@@ -1,5 +1,6 @@
 package io.github.leohou0430.llmgw.mcp.defaultgate;
 
+import io.github.leohou0430.llmgw.approval.ApprovalService;
 import io.github.leohou0430.llmgw.core.extension.ExtensionContext;
 import io.github.leohou0430.llmgw.core.extension.ExtensionModule;
 import io.github.leohou0430.llmgw.mcp.McpAccessPolicy;
@@ -21,7 +22,8 @@ public final class McpGatewayModule implements ExtensionModule {
 		}
 		context.bindDefault(McpAccessPolicy.class, () -> new ConfiguredMcpAccessPolicy(context.get(McpSettings.class)));
 		context.bindDefault(McpGatewayService.class,
-				() -> new DefaultMcpGatewayService(context.get(McpSettings.class), context.get(McpAccessPolicy.class)));
+				() -> new DefaultMcpGatewayService(context.get(McpSettings.class), context.get(McpAccessPolicy.class),
+						context.contains(ApprovalService.class) ? context.get(ApprovalService.class) : null));
 	}
 
 }

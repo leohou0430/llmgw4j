@@ -16,12 +16,24 @@ class ExtensionRuntimeHintsTest {
 		var hints = new RuntimeHints();
 		new GatewayRuntimeHints.Registrar().registerHints(hints, getClass().getClassLoader());
 		for (var type : new Class<?>[] { DefaultProtocols.Chat.class, DefaultGovernanceModule.class,
-				JdkHttpModule.class, OpenAiAuthenticator.class, GatewayProperties.Redis.class }) {
+				JdkHttpModule.class, OpenAiAuthenticator.class, GatewayProperties.Redis.class,
+				ControlRecoveryController.OpenBody.class }) {
 			assertNotNull(hints.reflection().getTypeHint(type), type.getName());
 		}
 		assertNull(hints.reflection()
 			.getTypeHint(
 					org.springframework.aot.hint.TypeReference.of("org.apache.dubbo.common.json.impl.FastJson2Impl")));
+	}
+
+	@Test
+	void sqliteMigrationHoldersResolvedByNameAtRuntimeAreInAotHints() {
+		var hints = new RuntimeHints();
+		new GatewayRuntimeHints.Registrar().registerHints(hints, getClass().getClassLoader());
+		for (String name : new String[] { "io.github.leohou0430.llmgw.billing.sqlite.BillingMigrations",
+				"io.github.leohou0430.llmgw.idempotency.sqlite.IdempotencyMigrations",
+				"io.github.leohou0430.llmgw.approval.sqlite.ApprovalMigrations" }) {
+			assertNotNull(hints.reflection().getTypeHint(org.springframework.aot.hint.TypeReference.of(name)), name);
+		}
 	}
 
 }

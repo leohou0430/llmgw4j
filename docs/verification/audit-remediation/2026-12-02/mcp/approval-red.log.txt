@@ -1,0 +1,326 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] llmgw4j                                                            [pom]
+[INFO] llmgw-core                                                         [jar]
+[INFO] llmgw-persistence                                                  [pom]
+[INFO] llmgw-persistence-api                                              [jar]
+[INFO] llmgw-persistence-sqlite                                           [jar]
+[INFO] llmgw-approval                                                     [pom]
+[INFO] llmgw-approval-api                                                 [jar]
+[INFO] llmgw-approval-sqlite                                              [jar]
+[INFO] 
+[INFO] -----------------< io.github.leohou0430:llmgw-parent >------------------
+[INFO] Building llmgw4j 0.5.0                                             [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-parent ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] ------------------< io.github.leohou0430:llmgw-core >-------------------
+[INFO] Building llmgw-core 0.5.0                                          [2/8]
+[INFO]   from llmgw-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-core ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-core ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-core ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-core ---
+[INFO] 
+[INFO] ---------------< io.github.leohou0430:llmgw-persistence >---------------
+[INFO] Building llmgw-persistence 0.5.0                                   [3/8]
+[INFO]   from llmgw-persistence/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] -------------< io.github.leohou0430:llmgw-persistence-api >-------------
+[INFO] Building llmgw-persistence-api 0.5.0                               [4/8]
+[INFO]   from llmgw-persistence/llmgw-persistence-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence-api ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-persistence-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-persistence-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-persistence-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-persistence-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-persistence-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------< io.github.leohou0430:llmgw-persistence-sqlite >------------
+[INFO] Building llmgw-persistence-sqlite 0.5.0                            [5/8]
+[INFO]   from llmgw-persistence/llmgw-persistence-sqlite/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-persistence-sqlite ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-persistence-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-persistence-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-persistence-sqlite ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-persistence-sqlite ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-persistence-sqlite ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-persistence/llmgw-persistence-sqlite/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-persistence-sqlite ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-persistence-sqlite ---
+[INFO] 
+[INFO] ----------------< io.github.leohou0430:llmgw-approval >-----------------
+[INFO] Building llmgw-approval 0.5.0                                      [6/8]
+[INFO]   from llmgw-approval/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-approval ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-approval ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-approval ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --------------< io.github.leohou0430:llmgw-approval-api >---------------
+[INFO] Building llmgw-approval-api 0.5.0                                  [7/8]
+[INFO]   from llmgw-approval/llmgw-approval-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-approval-api ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-approval-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-approval-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-approval-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-api/src/main/resources
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-approval-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-approval-api ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-approval-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ llmgw-approval-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -------------< io.github.leohou0430:llmgw-approval-sqlite >-------------
+[INFO] Building llmgw-approval-sqlite 0.5.0                               [8/8]
+[INFO]   from llmgw-approval/llmgw-approval-sqlite/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.48:validate (spring-javaformat-validate) @ llmgw-approval-sqlite ---
+[INFO] skipping format validate as per configuration.
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (no-dubbo-runtime) @ llmgw-approval-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (native-foundation-dependencies) @ llmgw-approval-sqlite ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ llmgw-approval-sqlite ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ llmgw-approval-sqlite ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ llmgw-approval-sqlite ---
+[INFO] skip non existing resourceDirectory /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ llmgw-approval-sqlite ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[125,50] 找不到符号
+  符号:   类 ExecutionRequest
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[126,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[128,54] 找不到符号
+  符号:   类 ExecutionRequest
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[129,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[130,55] 找不到符号
+  符号:   类 ExecutionRequest
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[131,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[132,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[133,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[134,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[142,50] 找不到符号
+  符号:   类 ExecutionRequest
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[144,105] 找不到符号
+  符号:   类 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[147,84] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[157,50] 找不到符号
+  符号:   类 ExecutionRequest
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[158,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[160,45] 找不到符号
+  符号:   变量 ExecutionDecision
+  位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[INFO] 15 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for llmgw4j 0.5.0:
+[INFO] 
+[INFO] llmgw4j ............................................ SUCCESS [  1.451 s]
+[INFO] llmgw-core ......................................... SUCCESS [  3.399 s]
+[INFO] llmgw-persistence .................................. SUCCESS [  0.066 s]
+[INFO] llmgw-persistence-api .............................. SUCCESS [  0.243 s]
+[INFO] llmgw-persistence-sqlite ........................... SUCCESS [  8.016 s]
+[INFO] llmgw-approval ..................................... SUCCESS [  0.029 s]
+[INFO] llmgw-approval-api ................................. SUCCESS [  0.107 s]
+[INFO] llmgw-approval-sqlite .............................. FAILURE [  1.065 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.111 s
+[INFO] Finished at: 2026-12-01T11:20:24+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project llmgw-approval-sqlite: Compilation failure: Compilation failure: 
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[125,50] 找不到符号
+[ERROR]   符号:   类 ExecutionRequest
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[126,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[128,54] 找不到符号
+[ERROR]   符号:   类 ExecutionRequest
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[129,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[130,55] 找不到符号
+[ERROR]   符号:   类 ExecutionRequest
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[131,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[132,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[133,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[134,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[142,50] 找不到符号
+[ERROR]   符号:   类 ExecutionRequest
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[144,105] 找不到符号
+[ERROR]   符号:   类 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[147,84] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[157,50] 找不到符号
+[ERROR]   符号:   类 ExecutionRequest
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[158,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway/llmgw-approval/llmgw-approval-sqlite/src/test/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalServiceTest.java:[160,45] 找不到符号
+[ERROR]   符号:   变量 ExecutionDecision
+[ERROR]   位置: 接口 io.github.leohou0430.llmgw.approval.ApprovalService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :llmgw-approval-sqlite

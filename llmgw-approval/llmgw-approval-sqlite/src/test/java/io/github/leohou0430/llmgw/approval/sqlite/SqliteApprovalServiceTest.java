@@ -118,6 +118,60 @@ class SqliteApprovalServiceTest {
 	}
 
 	@Test
+	void executionClaimBindsEveryApprovalFieldAndIsDurable() throws Exception {
+		Path file = directory.resolve("claim.db");
+		var approvals = service(file);
+		var approval = approvals.submit("agent-1", "t1", "p1", "mcp-tool", "tools/refund", "version-1", "digest",
+				"high", 60_000, 1_000);
+		var binding = new ApprovalService.ExecutionRequest(approval.id(), "agent-1", "t1", "p1", "mcp-tool",
+				"tools/refund", "version-1", "digest");
+		assertEquals(ApprovalService.ExecutionDecision.INVALID, approvals.claimExecution(binding, 1_500));
+		approvals.decide(approval.id(), true, "admin", "approved", 2_000);
+		var wrongTarget = new ApprovalService.ExecutionRequest(approval.id(), "agent-1", "t1", "p1", "mcp-tool",
+				"tools/delete", "version-1", "digest");
+		assertEquals(ApprovalService.ExecutionDecision.INVALID, approvals.claimExecution(wrongTarget, 3_000));
+		var wrongVersion = new ApprovalService.ExecutionRequest(approval.id(), "agent-1", "t1", "p1", "mcp-tool",
+				"tools/refund", "version-2", "digest");
+		assertEquals(ApprovalService.ExecutionDecision.INVALID, approvals.claimExecution(wrongVersion, 3_000));
+		assertEquals(ApprovalService.ExecutionDecision.CLAIMED, approvals.claimExecution(binding, 3_000));
+		assertEquals(ApprovalService.ExecutionDecision.ALREADY_CLAIMED, approvals.claimExecution(binding, 3_001));
+		assertEquals(ApprovalService.ExecutionDecision.ALREADY_CLAIMED, service(file).claimExecution(binding, 3_002));
+	}
+
+	@Test
+	void concurrentExecutionClaimsAllowOnlyOneWinner() throws Exception {
+		var approvals = service(directory.resolve("concurrent-claim.db"));
+		var approval = approvals.submit("agent-1", "t1", "p1", "mcp-tool", "tools/refund", "v1", "digest", "high",
+				60_000, 1_000);
+		approvals.decide(approval.id(), true, "admin", "approved", 2_000);
+		var binding = new ApprovalService.ExecutionRequest(approval.id(), "agent-1", "t1", "p1", "mcp-tool",
+				"tools/refund", "v1", "digest");
+		try (var pool = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+			var claims = new java.util.ArrayList<java.util.concurrent.Future<ApprovalService.ExecutionDecision>>();
+			for (int i = 0; i < 20; i++)
+				claims.add(pool.submit(() -> approvals.claimExecution(binding, 3_000)));
+			int winners = 0;
+			for (var claim : claims)
+				if (claim.get() == ApprovalService.ExecutionDecision.CLAIMED)
+					winners++;
+			assertEquals(1, winners);
+		}
+	}
+
+	@Test
+	void expiredAndRevokedApprovalsCannotClaimExecution() throws Exception {
+		var approvals = service(directory.resolve("expired-claim.db"));
+		var approval = approvals.submit("agent-1", "t1", "p1", "mcp-tool", "tools/refund", "v1", "digest", "high",
+				5_000, 1_000);
+		approvals.decide(approval.id(), true, "admin", "approved", 2_000);
+		var binding = new ApprovalService.ExecutionRequest(approval.id(), "agent-1", "t1", "p1", "mcp-tool",
+				"tools/refund", "v1", "digest");
+		assertEquals(ApprovalService.ExecutionDecision.INVALID, approvals.claimExecution(binding, 7_000));
+		approvals.revoke(approval.id(), "admin", "withdrawn", 3_000);
+		assertEquals(ApprovalService.ExecutionDecision.INVALID, approvals.claimExecution(binding, 4_000));
+	}
+
+	@Test
 	void unknownApprovalAndBlankArgumentsFailFast() throws Exception {
 		var approvals = service(directory.resolve("a7.db"));
 		assertThrows(NoSuchElementException.class, () -> approvals.decide("apr-missing", true, "admin", "r", 1));

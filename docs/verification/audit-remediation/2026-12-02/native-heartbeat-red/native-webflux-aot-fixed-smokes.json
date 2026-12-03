@@ -1,0 +1,46 @@
+{
+  "artifact": "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+  "sha256": "4a3a68ab5fe4570d42008f37b2032577cf53171410b2b6e7d3f12dbeedc4cba1",
+  "native": true,
+  "engine": "webflux",
+  "commands": [
+    {
+      "script": "smoke-retry-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-retry-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 0,
+      "seconds": 8.228,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-retry-deadline.py.log",
+      "ports": {
+        "PORT": "65033",
+        "MOCK_PORT": "65034",
+        "BAD_URL": "http://127.0.0.1:65035/mock/v1"
+      }
+    },
+    {
+      "script": "smoke-heartbeat-deadline.py",
+      "command": [
+        "python3",
+        "bin/smoke-heartbeat-deadline.py",
+        "--engine",
+        "webflux",
+        "--binary",
+        "/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final"
+      ],
+      "exit_code": 1,
+      "seconds": 4.565,
+      "log": "/tmp/llmgw-remediation-20261201/native-webflux-aot-fixed-smoke-heartbeat-deadline.py.log",
+      "ports": {
+        "PORT": "65156",
+        "MOCK_PORT": "65157",
+        "BAD_URL": "http://127.0.0.1:65158/mock/v1"
+      }
+    }
+  ]
+}

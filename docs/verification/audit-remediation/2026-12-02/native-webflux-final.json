@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "/tmp/llmgw-remediation-20261201/locked-mvn.py",
+    "-B",
+    "-pl",
+    "llmgw-app",
+    "-am",
+    "clean",
+    "-Pnative",
+    "-DskipTests",
+    "-Dllmgw.native.profile=webflux",
+    "-Dllmgw.native.image=llmgw-webflux",
+    "package"
+  ],
+  "exit_code": 0,
+  "seconds": 633.997,
+  "engine": "webflux",
+  "source_unchanged_during_build": true,
+  "changed_source_files": [],
+  "artifact": "/tmp/llmgw-remediation-20261201/llmgw-webflux-final",
+  "sha256": "4a3a68ab5fe4570d42008f37b2032577cf53171410b2b6e7d3f12dbeedc4cba1"
+}

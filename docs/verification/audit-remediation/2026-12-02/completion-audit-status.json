@@ -1,0 +1,86 @@
+{
+  "automated_gates": [
+    {
+      "requirement": "default-aot-fixed",
+      "proved": true,
+      "detail": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "requirement": "redis-aot-fixed",
+      "proved": true,
+      "detail": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "requirement": "jtokkit-aot-fixed",
+      "proved": true,
+      "detail": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "requirement": "otel-aot-fixed",
+      "proved": true,
+      "detail": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "requirement": "combined-aot-fixed",
+      "proved": true,
+      "detail": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "requirement": "final JVM HTTP and recovery",
+      "proved": true,
+      "detail": 16
+    },
+    {
+      "requirement": "native-webflux-final",
+      "proved": true,
+      "detail": "4a3a68ab5fe4570d42008f37b2032577cf53171410b2b6e7d3f12dbeedc4cba1"
+    },
+    {
+      "requirement": "native webflux HTTP and recovery",
+      "proved": true,
+      "detail": 14
+    },
+    {
+      "requirement": "native-vt-final",
+      "proved": true,
+      "detail": "9304339a07ee8fe69e56b22c70f8d07183e2cad73a34747fc7d8a4681f004423"
+    },
+    {
+      "requirement": "native vt HTTP and recovery",
+      "proved": true,
+      "detail": 14
+    },
+    {
+      "requirement": "static boundaries/layout/public contract",
+      "proved": true,
+      "detail": 5
+    }
+  ],
+  "all_automated_gates_proved": true,
+  "manual_F01_F12_evidence_review_and_resource_cleanup_still_required": false
+}

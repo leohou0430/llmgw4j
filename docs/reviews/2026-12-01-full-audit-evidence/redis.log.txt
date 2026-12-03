@@ -1,0 +1,11 @@
+47105:C 01 Dec 2026 00:42:50.282 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+47105:C 01 Dec 2026 00:42:50.283 # Redis version=7.0.7, bits=64, commit=00000000, modified=0, pid=47105, just started
+47105:C 01 Dec 2026 00:42:50.283 # Configuration loaded
+47105:M 01 Dec 2026 00:42:50.285 * monotonic clock: POSIX clock_gettime
+47105:M 01 Dec 2026 00:42:50.291 * Running mode=standalone, port=52170.
+47105:M 01 Dec 2026 00:42:50.292 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+47105:M 01 Dec 2026 00:42:50.292 # Server initialized
+47105:M 01 Dec 2026 00:42:50.292 * Ready to accept connections
+47105:signal-handler (1796057305) Received SIGTERM scheduling shutdown...
+47105:M 01 Dec 2026 00:48:25.430 # User requested shutdown...
+47105:M 01 Dec 2026 00:48:25.431 # Redis is now ready to exit, bye bye...

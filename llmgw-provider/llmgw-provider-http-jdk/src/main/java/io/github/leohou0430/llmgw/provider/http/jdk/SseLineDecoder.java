@@ -9,12 +9,22 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Flow;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.LongConsumer;
 
 /** Linear UTF-8 line decoding; the outer byte guard bounds each accumulated line. */
 final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 
 	private final Flow.Subscriber<? super String> downstream;
+
+	private final LongConsumer readActivity;
+
+	private final LongConsumer outputProgress;
+
+	private final AtomicBoolean awaitingDataPayload;
+
+	private final DataProgress dataProgress = new DataProgress();
 
 	private final CompletableFuture<Void> body = new CompletableFuture<>();
 
@@ -41,7 +51,19 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 	private Throwable failure;
 
 	SseLineDecoder(Flow.Subscriber<? super String> downstream) {
+		this(downstream, null, null);
+	}
+
+	SseLineDecoder(Flow.Subscriber<? super String> downstream, LongConsumer readActivity, LongConsumer outputProgress) {
+		this(downstream, readActivity, outputProgress, null);
+	}
+
+	SseLineDecoder(Flow.Subscriber<? super String> downstream, LongConsumer readActivity, LongConsumer outputProgress,
+			AtomicBoolean awaitingDataPayload) {
 		this.downstream = java.util.Objects.requireNonNull(downstream);
+		this.readActivity = readActivity;
+		this.outputProgress = outputProgress;
+		this.awaitingDataPayload = awaitingDataPayload;
 	}
 
 	@Override
@@ -92,6 +114,9 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 			source = upstream;
 			buffers.clear();
 			line.reset();
+			dataProgress.reset();
+			if (awaitingDataPayload != null)
+				awaitingDataPayload.set(false);
 		}
 		// Abort the real source before notifying dependent futures.
 		if (source != null)
@@ -101,13 +126,16 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 
 	@Override
 	public void onNext(List<ByteBuffer> input) {
+		boolean hasBytes;
 		synchronized (this) {
 			if (cancelled || terminated || eof)
 				return;
+			hasBytes = false;
 			outstanding = false;
 			for (var buffer : input) {
 				if (!buffer.hasRemaining())
 					continue;
+				hasBytes = true;
 				// One bounded transport batch copy avoids per-byte direct-buffer access
 				// in the cold path.
 				byte[] bytes = new byte[buffer.remaining()];
@@ -115,6 +143,9 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 				buffers.add(ByteBuffer.wrap(bytes));
 			}
 		}
+		// Raw transport reads and generated output are independent measurements.
+		if (hasBytes && readActivity != null)
+			readActivity.accept(System.nanoTime());
 		drain();
 	}
 
@@ -151,6 +182,8 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 				String next = null;
 				Throwable error = null;
 				boolean complete = false;
+				boolean progressed = false;
+				boolean awaitingPayload = false;
 				Flow.Subscription request = null;
 				synchronized (this) {
 					if (cancelled || terminated)
@@ -160,6 +193,7 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 						terminated = true;
 						buffers.clear();
 						line.reset();
+						dataProgress.reset();
 					}
 					else {
 						// CR already emitted its line; swallow its optional LF even at
@@ -180,10 +214,13 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 								// Copy only newly received bytes; never rescan an
 								// accumulated prefix.
 								line.write(buffer.array(), start, end - start);
+								for (int i = start; i < end; i++)
+									progressed |= dataProgress.accept(buffer.array()[i]);
 								buffer.position(end);
 							}
 							if (buffer.hasRemaining()) {
 								skipLf = buffer.get() == '\r';
+								dataProgress.reset();
 								next = line.toString(StandardCharsets.UTF_8);
 								line.reset();
 								demand--;
@@ -208,6 +245,16 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 						}
 					}
 				}
+				if (awaitingDataPayload != null)
+					synchronized (this) {
+						awaitingPayload = !cancelled && !terminated && dataProgress.readMayMaskOutput();
+					}
+				if (progressed && outputProgress != null)
+					outputProgress.accept(System.nanoTime());
+				if (awaitingDataPayload != null)
+					synchronized (this) {
+						awaitingDataPayload.set(!cancelled && !terminated && awaitingPayload);
+					}
 				try {
 					if (error != null) {
 						downstream.onError(error);
@@ -235,6 +282,58 @@ final class SseLineDecoder implements BodySubscriber<Void>, Flow.Subscription {
 			if (missed == 0)
 				return;
 		}
+	}
+
+	/** Tracks only bytes in an SSE data field value, even before its line ends. */
+	private static final class DataProgress {
+
+		private static final byte[] PREFIX = { 'd', 'a', 't', 'a', ':' };
+
+		private int matched;
+
+		private boolean data;
+
+		private boolean other;
+
+		private boolean optionalSpace = true;
+
+		private boolean hasOutput;
+
+		boolean accept(byte value) {
+			if (data) {
+				if (optionalSpace) {
+					optionalSpace = false;
+					if (value == ' ')
+						return false;
+				}
+				boolean payload = value != ' ' && value != '\t' && value != '\f' && value != 11;
+				hasOutput |= payload;
+				return payload;
+			}
+			if (other)
+				return false;
+			if (matched < PREFIX.length && value == PREFIX[matched]) {
+				matched++;
+				if (matched == PREFIX.length)
+					data = true;
+			}
+			else
+				other = true;
+			return false;
+		}
+
+		boolean readMayMaskOutput() {
+			return !other && (!data ? matched > 0 : !hasOutput);
+		}
+
+		void reset() {
+			matched = 0;
+			data = false;
+			other = false;
+			optionalSpace = true;
+			hasOutput = false;
+		}
+
 	}
 
 	private static int lineEnd(byte[] bytes, int start, int limit) {

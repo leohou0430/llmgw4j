@@ -1,6 +1,8 @@
 package io.github.leohou0430.llmgw.app;
 
 import io.github.leohou0430.llmgw.persistence.DatabaseContext;
+import io.github.leohou0430.llmgw.persistence.sqlite.SqliteErrors;
+import io.github.leohou0430.llmgw.persistence.sqlite.StorageLimitException;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -37,7 +39,13 @@ public final class AuditLog {
 			});
 		}
 		catch (SQLException failure) {
-			throw new IllegalStateException("failed to commit audited change", failure);
+			throw writeFailure("failed to commit audited change", failure);
+		}
+		catch (RuntimeException failure) {
+			if (isStorageFull(failure)) {
+				throw new StorageLimitException("database or disk is full");
+			}
+			throw failure;
 		}
 	}
 
@@ -63,7 +71,7 @@ public final class AuditLog {
 			});
 		}
 		catch (SQLException failure) {
-			throw new IllegalStateException("failed to record audit event", failure);
+			throw writeFailure("failed to record audit event", failure);
 		}
 	}
 
@@ -118,6 +126,22 @@ public final class AuditLog {
 			throw new IllegalStateException("failed to read audit events", failure);
 		}
 		return entries;
+	}
+
+	private static RuntimeException writeFailure(String message, SQLException failure) {
+		if (SqliteErrors.isStorageFull(failure)) {
+			return new StorageLimitException("database or disk is full");
+		}
+		return new IllegalStateException(message, failure);
+	}
+
+	private static boolean isStorageFull(Throwable failure) {
+		for (Throwable current = failure; current != null; current = current.getCause()) {
+			if (current instanceof SQLException sql && SqliteErrors.isStorageFull(sql)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

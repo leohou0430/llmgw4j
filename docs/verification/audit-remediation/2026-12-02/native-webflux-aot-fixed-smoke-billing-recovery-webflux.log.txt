@@ -1,0 +1,46 @@
+PASS live call settles
+PASS live ledger holds the debited balance :: balance=9999000
+PASS same-disk backup is refused :: REFUSED: target directory shares a parent with the source database; a same-disk copy is not an independent failure domain
+PASS backup-control succeeds on a different storage domain
+PASS backup recovery point is within one hour of settled traffic :: recoveryPoint=0.2s
+PASS tampered backup is refused (gate stays closed) :: REFUSED: digest mismatch manifest=2d4642c7cce3c4075c0d8881b2b919e4a6365504520f2b742cd6fa3bc87ce303 actual=e69e434f5fc3b1b17648f5e5b96e60fc4430cb16773f3bf4cebb7f
+PASS verified restore succeeds
+PASS restored balance equals the live balance :: restored=9999000
+PASS maintenance rejects data plane before upstream :: status=503
+PASS maintenance response carries retry advice
+PASS health remains available during maintenance
+PASS maintenance rejects MCP before route resolution :: status=503
+PASS control plane remains reachable during maintenance
+PASS platform admin can authenticate during maintenance
+PASS restart exposes interrupted reservation as pending verification :: status=200 pending=[{'id': 'res-interrupted', 'projectId': 'recovery', 'model': 'gemini-2.0-flash', 'priceVersion': 1, 'amountNano': 2000}, {'id': 'res-recoverable', 'projectId': 'recovery', 'model': 'gemini-2.0-flash', 'priceVersion': 1, 'amountNano': 5000, 'outcome': 'settled', 'usageKnown': True, 'actualNano': None, 'calculationRequired': False, 'failureStage': 'terminal-write'}]
+PASS restart preserves known terminal evidence instead of downgrading it :: evidence={'id': 'res-recoverable', 'projectId': 'recovery', 'model': 'gemini-2.0-flash', 'priceVersion': 1, 'amountNano': 5000, 'outcome': 'settled', 'usageKnown': True, 'actualNano': None, 'calculationRequired': False, 'failureStage': 'terminal-write'}
+PASS evidence-backed reservation remains reserved after restart :: row=('reserved',)
+PASS original evidence settles the preserved reservation without manual amount :: status=200 result={'postedNano': 4000, 'status': 'settled', 'carryNano': 0, 'reservationId': 'res-recoverable'}
+PASS terminal recovery replay reports the original settlement :: status=200 result={'postedNano': 4000, 'status': 'settled', 'carryNano': 0, 'reservationId': 'res-recoverable'}
+PASS terminal recovery debits exactly once and clears its evidence :: balance=9995000 evidence=0
+PASS recovered reservation stops occupying the tenant balance :: status=200 reserved={"tenantId":"static-smoke","reservedNano":2000}
+PASS missing CSRF cannot open the gate
+PASS blank evidence cannot open the gate
+PASS audited platform-admin request opens the gate
+PASS data plane resumes after opening :: status=200 body=b'{"candidates": [{"content": {"parts": [{"text": "ok"}], "role": "model"}, "finishReason": "STOP"}], "usageMetadata": {"promptTokenCount": 7, "candidatesTokenCount": 4}}' log= / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-03T07:46:30.631+08:00  INFO 83545 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting AOT-processed LlmGatewayApplication using Java 25 with PID 83545 (/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final started by leo in /private/var/folders/wx/9749nb1j7bbg_3n7kb15lbb80000gn/T/llmgw-recovery-q49k6k_k)
+2026-12-03T07:46:30.631+08:00  INFO 83545 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "webflux"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/private/tmp/llmgw-remediation-20261201/llmgw-webflux-final)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-03T07:46:31.047+08:00  INFO 83545 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-03T07:46:31.054+08:00  WARN 83545 --- [llmgw] [           main] i.m.c.i.binder.jvm.JvmGcMetrics          : GC notifications will not be available because no GarbageCollectorMXBean of the JVM provides any. GCs=[young generation scavenger, complete scavenger]
+2026-12-03T07:46:31.075+08:00  INFO 83545 --- [llmgw] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 63896 (http)
+2026-12-03T07:46:31.075+08:00  INFO 83545 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Started LlmGatewayApplication in 0.465 seconds (process running for 0.485)
+
+PASS recovery audit stores only the evidence digest
+PASS rehearsal completes inside the 4-hour recovery budget :: elapsed=6.7s
+PASS rehearsal wall time under 1h :: elapsed=6.7s
+
+28/28 checks passed

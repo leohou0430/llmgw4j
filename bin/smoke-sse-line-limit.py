@@ -23,7 +23,7 @@ def free_port():
         return sock.getsockname()[1]
 
 
-def verify(jar, engine):
+def verify(jar, engine, binary=False):
     release = threading.Event()
     continue_mid = threading.Event()
     counts = Counter()
@@ -77,7 +77,8 @@ def verify(jar, engine):
     url = f'http://127.0.0.1:{upstream.server_port}/v1'
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with tempfile.TemporaryDirectory(prefix='llmgw-sse-line-') as folder:
-        command = ['java', '-jar', str(jar), f'--spring.profiles.active={engine}',
+        command = [str(jar)] if binary else ['java', '-jar', str(jar)]
+        command += [f'--spring.profiles.active={engine}',
                    f'--server.port={port}', '--server.address=127.0.0.1',
                    '--gateway.production=false', '--gateway.mock.enabled=false',
                    f'--gateway.routes[0].target-url={url}', '--gateway.routes[0].fallbacks=',
@@ -160,6 +161,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--jar', type=Path, default=Path(os.environ.get(
         'LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.0.jar')))
+    parser.add_argument('--binary', type=Path)
+    parser.add_argument('--engine', choices=['webflux', 'vt'])
     args = parser.parse_args()
-    for engine in ('webflux', 'vt'):
-        verify(args.jar.resolve(), engine)
+    artifact = (args.binary or args.jar).resolve()
+    for engine in ([args.engine] if args.engine else ['webflux', 'vt']):
+        verify(artifact, engine, bool(args.binary))

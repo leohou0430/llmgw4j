@@ -1,0 +1,64 @@
+{
+  "provenance": "Transcribed from tool console output in this audit; descriptions distinguish runtime probes from source analysis.",
+  "mcp_body_deadline": {
+    "method": "actual DefaultMcpGatewayService.exchange",
+    "upstreamTimeoutMs": 1000,
+    "bodyPrefixFlushed": true,
+    "stillBlockedAfterMs": 2000,
+    "upstreamStallMs": 4000,
+    "eventualStatus": 200
+  },
+  "recording_purge": {
+    "method": "actual LocalRecordingStore",
+    "completedRecords": 1000,
+    "terminalPathsBefore": 1000,
+    "purgedFiles": 1000,
+    "terminalPathsAfter": 1000
+  },
+  "archive_digest": {
+    "method": "actual BillingArchiveService.archiveBefore and verifyDigest",
+    "changedColumns": [
+      "project_id",
+      "model",
+      "price_version",
+      "operator_id"
+    ],
+    "verifyDigestAccepted": true,
+    "doesNotTestWholeBackupFileHash": true
+  },
+  "dockerignore": {
+    "method": "scratch Docker build with current complete .dockerignore and COPY . /",
+    "rootTargetExcluded": true,
+    "included": [
+      "llmgw-core/target/classes/Old.class",
+      "llmgw-provider/llmgw-provider-http-jdk/target/classes/Old.class"
+    ]
+  },
+  "quota_sql": {
+    "sqliteVersion": "3.54.1",
+    "storage": "in-memory",
+    "scope": "one key and one project; settled rows; original two SUM statements and indexes",
+    "iterations": 7,
+    "notGatewayThroughput": true,
+    "samples": [
+      {
+        "rows": 1000,
+        "medianMs": 0.793,
+        "minMs": 0.759,
+        "maxMs": 1.014
+      },
+      {
+        "rows": 100000,
+        "medianMs": 45.579,
+        "minMs": 44.634,
+        "maxMs": 49.505
+      },
+      {
+        "rows": 1000000,
+        "medianMs": 612.486,
+        "minMs": 481.293,
+        "maxMs": 640.006
+      }
+    ]
+  }
+}

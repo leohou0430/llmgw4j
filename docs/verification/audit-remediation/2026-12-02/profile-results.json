@@ -1,0 +1,57 @@
+[
+  {
+    "profile": "default-verified",
+    "tests": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sha256": "b742a148579d926f47baa20ee46996ffe14c423cec6790295bd64bc1607f81c3",
+    "source_unchanged": true
+  },
+  {
+    "profile": "redis-verified",
+    "tests": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sha256": "0a0b1354392cc0d9d821d6939fe01e45d5392459e9c0b673965b3130fbddd9ca",
+    "source_unchanged": true
+  },
+  {
+    "profile": "jtokkit-verified",
+    "tests": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sha256": "68ed0fa9f22c39b2fcbfcf5d232dbc3a462dbd989aab5cf70d46c03801d9adcc",
+    "source_unchanged": true
+  },
+  {
+    "profile": "otel-verified",
+    "tests": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sha256": "6485a22c73876abd53058f3145f92f9dcc1c945917cf7e8fe39fe1245556cc57",
+    "source_unchanged": true
+  },
+  {
+    "profile": "combined-verified",
+    "tests": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sha256": "d93492a077af54126ae254e00086e6edec0d1348f3ec00c4ad918ae95c7f7e68",
+    "source_unchanged": true
+  }
+]

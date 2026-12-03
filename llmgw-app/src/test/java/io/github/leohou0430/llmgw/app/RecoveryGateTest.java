@@ -25,6 +25,12 @@ class RecoveryGateTest {
 	}
 
 	@Test
+	void startupMaintenancePropertyClosesOnlyConfiguredInstances() {
+		assertTrue(new RecoveryGate(true).isMaintenance());
+		assertFalse(new RecoveryGate(false).isMaintenance());
+	}
+
+	@Test
 	void reClosingAfterOpenGoesThroughTheRestoreFlowAgain() {
 		var gate = new RecoveryGate();
 		gate.close("restore 1");

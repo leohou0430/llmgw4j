@@ -18,6 +18,8 @@
 
   <properties><llmgw.foundation.enforcer.skip>false</llmgw.foundation.enforcer.skip></properties>
   <dependencies>
+    <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-approval-api</artifactId></dependency>
+    <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-approval-sqlite</artifactId><scope>test</scope></dependency>
     <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-mcp-api</artifactId></dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

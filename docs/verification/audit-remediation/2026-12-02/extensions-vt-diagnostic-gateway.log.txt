@@ -1,0 +1,30 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-03T01:52:32.059+08:00  INFO 24502 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Starting LlmGatewayApplication v0.5.0 using Java 25 with PID 24502 (/private/tmp/llmgw-remediation-20261201/default-verified.jar started by leo in /Users/leo/WorkBuddy/2026-11-06-01-50-12/llm-gateway)
+2026-12-03T01:52:32.063+08:00  INFO 24502 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : The following 1 profile is active: "vt"
+2026-12-03T01:52:33.967+08:00  INFO 24502 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 55923 (http)
+2026-12-03T01:52:33.990+08:00  INFO 24502 --- [llmgw] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T01:52:33.991+08:00  INFO 24502 --- [llmgw] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03T01:52:34.036+08:00  INFO 24502 --- [llmgw] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1878 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (jar:nested:/private/tmp/llmgw-remediation-20261201/default-verified.jar/!BOOT-INF/lib/sqlite-jdbc-3.53.4.0.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-03T01:52:35.256+08:00  INFO 24502 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 55924
+2026-12-03T01:52:36.361+08:00  INFO 24502 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-03T01:52:36.433+08:00  INFO 24502 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 55923 (http) with context path '/'
+2026-12-03T01:52:36.443+08:00  INFO 24502 --- [llmgw] [           main] i.g.l.llmgw.app.LlmGatewayApplication    : Started LlmGatewayApplication in 5.104 seconds (process running for 5.845)
+2026-12-03T01:52:36.815+08:00  INFO 24502 --- [llmgw] [omcat-handler-0] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T01:52:36.816+08:00  INFO 24502 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T01:52:36.818+08:00  INFO 24502 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-03T01:52:37.827+08:00  INFO 24502 --- [llmgw] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-03T01:52:39.849+08:00  INFO 24502 --- [llmgw] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete

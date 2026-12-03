@@ -1,0 +1,5 @@
+# Native MCP运行红灯
+
+2026-12-03，WebFlux native SHA7854ba6e...，smoke显式gateway.mcp.enabled=true仍404 mcp gateway disabled。前三组native契约通过后在MCP停止，不宣称完整native验收通过。
+
+当前生产桥mcpGatewayService与recordingStore使用ConditionalOnProperty，AOT按构建时默认false删除bean；MCP原生图运行时即使启用，HTTP桥ObjectProvider仍无bean。正在用构建产物与回归测试确认并修复这两个可选导出，不能通过只把native构建参数改为enabled掩盖运行时开关问题。

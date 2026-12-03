@@ -1,0 +1,7 @@
+{
+  "build": "default-final",
+  "packaged_source_unchanged_during_build": true,
+  "only_changed_file": "bin/smoke-mcp.py",
+  "interpretation": "external HTTP contract script; not a Maven packaging input; run the final script against the frozen JAR",
+  "artifact_sha256": "81671a3da9531fc7da8c135ea831f01ef971fb4201532700a9d60c78099fb005"
+}
