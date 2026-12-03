@@ -1,0 +1,28 @@
+docs/verification/release-v0.5.1/README.md
+  s_b378fc1e2ec1b7::t_d09b827260ce44 1-15
+  s_b378fc1e2ec1b7::t_8876b5596e8a4f 16-17
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/WebfluxConversionTest.java
+  s_b378fc1e2ec1b7::t_df2d942b81dbca 441-442,446
+docs/verification/release-v0.5.1/cancel-baseline.txt
+  s_b378fc1e2ec1b7::t_d09b827260ce44 1-3
+docs/verification/release-v0.5.1/cancel-probe-fixed.txt
+  s_b378fc1e2ec1b7::t_d09b827260ce44 1-3
+docs/verification/release-v0.5.1/cancel-repro.txt
+  s_b378fc1e2ec1b7::t_d09b827260ce44 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "371c6216dce6da57bade233af22ca8a50f69db13",
+  "prompts": {},
+  "sessions": {
+    "s_b378fc1e2ec1b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22d4f-3c79-7d93-872f-ac5143d19535",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    }
+  }
+}
