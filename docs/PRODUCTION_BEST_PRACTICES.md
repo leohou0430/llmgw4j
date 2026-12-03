@@ -51,7 +51,7 @@ gateway:
 
 ```sh
 java -XX:MaxGCPauseMillis=10 -Xms256m -Xmx1024m \
-  -jar llmgw-app/target/llmgw-app-0.5.0.jar \
+  -jar llmgw-app/target/llmgw-app-0.5.1.jar \
   --spring.profiles.active=webflux \
   --spring.config.additional-location=file:./application-prod.yml
 ```

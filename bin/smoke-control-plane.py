@@ -297,7 +297,7 @@ def verify(jar, engine, binary=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar', type=Path, default=Path(os.environ.get('LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.0.jar')))
+    parser.add_argument('--jar', type=Path, default=Path(os.environ.get('LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.1.jar')))
     parser.add_argument('--binary', type=Path)
     parser.add_argument('--engine', choices=['webflux', 'vt'])
     arguments = parser.parse_args()

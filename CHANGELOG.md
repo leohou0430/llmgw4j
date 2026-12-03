@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-03
+
+- 加固上游截止时间、重试退避、取消与正常流完成；统一双引擎调用生命周期。
+- SQLite V15–V17：累计 token 账本、完整归档摘要、审批执行防重；完善备份恢复与维护。
+- 录制队列与读取有界化、过期索引清理、关闭资源释放；修复 native 可选能力运行时桥。
+- 修复和验证范围见 `docs/releases/v0.5.1.md`。
+
 - 修复 MCP 网关在 WebFlux 引擎下返回 500：控制器曾绑定 Servlet 类型 `HttpServletRequest`，
   WebFlux 无法解析该参数；改为两引擎通用的 `@RequestBody`/`@RequestHeader` 绑定，关闭时两引擎
   均返回 JSON-RPC 404，超过 `mcp.max-body-bytes` 返回 413。`smoke-v13-platform.sh` 新增双引擎守卫。

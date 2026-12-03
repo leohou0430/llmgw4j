@@ -9,7 +9,7 @@ def free_port():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar',type=Path,default=Path(os.environ.get('LLMGW_TEST_JAR', 'llmgw-app/target/llmgw-app-0.5.0.jar')))
+    parser.add_argument('--jar',type=Path,default=Path(os.environ.get('LLMGW_TEST_JAR', 'llmgw-app/target/llmgw-app-0.5.1.jar')))
     args=parser.parse_args()
     jar=args.jar.resolve();redis_port=free_port();ports=[free_port(),free_port()];requests=[];processes=[];redis=None
     # Both replicas must share one root key: uploaded file payloads are encrypted
@@ -106,7 +106,7 @@ def main():
             # CRUD with a non-success response.
             assert request(ports[1],'/v1/files')[0]==200
             assert request(ports[1],'/v1/batches')[0]==200
-            # v0.5.0 contract: listings are shared via the persistent local dir,
+            # v0.5.1 contract: listings are shared via the persistent local dir,
             # and key authority is the SHARED SQLite control DB (never Redis) --
             # a runtime key created through the legacy /admin CRUD on one replica
             # authenticates on both replicas of the same host topology.

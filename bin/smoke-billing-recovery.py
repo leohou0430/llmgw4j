@@ -51,7 +51,7 @@ def main() -> int:
                         help="existing parent directory on a different storage device")
     args = parser.parse_args()
     jar = Path(os.environ.get("LLMGW_TEST_JAR")
-               or ROOT / "llmgw-app/target/llmgw-app-0.5.0.jar")
+               or ROOT / "llmgw-app/target/llmgw-app-0.5.1.jar")
     if not jar.exists():
         raise SystemExit(f"jar not found: {jar}; build llmgw-app first or set LLMGW_TEST_JAR")
 

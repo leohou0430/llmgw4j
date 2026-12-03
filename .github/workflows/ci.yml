@@ -75,11 +75,11 @@ jobs:
           bash bin/smoke-hot-reload.sh vt
       - name: Verify billing lifecycle against the default artifact
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.0.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.1.jar
         run: python3 bin/smoke-billing.py
       - name: Verify cross-device billing recovery on both engines
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.0.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.1.jar
         run: |
           python3 -m unittest discover -s bin -p 'test_control_recovery.py'
           BACKUP_DIR="/dev/shm/llmgw-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -100,10 +100,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/sdk-venv"
           "$RUNNER_TEMP/sdk-venv/bin/pip" install -r bin/requirements-sdk.txt
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
-            --jar llmgw-app/target/llmgw-app-0.5.0.jar \
+            --jar llmgw-app/target/llmgw-app-0.5.1.jar \
             --out "$RUNNER_TEMP/sdk-contracts"
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
-            --jar llmgw-app/target/llmgw-app-0.5.0.jar \
+            --jar llmgw-app/target/llmgw-app-0.5.1.jar \
             --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify optional Redis profile (including JUnit)
         run: mvn -B -Predis clean verify
