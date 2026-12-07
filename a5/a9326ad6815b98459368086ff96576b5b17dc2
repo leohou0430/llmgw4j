@@ -1,0 +1,67 @@
+.gitattributes
+  s_4e20608f0ded52::t_3777730a1bab8f 24-26
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_b94233c804d3c4 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_61d72a0277c5e7 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_b9b3b29a6abea7 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_b64cb09ff6a39b 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_a35dab33f27cb5 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_cc67909b6f4471 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_c18309031a105c 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_32751c4d3b405e 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_d5f4fdb3622eca 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_7a52e0a19badcb 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_66d3f8145bcc1c 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_65eb83d19fcc12 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_3c65f52318778b 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_01e78da11f3a2f 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_a75059ae81d2db 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_ee6d9fa50fdb67 1-24
+docs/verification/supply-chain/2026-12-07/default/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_507fade3e53f75 1-202
+docs/verification/supply-chain/2026-12-07/default/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_9d746a74c82e17 1-24
+docs/verification/supply-chain/2026-12-07/default/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_9576eb98458a17 1-24
+docs/verification/supply-chain/2026-12-07/default/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_db7498f31cace1 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_e4c1be44493b70 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_e48e337a935f5a 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_b223f12b25fcc1 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_ed468c76266d85 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5a9326ad6815b98459368086ff96576b5b17dc2",
+  "prompts": {},
+  "sessions": {
+    "s_4e20608f0ded52": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f61-58e2-74a1-80a9-ba9f4e69e5b9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    }
+  }
+}
