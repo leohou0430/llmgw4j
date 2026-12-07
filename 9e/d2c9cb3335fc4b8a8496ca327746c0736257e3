@@ -1,0 +1,1527 @@
+llmgw-persistence/llmgw-persistence-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/stack-kit/2026-12-07/evidence/smoke-stream-errors.sh.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-104
+docs/verification/supply-chain/2026-12-07/redis/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+CHANGELOG.md
+  s_4e20608f0ded52::t_daee83527ef169 9-16
+docs/verification/stack-kit/2026-12-07/evidence/default-build.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-3211
+bin/smoke-control-plane.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 300
+docs/verification/supply-chain/2026-12-07/default/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/default/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-8
+config/supply-chain/packaging-components.json
+  s_4e20608f0ded52::t_229c033c70cb03 1-28
+docs/verification/supply-chain/2026-12-07/default/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-26
+docs/verification/supply-chain/2026-12-07/native/webflux-heartbeat-deadline.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1
+docs/verification/supply-chain/2026-12-07/optional-default-invariance.json
+  s_4e20608f0ded52::t_066e3d7e981e8f 1-12
+docs/verification/supply-chain/2026-12-07/redis/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+NOTICE
+  s_4e20608f0ded52::t_49c1e9c383de0a 10-15
+docs/verification/supply-chain/2026-12-07/combined/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/supply-chain/2026-12-07/default/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-637
+docs/verification/supply-chain/2026-12-07/native/webflux-control-plane.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1
+docs/verification/supply-chain/2026-12-07/native/vt-observability.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-17
+docs/verification/supply-chain/2026-12-07/default/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+bin/smoke-redis-cluster.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-conversion/llmgw-conversion-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+llmgw-identity/llmgw-identity-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/current-capabilities.md
+  s_4e20608f0ded52::t_ac1e45b7420df6 47
+.mvn/README.md
+  s_4e20608f0ded52::t_c5166fc8ced482 1-4
+llmgw-mcp/llmgw-mcp-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+bin/smoke-observability.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 10
+docs/verification/supply-chain/2026-12-07/redis/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-8
+llmgw-conversion/llmgw-conversion-gemini/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-22
+docs/verification/supply-chain/2026-12-07/jvm/deadline-results.json
+  s_4e20608f0ded52::t_b731e583fc7e70 1-10
+llmgw-tokenizer/llmgw-tokenizer-heuristic/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+docs/verification/stack-kit/2026-12-07/evidence/smoke-multi-protocol.sh.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-80
+bin/test_supply_chain.py
+  s_4e20608f0ded52::t_52887127df1588 8,15-47
+  s_4e20608f0ded52::t_c124e3fc35f508 1-7,9-14,48-54,57-79,81-99,116-145,194-196
+  s_4e20608f0ded52::t_d35d7f10e2132a 146-163
+  s_4e20608f0ded52::t_abc11c0521c824 164-176,189-193
+  s_4e20608f0ded52::t_7077b7720a4463 100-115
+  s_4e20608f0ded52::t_c1063d839400aa 177-182
+  s_4e20608f0ded52::t_5c8b7ae98dc09b 55-56,80
+  s_4e20608f0ded52::t_7b25124a021efa 183-188
+docs/verification/supply-chain/2026-12-07/combined/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-13
+docs/verification/supply-chain/2026-12-07/redis/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-637
+docs/verification/supply-chain/2026-12-07/default/summary.json
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-4,6-26
+  s_4e20608f0ded52::t_61a1c960fad634 5
+bin/check-java-style-gate.py
+  s_4e20608f0ded52::t_824677733350cc 73
+  s_4e20608f0ded52::t_334cca8598f5ea 1-72,74-97
+docs/verification/supply-chain/2026-12-07/combined/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-4
+llmgw-billing/llmgw-billing-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-238
+docs/verification/supply-chain/2026-12-07/redis/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-294
+docs/verification/stack-kit/2026-12-07/evidence/smoke-v13-extensions.sh.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-61
+docs/verification/supply-chain/2026-12-07/default/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/native/vt-control-plane.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1
+docs/verification/supply-chain/2026-12-07/default/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-202
+bin/smoke-v13-extensions.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 8
+docs/verification/supply-chain/2026-12-07/default/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-178
+docs/verification/supply-chain/2026-12-07/combined/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/stack-kit/2026-12-07/evidence/smoke-heartbeat-deadline.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-2
+docs/verification/supply-chain/2026-12-07/default/vex.json
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-19
+docs/verification/supply-chain/2026-12-07/combined/grype-config.yaml
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1
+docs/verification/supply-chain/2026-12-07/combined/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-45
+docs/verification/supply-chain/2026-12-07/redis/notices/index.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-1694
+docs/verification/supply-chain/2026-12-07/runtime-source.json
+  s_4e20608f0ded52::t_c1ff7fd2ce3be4 1-2416
+docs/verification/supply-chain/2026-12-07/native/results.json
+  s_4e20608f0ded52::t_f908d94d260aeb 1-156
+bin/bench-paired-ab.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 27
+bin/build.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 5
+docs/verification/supply-chain/2026-12-07/default/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+.github/workflows/release.yml
+  s_4e20608f0ded52::t_7e8168a36ba3d3 45-47,72-74,76-77,114,116-117
+  s_4e20608f0ded52::t_ac1e45b7420df6 71,75,78,83,105,108,113,115,118-119,190-191,198
+  s_4e20608f0ded52::t_7cc0d0a58e71c8 79-80
+  s_4e20608f0ded52::t_c17f98d603d836 44
+docs/verification/supply-chain/2026-12-07/combined/summary.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-2,6-14,16,18-26
+  s_4e20608f0ded52::t_496a7f1b556750 3-5,15,17
+docs/verification/supply-chain/2026-12-07/redis/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/redis/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/native/webflux-sse-line-limit.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1
+docs/verification/supply-chain/2026-12-07/schema-provenance.json
+  s_4e20608f0ded52::t_4eb75a2f4bc07b 1-24
+docs/verification/supply-chain/2026-12-07/jvm/smoke-control-plane.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-2
+docs/verification/supply-chain/2026-12-07/jvm/smoke-heartbeat-deadline.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-2
+docs/verification/supply-chain/2026-12-07/native/vt-heartbeat-deadline.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1
+docs/verification/supply-chain/2026-12-07/native/vt-multi-protocol.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-41
+docs/verification/stack-kit/2026-12-07/evidence/format-idempotence.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1
+docs/verification/supply-chain/2026-12-07/redis/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-41
+bin/run-vt.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+bin/smoke-admin-auth.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 94
+llmgw-catalog/llmgw-catalog-default/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-19
+llmgw-engine/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/redis/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-9
+docs/verification/supply-chain/2026-12-07/combined/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-17
+llmgw-governance/llmgw-governance-redis/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/DEPLOYMENT.md
+  s_4e20608f0ded52::t_fb086524a9e1fc 102-103
+  s_4e20608f0ded52::t_f9c39721a458e2 136-138,145-146
+  s_4e20608f0ded52::t_ac1e45b7420df6 1,156,161-162,166
+  s_4e20608f0ded52::t_5b567ae1dea73d 81-82
+  s_4e20608f0ded52::t_31ddd2cddb9585 75-80,83
+  s_4e20608f0ded52::t_9feaa34b916080 84-92
+docs/PRODUCTION_BEST_PRACTICES.md
+  s_4e20608f0ded52::t_ac1e45b7420df6 5,54
+  s_4e20608f0ded52::t_fb086524a9e1fc 71
+  s_4e20608f0ded52::t_c6dfe7d3d68d06 11
+docs/verification/supply-chain/2026-12-07/redis/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/combined/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-34
+llmgw-control/llmgw-control-default/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-11
+docs/verification/supply-chain/2026-12-07/redis/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-19
+docs/verification/supply-chain/2026-12-07/default/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-13
+docs/verification/supply-chain/2026-12-07/combined/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-8
+docs/verification/stack-kit/2026-12-07/evidence/smoke-tenant-isolation.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-2
+docs/verification/supply-chain/2026-12-07/default/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/CONFIGURATION.md
+  s_4e20608f0ded52::t_c6dfe7d3d68d06 9
+  s_4e20608f0ded52::t_f9c39721a458e2 8,10,13,201
+  s_4e20608f0ded52::t_fb086524a9e1fc 203,571-573
+  s_4e20608f0ded52::t_ac1e45b7420df6 12,543
+docs/verification/supply-chain/2026-12-07/redis/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-11
+docs/verification/supply-chain/2026-12-07/redis/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/default/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-23
+docs/verification/supply-chain/2026-12-07/container/source-build-first-attempt.txt
+  s_4e20608f0ded52::t_4ad022cd22e119 1-170
+docs/verification/supply-chain/2026-12-07/jvm/results.json
+  s_4e20608f0ded52::t_f908d94d260aeb 1-42
+llmgw-billing/llmgw-billing-sqlite/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-recording/llmgw-recording-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-294
+docs/verification/supply-chain/2026-12-07/default/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-279
+docs/verification/stack-kit/2026-12-07/evidence/smoke-jwt-auth.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-2
+docs/verification/supply-chain/2026-12-07/combined/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-22
+docs/verification/supply-chain/2026-12-07/redis/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/supply-chain/2026-12-07/default/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-23
+docs/verification/supply-chain/2026-12-07/redis/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/supply-chain/2026-12-07/combined/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/redis/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-22
+docs/verification/supply-chain/2026-12-07/container/source-build-retry.txt
+  s_4e20608f0ded52::t_4ad022cd22e119 1-378
+llmgw-conversion/llmgw-conversion-chat/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+llmgw-conversion/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/combined/vex.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-19
+docs/verification/supply-chain/2026-12-07/default/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/combined/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/combined/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/stack-kit/2026-12-07/evidence/style-probes.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-5
+docs/verification/stack-kit/2026-12-07/evidence/redis-build.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-3211
+llmgw-identity/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+bin/run-webflux.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/default/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/tools.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-14
+docs/verification/supply-chain/2026-12-07/native/vt-stream-errors.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-54
+llmgw-persistence/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/redis/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-11
+docs/verification/supply-chain/2026-12-07/redis/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-279
+docs/verification/supply-chain/2026-12-07/redis/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-45
+docs/verification/supply-chain/2026-12-07/combined/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-8
+docs/verification/supply-chain/2026-12-07/combined/notices/0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/stack-kit/2026-12-07/evidence/smoke-admin-auth.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-6
+docs/verification/supply-chain/2026-12-07/default/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/redis/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/default/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/supply-chain/2026-12-07/default/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-4
+docs/verification/supply-chain/2026-12-07/jvm/deadline-sse-line-limit.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-2
+docs/verification/supply-chain/2026-12-07/native/webflux-multi-protocol.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-41
+docs/verification/supply-chain/2026-12-07/native/vt-mcp.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1
+docs/verification/supply-chain/2026-12-07/redis/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/default/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-201
+docs/verification/supply-chain/2026-12-07/default/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+bin/smoke-conversion-sdk.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 20,184
+docs/verification/supply-chain/2026-12-07/combined/grype-install.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-7
+docs/verification/supply-chain/2026-12-07/default/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/implementation.json
+  s_4e20608f0ded52::t_cbc4e08b7681f4 1-4,6-48
+  s_4e20608f0ded52::t_5d2b45c0f10b53 5
+docs/verification/supply-chain/2026-12-07/combined/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+bin/smoke-jwt-auth.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 189
+bin/test_module_layout.py
+  s_4e20608f0ded52::t_b9678fe530776e 52-53,64-78
+  s_4e20608f0ded52::t_78551385dd752c 1-19,40-51,54-63,79-82
+  s_4e20608f0ded52::t_83f8fd69f3a9fc 20-39
+docs/verification/supply-chain/2026-12-07/default/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-8
+docs/verification/supply-chain/2026-12-07/yaml-contracts.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+bin/smoke-sse-line-limit.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 163
+docs/verification/supply-chain/2026-12-07/default/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/redis/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-8
+docs/verification/supply-chain/2026-12-07/schema-validation.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5,7-8,10-11,13-14,16-17,19-20,22-23,25-26
+  s_4e20608f0ded52::t_08ff881fb7b67b 6,9,12,15,18,21,24
+docs/verification/supply-chain/2026-12-07/jvm/smoke-v13-hardening.sh.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-57
+llmgw-control/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-idempotency/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-7
+docs/verification/supply-chain/2026-12-07/default/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-23
+bin/check-module-layout.sh
+  s_4e20608f0ded52::t_c17f98d603d836 15,44,46-48
+  s_4e20608f0ded52::t_cbc171b3da9215 35-41,45,49
+  s_4e20608f0ded52::t_0916c710b33c3e 50
+docs/verification/stack-kit/2026-12-07/evidence/smoke-billing.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-26
+docs/verification/supply-chain/2026-12-07/default/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-9
+docs/verification/supply-chain/2026-12-07/default/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-15
+docs/verification/supply-chain/2026-12-07/default/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-37
+bin/smoke-redis-recovery.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 12,109
+docs/verification/supply-chain/2026-12-07/module-layout.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-15
+llmgw-provider/llmgw-provider-anthropic/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/native/webflux-gemini.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-11
+docs/verification/supply-chain/2026-12-07/redis/summary.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-2,4,6-14,16,18-26
+  s_4e20608f0ded52::t_7c93ce0f9c70ee 3,5,15,17
+docs/verification/supply-chain/2026-12-07/combined/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/combined/runtime.cdx.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-3,5-6,8-95,97-153,155-1270,1272-1322,1324-1374,1376-1426,1428-1597,1599-1874,1876-1926,1928-2226,2228-2278,2280-2330,2332-2382,2384-2434,2436-2486,2488-2586,2588-2638,2640-2690,2692-2742,2744-2794,2796-2846,2848-2898,2900-2950,2952-3002,3004-3054,3056-3106,3108-3158,3160-3210,3212-3262,3264-3314,3316-3366,3368-3418,3420-3470,3472-3522,3524-3574,3576-3626,3628-3678,3680-3730,3732-3782,3784-7689,7691-7832,7834-7835,7837-7841,7843-7852,7854-7866,7868-8026,8028-8262,8264-8265,8267-8271,8273-8286,8288-8296,8298-8306,8308-8309,8311-8315,8317-8330,8332-8340,8342-8350,8352-8353,8355-8359,8361-8374,8376-8384,8386-8438,8440-8441,8443-8447,8449-8462,8464-8472,8474-8482,8484-8485,8487-8491,8493-8506,8508-8516,8518-8526,8528-8529,8531-8535,8537-8550,8552-8560,8562-8570,8572-8573,8575-8579,8581-8594,8596-8604,8606-8614,8616-8617,8619-8623,8625-8638,8640-8648,8650-8658,8660-8661,8663-8667,8669-8682,8684-8692,8694-8702,8704-8705,8707-8711,8713-8726,8728-8736,8738-8746,8748-8749,8751-8755,8757-8770,8772-8780,8782-8790,8792-8793,8795-8799,8801-8814,8816-8824,8826-8834,8836-8837,8839-8843,8845-8858,8860-8868,8870-8878,8880-8881,8883-8887,8889-8902,8904-8906,8908-8910,8912-8916,8918-8926,8928-8929,8931-8935,8937-8950,8952-8954,8956-8958,8960-8964,8966-9016
+  s_4e20608f0ded52::t_197d4412e54487 4,7,96,154,1271,1323,1375,1427,1598,1875,1927,2227,2279,2331,2383,2435,2487,2587,2639,2691,2743,2795,2847,2899,2951,3003,3055,3107,3159,3211,3263,3315,3367,3419,3471,3523,3575,3627,3679,3731,3783,7690,7833,7836,7842,7853,7867,8027,8263,8266,8272,8287,8297,8307,8310,8316,8331,8341,8351,8354,8360,8375,8385,8439,8442,8448,8463,8473,8483,8486,8492,8507,8517,8527,8530,8536,8551,8561,8571,8574,8580,8595,8605,8615,8618,8624,8639,8649,8659,8662,8668,8683,8693,8703,8706,8712,8727,8737,8747,8750,8756,8771,8781,8791,8794,8800,8815,8825,8835,8838,8844,8859,8869,8879,8882,8888,8903,8907,8911,8917,8927,8930,8936,8951,8955,8959,8965
+docs/verification/supply-chain/2026-12-07/native/webflux-observability.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-17
+llmgw-approval/llmgw-approval-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/stack-kit/2026-12-07/evidence/root-image-negative.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-21
+docs/verification/supply-chain/2026-12-07/combined/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-201
+docs/verification/supply-chain/2026-12-07/jvm/artifact.json
+  s_4e20608f0ded52::t_f908d94d260aeb 1-5
+docs/verification/supply-chain/2026-12-07/native/vt-retry-deadline.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-6
+docs/verification/supply-chain/2026-12-07/native/webflux-jwt-auth.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1
+llmgw-idempotency/llmgw-idempotency-sqlite/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-provider/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/default/notices/index.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-1682
+llmgw-governance/llmgw-governance-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+README.md
+  s_4e20608f0ded52::t_ac1e45b7420df6 21,286,465
+docs/verification/supply-chain/2026-12-07/old-runtime-grype-exit.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1
+docs/openapi.yaml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/redis/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-177
+docs/verification/stack-kit/2026-12-07/manifest.json
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-250
+docs/verification/supply-chain/2026-12-07/native-boundaries.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1
+docs/verification/supply-chain/2026-12-07/redis/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/redis/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-17
+docs/verification/supply-chain/2026-12-07/redis/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-15
+docs/verification/supply-chain/2026-12-07/combined/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-238
+config/checkstyle/checkstyle.xml
+  s_4e20608f0ded52::t_431548b0b3348f 1-23
+docs/verification/supply-chain/2026-12-07/redis/runtime.cdx.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-3,5-6,8-95,97-153,155-1366,1368-1418,1420-1470,1472-1522,1524-1693,1695-1970,1972-2022,2024-2322,2324-2374,2376-2426,2428-2478,2480-2530,2532-2582,2584-2682,2684-2734,2736-2786,2788-2838,2840-2890,2892-2942,2944-2994,2996-3046,3048-3098,3100-3150,3152-3202,3204-3254,3256-3306,3308-3358,3360-3410,3412-3462,3464-3514,3516-3566,3568-3618,3620-3670,3672-3722,3724-3774,3776-3826,3828-3878,3880-7785,7787-7928,7930-7931,7933-7937,7939-7948,7950-7962,7964-8128
+  s_4e20608f0ded52::t_d97539445d2ba2 4,7,96,154,1367,1419,1471,1523,1694,1971,2023,2323,2375,2427,2479,2531,2583,2683,2735,2787,2839,2891,2943,2995,3047,3099,3151,3203,3255,3307,3359,3411,3463,3515,3567,3619,3671,3723,3775,3827,3879,7786,7929,7932,7938,7949,7963
+docs/verification/supply-chain/2026-12-07/combined/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-28
+docs/verification/supply-chain/2026-12-07/default/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/supply-chain/2026-12-07/default/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-45
+bin/smoke-v13-provider.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+bin/smoke-hot-reload.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-conversion/llmgw-conversion-module/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/combined/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/supply-chain/2026-12-07/native/webflux-retry-deadline.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/releases/v0.5.2.md
+  s_4e20608f0ded52::t_daee83527ef169 1-27
+llmgw-recording/llmgw-recording-local/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-11
+docs/verification/supply-chain/2026-12-07/redis/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-4
+bin/smoke-mcp.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 261
+bin/smoke-billing-recovery.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 54
+docs/verification/supply-chain/2026-12-07/combined/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/notice-regression-green.txt
+  s_4e20608f0ded52::t_cbc4e08b7681f4 1-5
+config/supply-chain/tomcat-cluster.vex.json
+  s_4e20608f0ded52::t_b48fa02cd29be8 1-19
+docs/verification/supply-chain/2026-12-07/default/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-34
+docs/verification/supply-chain/2026-12-07/redis/notices/47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-209
+.github/workflows/ci.yml
+  s_4e20608f0ded52::t_c17f98d603d836 62
+  s_4e20608f0ded52::t_ac1e45b7420df6 73,100,104,125,128,135,143
+  s_4e20608f0ded52::t_650a7fb6420076 18-27
+  s_4e20608f0ded52::t_7e8168a36ba3d3 63-65,70-72,74-75,132-134,136-137,140-142,144-151
+  s_4e20608f0ded52::t_334cca8598f5ea 76-77
+docs/verification/supply-chain/2026-12-07/redis/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-7
+llmgw-tokenizer/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+docs/verification/supply-chain/2026-12-07/default/resolved.cdx.json
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-11021
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/TransportCapacityTest.java
+  s_4e20608f0ded52::t_b9678fe530776e 239
+  s_4e20608f0ded52::t_ca07a585c4457e 240
+docs/verification/supply-chain/2026-12-07/default/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-21
+docs/verification/supply-chain/2026-12-07/combined/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/default/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-31
+docs/verification/supply-chain/2026-12-07/redis/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-37
+docs/verification/supply-chain/2026-12-07/combined/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+llmgw-mcp/llmgw-mcp-default/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/redis/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/default/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/redis/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-13
+docs/verification/supply-chain/2026-12-07/combined/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-864
+docs/verification/supply-chain/2026-12-07/combined/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/supply-chain/2026-12-07/combined/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/supply-chain/2026-12-07/combined/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/README.md
+  s_4e20608f0ded52::t_1bcb0c646b1248 16-19,21-22
+  s_4e20608f0ded52::t_f908d94d260aeb 72-78
+  s_4e20608f0ded52::t_d846949db85b68 38,64-65,67-71,79,89-90
+  s_4e20608f0ded52::t_a4be6efaf20b89 1-15,23-36,39-63,66,80-88,91
+  s_4e20608f0ded52::t_086e7e66476a0f 20,37
+llmgw-idempotency/llmgw-idempotency-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-202
+docs/verification/supply-chain/2026-12-07/default/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-17
+docs/verification/supply-chain/2026-12-07/redis/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/redis/grype-config.yaml
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1
+llmgw-recording/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-28
+llmgw-tokenizer/llmgw-tokenizer-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+docs/verification/supply-chain/2026-12-07/jvm/smoke-admin-auth.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-6
+docs/verification/supply-chain/2026-12-07/combined/notices/index.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-1730
+docs/verification/supply-chain/2026-12-07/jvm/smoke-multi-protocol.sh.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-80
+docs/verification/supply-chain/2026-12-07/default/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+llmgw-engine/llmgw-engine-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+bin/smoke-v13-platform.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 8
+docs/verification/supply-chain/2026-12-07/combined/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+CONTRIBUTING.md
+  s_4e20608f0ded52::t_0d6f327a22d506 140-146
+  s_4e20608f0ded52::t_ac1e45b7420df6 29,93-94,183
+  s_4e20608f0ded52::t_49c1e9c383de0a 174-182,184-208
+  s_4e20608f0ded52::t_9feaa34b916080 83
+docs/verification/supply-chain/2026-12-07/native/vt-gemini.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-11
+docs/verification/supply-chain/2026-12-07/manifest.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1,26-27,33-808,811-1143,1146-1148,1151-1153,1156-1158,1161-1163,1539-1553,1556-1868,1871-1878,1880-1883,1885-1890,1896-1897,1998,2001-2005,2136-2140,2146-2147,2153-2163,2166-2178,2181-2503,2506-2508,2511-2513,2516-2518,2521-2525,2531-2532,2538,2546-2562
+  s_4e20608f0ded52::t_f908d94d260aeb 2-11,13-25,28,31-32,1144-1145,1164-1538,1554-1555,1869-1870,1879,1884,1891-1893,1895,1898-1997,2006-2135,2141-2145,2148-2152,2504-2505,2526-2530,2533-2537,2540-2545
+  s_4e20608f0ded52::t_d119b83552b02e 12,29-30,809-810,1149-1150,1154-1155,1159-1160,1894,1999-2000,2164-2165,2179-2180,2509-2510,2514-2515,2519-2520,2539
+docs/verification/supply-chain/2026-12-07/selected-artifacts.json
+  s_4e20608f0ded52::t_f908d94d260aeb 1-17
+llmgw-conversion/llmgw-conversion-openai-chat/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/redis/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-864
+docs/verification/supply-chain/2026-12-07/python-tests.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-7,9,11-12
+  s_4e20608f0ded52::t_22b7350c617f15 8,10,13
+docs/verification/supply-chain/2026-12-07/redis/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-28
+llmgw-governance/llmgw-governance-default/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/notice-regression-red.txt
+  s_4e20608f0ded52::t_cbc4e08b7681f4 1-27
+docs/verification/supply-chain/2026-12-07/default/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/redis/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-178
+docs/verification/supply-chain/2026-12-07/default/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-26
+docs/verification/supply-chain/2026-12-07/combined/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-31
+docs/verification/supply-chain/2026-12-07/combined/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+pom.xml
+  s_4e20608f0ded52::t_431548b0b3348f 105-106,214-241
+  s_4e20608f0ded52::t_ac1e45b7420df6 16
+  s_4e20608f0ded52::t_71a77df2c9f2b9 107-111,293-305
+  s_4e20608f0ded52::t_a596c14bc29621 95-98,121
+docs/verification/supply-chain/2026-12-07/redis/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/default/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-201
+docs/verification/supply-chain/2026-12-07/native/webflux-mcp.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1
+llmgw-catalog/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-app/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/USER_GUIDE.md
+  s_4e20608f0ded52::t_ac1e45b7420df6 13,36,105
+llmgw-approval/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/stack-kit/2026-12-07/evidence/redis-service.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-11
+docs/verification/supply-chain/2026-12-07/native/vt-jwt-auth.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1
+docs/verification/supply-chain/2026-12-07/combined/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/native/webflux-build.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-2523
+bin/smoke-retry-deadline.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 133
+docs/verification/stack-kit/2026-12-07/evidence/docker-build.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-374
+docs/verification/supply-chain/2026-12-07/default/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-637
+docs/verification/supply-chain/2026-12-07/combined/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-11
+docs/verification/supply-chain/2026-12-07/redis/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+bin/check-supply-chain.py
+  s_4e20608f0ded52::t_d35d7f10e2132a 105-107
+  s_4e20608f0ded52::t_c124e3fc35f508 1-3,17,42
+  s_4e20608f0ded52::t_d346b4439b7ac2 5-6,11-13,108-118,146-158,160-187,189-196,204-208,211-223,226-236
+  s_4e20608f0ded52::t_abc11c0521c824 119,144-145
+  s_4e20608f0ded52::t_04bbcac7dda452 159
+  s_4e20608f0ded52::t_93849fe35ab0f6 197-203,224-225
+  s_4e20608f0ded52::t_b48fa02cd29be8 120-130,134,136-139,141-143,209
+  s_4e20608f0ded52::t_a01a5d4e72aa28 131-133,135,140
+  s_4e20608f0ded52::t_c1063d839400aa 188,210
+  s_4e20608f0ded52::t_5c8b7ae98dc09b 4,7-10,14-16,18-41,43-104
+docs/verification/supply-chain/2026-12-07/redis/notices/0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+docs/verification/supply-chain/2026-12-07/invalid-db-control.json
+  s_4e20608f0ded52::t_ab134142c22d63 1-6
+docs/verification/supply-chain/2026-12-07/jvm/smoke-stream-errors.sh.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-104
+docs/verification/supply-chain/2026-12-07/combined/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-37
+llmgw-persistence/llmgw-persistence-sqlite/src/test/java/io/github/leohou0430/llmgw/persistence/sqlite/TransactionIsolationTest.java
+  s_4e20608f0ded52::t_cccd862485e648 87
+  s_4e20608f0ded52::t_9d3988e74ea4c0 88
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPlaneController.java
+  s_4e20608f0ded52::t_cccd862485e648 97,100
+docs/verification/supply-chain/2026-12-07/default/runtime.cdx.json
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-3,5-7791
+  s_4e20608f0ded52::t_0b02390626532b 4
+docs/verification/supply-chain/2026-12-07/combined/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/native/vt-build.txt
+  s_4e20608f0ded52::t_eaa8393149c6cd 1-2577
+docs/verification/supply-chain/2026-12-07/redis/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/default/grype-install.json
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-7
+docs/verification/supply-chain/2026-12-07/combined/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-41
+docs/verification/supply-chain/2026-12-07/default/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-22
+docs/verification/supply-chain/2026-12-07/default/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-22
+docs/verification/supply-chain/2026-12-07/jvm-builds.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-18,21-31,33-39,41-51,53-59,61-62
+  s_4e20608f0ded52::t_3d57baffc65eca 19-20,32,40,52,60
+SECURITY.md
+  s_4e20608f0ded52::t_49c1e9c383de0a 16-21
+docs/verification/supply-chain/2026-12-07/redis/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/redis/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+bin/install-grype.py
+  s_4e20608f0ded52::t_52887127df1588 1-3,12,16
+  s_4e20608f0ded52::t_e2c51dd4bb490d 4-11,13-15,17-56
+docs/verification/supply-chain/2026-12-07/native/vt-sse-line-limit.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1
+bin/bench-matrix.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 5
+bin/smoke-billing.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 303
+llmgw-catalog/llmgw-catalog-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/SpoolManager.java
+  s_4e20608f0ded52::t_cccd862485e648 156,163
+  s_4e20608f0ded52::t_5cbce5e214a1eb 157
+  s_4e20608f0ded52::t_09da3e45986c01 164
+docs/verification/supply-chain/2026-12-07/default/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-41
+llmgw-conversion/llmgw-conversion-responses/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+llmgw-engine/llmgw-engine-vt/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+bin/smoke-heartbeat-deadline.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 132
+docs/verification/supply-chain/2026-12-07/default/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-7
+docs/verification/supply-chain/2026-12-07/redis/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-31
+bin/smoke-tenant-isolation.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 18
+llmgw-provider/llmgw-provider-http-jdk/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+llmgw-mcp/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/resolved.cdx.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6,8-9923,9925-9926,9928-9932,9934-9936,9938-9940,9942-9944,9946-9948,9950-9952,9954-9956,9958-9960,9962-9971,9973-10481,10483-10484,10486-10490,10492-10494,10496-10498,10500-10502,10504-10506,10508-10510,10512-10514,10516-10518,10520-10533,10535-10543,10545-10546,10548-10552,10554-10556,10558-10560,10562-10564,10566-10568,10570-10572,10574-10576,10578-10580,10582-10595,10597-10605,10607-10608,10610-10614,10616-10618,10620-10622,10624-10626,10628-10630,10632-10634,10636-10638,10640-10642,10644-10657,10659-10729,10731-10732,10734-10738,10740-10742,10744-10746,10748-10750,10752-10754,10756-10758,10760-10762,10764-10766,10768-10781,10783-10791,10793-10794,10796-10800,10802-10804,10806-10808,10810-10812,10814-10816,10818-10820,10822-10824,10826-10828,10830-10843,10845-10853,10855-10856,10858-10862,10864-10866,10868-10870,10872-10874,10876-10878,10880-10882,10884-10886,10888-10890,10892-10905,10907-10915,10917-10918,10920-10924,10926-10928,10930-10932,10934-10936,10938-10940,10942-10944,10946-10948,10950-10952,10954-10967,10969-10977,10979-10980,10982-10986,10988-10990,10992-10994,10996-10998,11000-11002,11004-11006,11008-11010,11012-11014,11016-11029,11031-11039,11041-11042,11044-11048,11050-11052,11054-11056,11058-11060,11062-11064,11066-11068,11070-11072,11074-11076,11078-11091,11093-11101,11103-11104,11106-11110,11112-11114,11116-11118,11120-11122,11124-11126,11128-11130,11132-11134,11136-11138,11140-11153,11155-11163,11165-11166,11168-11172,11174-11176,11178-11180,11182-11184,11186-11188,11190-11192,11194-11196,11198-11200,11202-11215,11217-11225,11227-11228,11230-11234,11236-11238,11240-11242,11244-11246,11248-11250,11252-11254,11256-11258,11260-11262,11264-11277,11279-11287,11289-11290,11292-11296,11298-11300,11302-11304,11306-11308,11310-11312,11314-11316,11318-11320,11322-11324,11326-11339,11341-11349,11351-11352,11354-11358,11360-11362,11364-11366,11368-11370,11372-11374,11376-11378,11380-11382,11384-11386,11388-11401,11403-11405,11407-11409,11411-11415,11417-11418,11420-11424,11426-11428,11430-11432,11434-11436,11438-11440,11442-11444,11446-11448,11450-11452,11454-11467,11469-11471,11473-11475,11477-11704,11706-12657,12659-12667,12669-12700,12702,12707-12728,12730-12734,12736-12740,12742-12748,12750-12754,12756,12759-12761,12763,12769-12771,12773,12776-12778,12780-12785,12787-12791,12793-12801,12803-12807,12809-12813,12815,12819-12821,12823,12826-12829
+  s_4e20608f0ded52::t_860efdbe81d953 7,9924,9927,9933,9937,9941,9945,9949,9953,9957,9961,9972,10482,10485,10491,10495,10499,10503,10507,10511,10515,10519,10534,10544,10547,10553,10557,10561,10565,10569,10573,10577,10581,10596,10606,10609,10615,10619,10623,10627,10631,10635,10639,10643,10658,10730,10733,10739,10743,10747,10751,10755,10759,10763,10767,10782,10792,10795,10801,10805,10809,10813,10817,10821,10825,10829,10844,10854,10857,10863,10867,10871,10875,10879,10883,10887,10891,10906,10916,10919,10925,10929,10933,10937,10941,10945,10949,10953,10968,10978,10981,10987,10991,10995,10999,11003,11007,11011,11015,11030,11040,11043,11049,11053,11057,11061,11065,11069,11073,11077,11092,11102,11105,11111,11115,11119,11123,11127,11131,11135,11139,11154,11164,11167,11173,11177,11181,11185,11189,11193,11197,11201,11216,11226,11229,11235,11239,11243,11247,11251,11255,11259,11263,11278,11288,11291,11297,11301,11305,11309,11313,11317,11321,11325,11340,11350,11353,11359,11363,11367,11371,11375,11379,11383,11387,11402,11406,11410,11416,11419,11425,11429,11433,11437,11441,11445,11449,11453,11468,11472,11476,11705,12658,12668,12701,12703-12706,12729,12735,12741,12749,12755,12757-12758,12762,12764-12768,12772,12774-12775,12779,12786,12792,12802,12808,12814,12816-12818,12822,12824-12825
+docs/verification/supply-chain/2026-12-07/combined/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+llmgw-identity/llmgw-identity-default/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-178
+bin/smoke-stream-errors.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 7
+llmgw-provider/llmgw-provider-openai-sdk/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+README.en.md
+  s_4e20608f0ded52::t_ac1e45b7420df6 18
+llmgw-tokenizer/llmgw-tokenizer-jtokkit/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-engine/llmgw-engine-webflux/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/grype-config.yaml
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1
+docs/verification/supply-chain/2026-12-07/combined/notices/0e60b530e2150c6b3fdd0c308d9ee57ecfb9a45bf03246d40dc0af6671bc733d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-45
+docs/verification/supply-chain/2026-12-07/default/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-11
+docs/verification/supply-chain/2026-12-07/jvm/smoke-billing.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-26
+docs/verification/supply-chain/2026-12-07/jvm/smoke-tenant-isolation.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-2
+docs/verification/supply-chain/2026-12-07/redis/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/combined/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/stack-kit/2026-12-07/evidence/smoke-control-plane.py.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-2
+docs/verification/supply-chain/2026-12-07/default/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-42
+docs/verification/supply-chain/2026-12-07/default/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/combined/notices/457335e37146e1ac67057e2c1429a9f11fe2ab68fef145d3829373998fcc1997.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-45
+docs/verification/supply-chain/2026-12-07/combined/notices/47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-209
+llmgw-provider/llmgw-provider-gemini/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+llmgw-control/llmgw-control-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/jvm/deadline-retry-deadline.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-12
+llmgw-provider/llmgw-provider-openai/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/default/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-5
+docs/verification/supply-chain/2026-12-07/default/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_bd50da9fdfc6f4 1-21
+docs/verification/supply-chain/2026-12-07/before-fix.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-61
+docs/verification/supply-chain/2026-12-07/combined/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-9
+docs/verification/supply-chain/2026-12-07/combined/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/redis/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-22
+docs/verification/supply-chain/2026-12-07/redis/resolved.cdx.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6,8-10055,10057-10058,10060-10064,10066-10068,10070-10072,10074-10076,10078-10080,10082-10084,10086-10088,10090-10092,10094-10103,10105-11445,11447-11455,11457-11472
+  s_4e20608f0ded52::t_f2a2211f5a9651 7,10056,10059,10065,10069,10073,10077,10081,10085,10089,10093,10104,11446,11456
+bin/smoke-v13-hardening.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-billing/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/combined/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-21
+docs/verification/supply-chain/2026-12-07/native/vt-billing.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-14
+bin/smoke-container.py
+  s_4e20608f0ded52::t_8da481361e0342 61-74,90
+  s_4e20608f0ded52::t_7ea91f464bc33c 1-18,21-27,29-60,75-89,91-107
+  s_4e20608f0ded52::t_5b567ae1dea73d 28
+  s_4e20608f0ded52::t_020a448a036187 19-20
+docs/verification/stack-kit/2026-12-07/evidence/combined-build.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-3211
+docs/verification/supply-chain/2026-12-07/combined/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-279
+docs/verification/supply-chain/2026-12-07/combined/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-23
+docs/verification/supply-chain/2026-12-07/combined/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-26
+docs/verification/supply-chain/2026-12-07/default/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-238
+docs/verification/supply-chain/2026-12-07/jvm/smoke-v13-extensions.sh.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-61
+docs/verification/stack-kit/2026-12-07/evidence/static-checks.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-44
+bin/smoke-gemini.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 203
+docs/verification/supply-chain/2026-12-07/redis/vex.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-19
+docs/verification/supply-chain/2026-12-07/redis/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-201
+docs/verification/stack-kit/2026-12-07/evidence/smoke-v13-hardening.sh.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-57
+docs/verification/supply-chain/2026-12-07/default/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-177
+docs/verification/supply-chain/2026-12-07/combined/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-177
+docs/verification/supply-chain/2026-12-07/native/platform.json
+  s_4e20608f0ded52::t_eaa8393149c6cd 6-7
+  s_4e20608f0ded52::t_b731e583fc7e70 1-5,8
+docs/verification/supply-chain/2026-12-07/container/application-artifact.json
+  s_4e20608f0ded52::t_eaa8393149c6cd 1-7
+docs/verification/supply-chain/2026-12-07/default/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-6
+docs/verification/stack-kit/2026-12-07/evidence/container.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-6
+docs/verification/supply-chain/2026-12-07/native/webflux-stream-errors.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-54
+docs/verification/stack-kit/2026-12-07/evidence/noexec-negative.txt
+  s_4e20608f0ded52::t_2ce67a2286ae84 1-364
+docs/verification/supply-chain/2026-12-07/jvm/smoke-jwt-auth.py.txt
+  s_4e20608f0ded52::t_f908d94d260aeb 1-2
+docs/verification/supply-chain/2026-12-07/redis/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+bin/smoke-multi-protocol.sh
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/redis/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-201
+docs/verification/supply-chain/2026-12-07/combined/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-24
+docs/verification/supply-chain/2026-12-07/native/webflux-billing.txt
+  s_4e20608f0ded52::t_b731e583fc7e70 1-14
+docs/verification/supply-chain/2026-12-07/container/runtime.txt
+  s_4e20608f0ded52::t_4ad022cd22e119 1-6
+docs/verification/supply-chain/2026-12-07/redis/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-5
+bin/stress-files-container.py
+  s_4e20608f0ded52::t_ac1e45b7420df6 162
+Dockerfile
+  s_4e20608f0ded52::t_ac1e45b7420df6 16
+  s_4e20608f0ded52::t_c5166fc8ced482 12-15,20
+llmgw-approval/llmgw-approval-sqlite/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-conversion/llmgw-conversion-deepseek/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+docs/verification/supply-chain/2026-12-07/container/runtime.json
+  s_4e20608f0ded52::t_4ad022cd22e119 1-7
+docs/verification/supply-chain/2026-12-07/combined/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-201
+llmgw-conversion/llmgw-conversion-messages/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 3
+llmgw-governance/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-persistence/llmgw-persistence-sqlite/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+llmgw-provider/llmgw-provider-api/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 4
+docs/verification/supply-chain/2026-12-07/combined/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-15
+docs/verification/supply-chain/2026-12-07/redis/grype-install.json
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-7
+docs/verification/supply-chain/2026-12-07/combined/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-202
+docs/verification/supply-chain/2026-12-07/default/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-294
+docs/verification/supply-chain/2026-12-07/default/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-864
+docs/verification/supply-chain/2026-12-07/default/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-19
+docs/verification/supply-chain/2026-12-07/redis/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_ed33f98ceccdfe 1-34
+llmgw-core/pom.xml
+  s_4e20608f0ded52::t_ac1e45b7420df6 9
+docs/verification/supply-chain/2026-12-07/before-optional/combined/grype-config.yaml
+  s_4e20608f0ded52::t_263f14ceff3d83 1
+docs/verification/supply-chain/2026-12-07/before-optional/combined/grype-install.json
+  s_4e20608f0ded52::t_882439ad1a69fd 1-7
+docs/verification/supply-chain/2026-12-07/before-optional/combined/grype.json
+  s_4e20608f0ded52::t_469fd748cf1d17 1
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_2dfee008ea9942 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_43ef8f3c9b9859 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_e4367be8c0a6fb 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_109a8a6b9029c3 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28.txt
+  s_4e20608f0ded52::t_b4f0d5584ed8aa 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/0e60b530e2150c6b3fdd0c308d9ee57ecfb9a45bf03246d40dc0af6671bc733d.txt
+  s_4e20608f0ded52::t_e4284c1c37b850 1-45
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_940f2e173cd618 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_f52c240b3a21ab 1-279
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_5dd292d9222d39 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_dff4bae3f3b37b 1-9
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_28404f7cb10992 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_757b4d477670d0 1-294
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_3588b31d789590 1-31
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_aaec9bfe2f5e6d 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_f7a3d315fa7de9 1-13
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_b8b8ca0a27e262 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_9eec7b3c4943af 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_572b6df7f58812 1-28
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_30d29f7601139a 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_a43f847248a4e8 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_443e1327fdcd76 1-177
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/457335e37146e1ac67057e2c1429a9f11fe2ab68fef145d3829373998fcc1997.txt
+  s_4e20608f0ded52::t_ee89e61a0eb8ee 1-45
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080.txt
+  s_4e20608f0ded52::t_a521d63e48b93e 1-209
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_63cd50470cc491 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_85695e36f989c5 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_36f9ae36986ca2 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_47b10060dac97a 1-201
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_2d5b0e9f4e014e 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_e9a1c3d3175bd4 1-8
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_ec789101aa4c7e 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_b18563fab8ffed 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_649f7dbf3a24bb 1-637
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_40bc68f9dbe41e 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_639ca157d3751a 1-17
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_6af907a98d63e2 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_18e7acb77f0b56 1-19
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_872d00569d3ebb 1-7
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_7a13a1f6c34235 1-238
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_4a714ef2f4c06d 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_b0b96c2832a9ac 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_58c5b60d8e44f7 1-864
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_387a227ec3a41c 1-34
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_65c3cc71ef3f1a 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_5db02945fc78e6 1-11
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_94cc84f2e4d78d 1-37
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_57ebbfe9569e78 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_2444cc8e97ce74 1-22
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_502bdaa102c2be 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_9b7f33b1cdbd51 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_b95ae20e338f6b 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_c76d71ffa0e78c 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_e1b2f83113e934 1-41
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_9f950fe4283f6c 1-8
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_13b653833b3a72 1-15
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_045f8c1d238dbc 1-201
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_aa660b64515c7e 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_62ba8c3027efc2 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_3c7d3355a21319 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_2be93f2d269a2b 1-11
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_076010958ad5c8 1-45
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_a19637c7b2b139 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_ba83a8fc1add5b 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_c3267b2904523f 1-22
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_c6d09bdd2f6d4f 1-4
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_bbb9aa2f4dc64d 1-178
+docs/verification/supply-chain/2026-12-07/before-optional/combined/notices/index.json
+  s_4e20608f0ded52::t_c3b4b5d016a461 1-1730
+docs/verification/supply-chain/2026-12-07/before-optional/combined/resolved.cdx.json
+  s_4e20608f0ded52::t_391d43993cdcdd 1-12903
+docs/verification/supply-chain/2026-12-07/before-optional/combined/runtime.cdx.json
+  s_4e20608f0ded52::t_557b205bf54fdb 1-9064
+docs/verification/supply-chain/2026-12-07/before-optional/combined/summary.json
+  s_4e20608f0ded52::t_08d1c3c0fe1500 1-28
+docs/verification/supply-chain/2026-12-07/before-optional/combined/vex.json
+  s_4e20608f0ded52::t_4f348d706f9f3d 1-19
+docs/verification/supply-chain/2026-12-07/before-optional/implementation.json
+  s_4e20608f0ded52::t_18f33914cf7e8a 1-48
+docs/verification/supply-chain/2026-12-07/before-optional/jvm-builds.json
+  s_4e20608f0ded52::t_59946be58e023e 1-61
+docs/verification/supply-chain/2026-12-07/before-optional/module-layout.txt
+  s_4e20608f0ded52::t_cc4982124863ed 1-15
+docs/verification/supply-chain/2026-12-07/before-optional/native-boundaries.txt
+  s_4e20608f0ded52::t_8f9d43531672ab 1
+docs/verification/supply-chain/2026-12-07/before-optional/python-tests.txt
+  s_4e20608f0ded52::t_b002eabecf99b5 1-13
+docs/verification/supply-chain/2026-12-07/before-optional/redis/grype-config.yaml
+  s_4e20608f0ded52::t_819869c0f9adff 1
+docs/verification/supply-chain/2026-12-07/before-optional/redis/grype-install.json
+  s_4e20608f0ded52::t_a104983d68039c 1-7
+docs/verification/supply-chain/2026-12-07/before-optional/redis/grype.json
+  s_4e20608f0ded52::t_43961aa322ba74 1
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_0bce82cbbe65f3 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_13e61fec2c8a05 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_a959a673ef512c 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_045be72eef5f00 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28.txt
+  s_4e20608f0ded52::t_1572f8f477a210 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_a9c1b68968bc4a 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_434faecfd13156 1-279
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_e75a787c767f5c 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_cc626fb2d35028 1-9
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_c41bed66d21219 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_e10b02091cecd8 1-294
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_b41a8076a6a800 1-31
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_31de07ad479a27 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_3eceb949d8cdb2 1-13
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_7a7e5d4facc78b 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_5275e2f5aa0675 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_5d36997417bb10 1-28
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_3a05081a5b1527 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_9ea21789f58ba4 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_7d90fd60bae47c 1-177
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080.txt
+  s_4e20608f0ded52::t_93ea2ecdba5a58 1-209
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_930611e48e0e4f 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_2c5cc36571f0b3 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_7a34475d158173 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_1cbff82e807313 1-201
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_518b199b666903 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_cfe68121883adc 1-8
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_686cf1f587d857 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_0076ad9fe26eca 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_f5252a169841e1 1-637
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_9688e3ef760755 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_e04bf0130738db 1-17
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_f1967b1e6ff4af 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_2a2896e7a11d83 1-19
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_8fb796ea287fb9 1-7
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_1b60d6464d50c0 1-238
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_91afa805322f8b 1-24
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_8e1f8dae7d96d0 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_8b723d71edd7e4 1-864
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_36da243001290d 1-34
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_c80b397c812685 1-26
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_785c675e664cba 1-11
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_a94135b76025d2 1-37
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_8ebe71e65f6fca 1-6
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_0a0774ae43b7a7 1-22
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_c99e71c7ebfb94 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_979df4029df443 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_c80a3b549e0ca2 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_4c34b52d98cd55 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_4272f48187ae55 1-41
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_17c8cf1936c0cf 1-8
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_41a7b0ef92750a 1-15
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_9bd38eb52f1eb2 1-201
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_25175678831086 1-202
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_0fd23bcced1e06 1-21
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_9fe79881712bd1 1-5
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_5f7c6e34accc25 1-11
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_a8f9636ec8f3e3 1-45
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_8465505ccfaf1b 1-23
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_58c97ed590f186 1-42
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_de08bf0b008795 1-22
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_9d1c5c7d1ac413 1-4
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_50990b56ff61e1 1-178
+docs/verification/supply-chain/2026-12-07/before-optional/redis/notices/index.json
+  s_4e20608f0ded52::t_685791208a23a9 1-1694
+docs/verification/supply-chain/2026-12-07/before-optional/redis/resolved.cdx.json
+  s_4e20608f0ded52::t_589b8537ca74ab 1-11476
+docs/verification/supply-chain/2026-12-07/before-optional/redis/runtime.cdx.json
+  s_4e20608f0ded52::t_785c31db3a5456 1-8132
+docs/verification/supply-chain/2026-12-07/before-optional/redis/summary.json
+  s_4e20608f0ded52::t_d515e4fe6206a0 1-28
+docs/verification/supply-chain/2026-12-07/before-optional/redis/vex.json
+  s_4e20608f0ded52::t_531b0674deccd5 1-19
+docs/verification/supply-chain/2026-12-07/before-optional/yaml-contracts.txt
+  s_4e20608f0ded52::t_59d35e45182524 1-5
+docs/verification/supply-chain/2026-12-07/combined/grype.json
+  s_4e20608f0ded52::t_ce94a5b3b5a23a 1
+docs/verification/supply-chain/2026-12-07/container/grype-config.yaml
+  s_4e20608f0ded52::t_7214caea89ced3 1
+docs/verification/supply-chain/2026-12-07/container/grype-install.json
+  s_4e20608f0ded52::t_a267f64805aa30 1-7
+docs/verification/supply-chain/2026-12-07/container/grype.json
+  s_4e20608f0ded52::t_872b3588f53845 1
+docs/verification/supply-chain/2026-12-07/container/notices/0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt
+  s_4e20608f0ded52::t_cfc53c1d092c2a 1-5
+docs/verification/supply-chain/2026-12-07/container/notices/06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt
+  s_4e20608f0ded52::t_f350d759f57168 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt
+  s_4e20608f0ded52::t_d2c1c2d5410c9d 1-6
+docs/verification/supply-chain/2026-12-07/container/notices/0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt
+  s_4e20608f0ded52::t_3fe19088b2f769 1-6
+docs/verification/supply-chain/2026-12-07/container/notices/101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt
+  s_4e20608f0ded52::t_a1614da3bdb292 1-26
+docs/verification/supply-chain/2026-12-07/container/notices/1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt
+  s_4e20608f0ded52::t_94fde50cf4bdd3 1-279
+docs/verification/supply-chain/2026-12-07/container/notices/17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt
+  s_4e20608f0ded52::t_2c0df6bda0379a 1-26
+docs/verification/supply-chain/2026-12-07/container/notices/1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt
+  s_4e20608f0ded52::t_3448540781b9b4 1-9
+docs/verification/supply-chain/2026-12-07/container/notices/20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt
+  s_4e20608f0ded52::t_c99e793ee85684 1-42
+docs/verification/supply-chain/2026-12-07/container/notices/222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt
+  s_4e20608f0ded52::t_cd66c7e66da6dc 1-294
+docs/verification/supply-chain/2026-12-07/container/notices/234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt
+  s_4e20608f0ded52::t_682a747d201e24 1-31
+docs/verification/supply-chain/2026-12-07/container/notices/2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt
+  s_4e20608f0ded52::t_9432cb285b875c 1-26
+docs/verification/supply-chain/2026-12-07/container/notices/2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt
+  s_4e20608f0ded52::t_06acc770022303 1-13
+docs/verification/supply-chain/2026-12-07/container/notices/2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt
+  s_4e20608f0ded52::t_93b54d684c1393 1-23
+docs/verification/supply-chain/2026-12-07/container/notices/33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt
+  s_4e20608f0ded52::t_af695292efa7f1 1-6
+docs/verification/supply-chain/2026-12-07/container/notices/38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt
+  s_4e20608f0ded52::t_e9f33704b71f8c 1-28
+docs/verification/supply-chain/2026-12-07/container/notices/3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt
+  s_4e20608f0ded52::t_2969b9f0803f31 1-23
+docs/verification/supply-chain/2026-12-07/container/notices/3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt
+  s_4e20608f0ded52::t_18c5d148fe72a9 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt
+  s_4e20608f0ded52::t_05944b757317e5 1-177
+docs/verification/supply-chain/2026-12-07/container/notices/4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt
+  s_4e20608f0ded52::t_d8a44deaa02e94 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt
+  s_4e20608f0ded52::t_da7bdaaeb461d1 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt
+  s_4e20608f0ded52::t_b6e6c546e42750 1-21
+docs/verification/supply-chain/2026-12-07/container/notices/62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt
+  s_4e20608f0ded52::t_ed3a9389f2c662 1-201
+docs/verification/supply-chain/2026-12-07/container/notices/6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt
+  s_4e20608f0ded52::t_ed81f2aa41a2cc 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt
+  s_4e20608f0ded52::t_4d476aad2bc4f1 1-8
+docs/verification/supply-chain/2026-12-07/container/notices/6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt
+  s_4e20608f0ded52::t_5c647336e4b958 1-23
+docs/verification/supply-chain/2026-12-07/container/notices/6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt
+  s_4e20608f0ded52::t_7e281b5f1e7557 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt
+  s_4e20608f0ded52::t_f810832548f9cc 1-637
+docs/verification/supply-chain/2026-12-07/container/notices/7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt
+  s_4e20608f0ded52::t_664b3374774bbb 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt
+  s_4e20608f0ded52::t_1e1fb220b0e449 1-17
+docs/verification/supply-chain/2026-12-07/container/notices/763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt
+  s_4e20608f0ded52::t_fce0bf5060bf46 1-21
+docs/verification/supply-chain/2026-12-07/container/notices/77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt
+  s_4e20608f0ded52::t_03cc2d363974d9 1-19
+docs/verification/supply-chain/2026-12-07/container/notices/7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt
+  s_4e20608f0ded52::t_a233124f6991cd 1-7
+docs/verification/supply-chain/2026-12-07/container/notices/827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt
+  s_4e20608f0ded52::t_054810d9be0e83 1-238
+docs/verification/supply-chain/2026-12-07/container/notices/89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt
+  s_4e20608f0ded52::t_36ff26c6dba4df 1-24
+docs/verification/supply-chain/2026-12-07/container/notices/8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt
+  s_4e20608f0ded52::t_8a8ee7c4e9ffa1 1-5
+docs/verification/supply-chain/2026-12-07/container/notices/8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt
+  s_4e20608f0ded52::t_fcaf109afd1dbc 1-864
+docs/verification/supply-chain/2026-12-07/container/notices/8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt
+  s_4e20608f0ded52::t_2b6b5c6c7b317d 1-34
+docs/verification/supply-chain/2026-12-07/container/notices/922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt
+  s_4e20608f0ded52::t_038c3c7a558671 1-26
+docs/verification/supply-chain/2026-12-07/container/notices/95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt
+  s_4e20608f0ded52::t_19703fc77123e6 1-11
+docs/verification/supply-chain/2026-12-07/container/notices/9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt
+  s_4e20608f0ded52::t_7da1273c887456 1-37
+docs/verification/supply-chain/2026-12-07/container/notices/9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt
+  s_4e20608f0ded52::t_6df3b3709d700d 1-6
+docs/verification/supply-chain/2026-12-07/container/notices/a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt
+  s_4e20608f0ded52::t_deece3886115f4 1-22
+docs/verification/supply-chain/2026-12-07/container/notices/a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt
+  s_4e20608f0ded52::t_ce8bad1922a3f8 1-42
+docs/verification/supply-chain/2026-12-07/container/notices/aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt
+  s_4e20608f0ded52::t_08d64bbed95b7f 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt
+  s_4e20608f0ded52::t_719a614ce7b835 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt
+  s_4e20608f0ded52::t_db146d164afff8 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt
+  s_4e20608f0ded52::t_206af9e8d245a9 1-41
+docs/verification/supply-chain/2026-12-07/container/notices/bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt
+  s_4e20608f0ded52::t_00dfe11d377a8f 1-8
+docs/verification/supply-chain/2026-12-07/container/notices/c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt
+  s_4e20608f0ded52::t_f5d4a5b3b08706 1-15
+docs/verification/supply-chain/2026-12-07/container/notices/c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt
+  s_4e20608f0ded52::t_c851a48ceb7ba1 1-201
+docs/verification/supply-chain/2026-12-07/container/notices/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt
+  s_4e20608f0ded52::t_19003e9f89aaae 1-202
+docs/verification/supply-chain/2026-12-07/container/notices/d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt
+  s_4e20608f0ded52::t_e1b057464f8222 1-21
+docs/verification/supply-chain/2026-12-07/container/notices/d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt
+  s_4e20608f0ded52::t_c9b04dbcc8dc11 1-5
+docs/verification/supply-chain/2026-12-07/container/notices/dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt
+  s_4e20608f0ded52::t_e79594c63087f5 1-11
+docs/verification/supply-chain/2026-12-07/container/notices/df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt
+  s_4e20608f0ded52::t_0098f4007d19b7 1-45
+docs/verification/supply-chain/2026-12-07/container/notices/e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt
+  s_4e20608f0ded52::t_2e277004313a83 1-23
+docs/verification/supply-chain/2026-12-07/container/notices/e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt
+  s_4e20608f0ded52::t_cb5b1a8edcce40 1-42
+docs/verification/supply-chain/2026-12-07/container/notices/f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt
+  s_4e20608f0ded52::t_d16a8bf091d326 1-22
+docs/verification/supply-chain/2026-12-07/container/notices/f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt
+  s_4e20608f0ded52::t_43fce3e20d9ee6 1-4
+docs/verification/supply-chain/2026-12-07/container/notices/ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt
+  s_4e20608f0ded52::t_a5b1c008cc480f 1-178
+docs/verification/supply-chain/2026-12-07/container/notices/index.json
+  s_4e20608f0ded52::t_8fd589891ae9a7 1-1682
+docs/verification/supply-chain/2026-12-07/container/resolved.cdx.json
+  s_4e20608f0ded52::t_5ed5cd81a8f9d3 1-11021
+docs/verification/supply-chain/2026-12-07/container/runtime.cdx.json
+  s_4e20608f0ded52::t_eb58130060e493 1-7791
+docs/verification/supply-chain/2026-12-07/container/summary.json
+  s_4e20608f0ded52::t_571bf8bc5615d7 1-26
+docs/verification/supply-chain/2026-12-07/container/vex.json
+  s_4e20608f0ded52::t_a8471b8080f24a 1-19
+docs/verification/supply-chain/2026-12-07/default/grype.json
+  s_4e20608f0ded52::t_c4c455c268e317 1
+docs/verification/supply-chain/2026-12-07/jvm/optional-combined-build.txt
+  s_4e20608f0ded52::t_ee0df26f2a1de8 1-3211
+docs/verification/supply-chain/2026-12-07/jvm/optional-observability.json
+  s_4e20608f0ded52::t_6f5e045a02cb73 1-9
+docs/verification/supply-chain/2026-12-07/jvm/optional-observability.txt
+  s_4e20608f0ded52::t_ee9c5a78f904e8 1-33
+docs/verification/supply-chain/2026-12-07/jvm/optional-redis-build.txt
+  s_4e20608f0ded52::t_46306a214b7056 1-3211
+docs/verification/supply-chain/2026-12-07/redis/grype.json
+  s_4e20608f0ded52::t_be0e85ac660301 1
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlAccess.java
+  s_4e20608f0ded52::t_f2369734699862 3-9
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPlaneManagementConfiguration.java
+  s_4e20608f0ded52::t_435658625ab416 4-20
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlRuntimeModule.java
+  s_4e20608f0ded52::t_4c2b24f5bbc674 3-5,7-12,14-39,41-45
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ControlRecoveryControllerTest.java
+  s_4e20608f0ded52::t_1b949458473957 25-28
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/multipart/MultipartUploadTest.java
+  s_4e20608f0ded52::t_b02fd507832c79 18-23
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/FilesDownloadOverLimitTest.java
+  s_4e20608f0ded52::t_65fcfb172cef29 4-18,33-37,41-44
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/FilesUploadLimitsTest.java
+  s_4e20608f0ded52::t_379ea8fc5e484f 4-17,32-37,44-46
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/CapacityAdmissionTest.java
+  s_4e20608f0ded52::t_4c9f266c21371e 4-18,21-25,27-29,34-36,40-48,50-55
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/FileReferenceOwnershipTest.java
+  s_4e20608f0ded52::t_51c5f476fa34b0 4-18,21-24,26-27,32-37,40
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/FilesStreamingUploadTest.java
+  s_4e20608f0ded52::t_cc226f14ae3ad4 5-18,58-65,73-76
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/HeartbeatBackpressureTest.java
+  s_4e20608f0ded52::t_dbe4e460fb5d03 4-6,9-11,17-18
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/CacheIsolationTest.java
+  s_4e20608f0ded52::t_76ccc4dce1710c 8-9
+llmgw-governance/llmgw-governance-redis/src/test/java/io/github/leohou0430/llmgw/governance/redis/RedisConsistencyTest.java
+  s_4e20608f0ded52::t_31d1b2b50e3247 4-7,10-20
+llmgw-mcp/llmgw-mcp-default/src/test/java/io/github/leohou0430/llmgw/mcp/defaultgate/McpApprovalWorkflowTest.java
+  s_4e20608f0ded52::t_a17df123a99128 4-12,18-22,25-28
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/BlockingSseBodySubscriberTest.java
+  s_4e20608f0ded52::t_87b9db1ac7954e 6-7,9-10,12-16
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/TransportLifecycleTest.java
+  s_4e20608f0ded52::t_3f48d6eed3b715 5-8,10-17,19-24
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/UpstreamResponseLimitTest.java
+  s_4e20608f0ded52::t_0f235e959a2a6f 5-6,9-10
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlAccountController.java
+  s_4e20608f0ded52::t_102c34d91bc7f1 3-9,11-17
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlQuotaController.java
+  s_4e20608f0ded52::t_5a80ca84f09444 7-14
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/EncryptedResourceCatalog.java
+  s_4e20608f0ded52::t_21ade7ef49aa3d 3-6,9-12
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayRuntimeConfiguration.java
+  s_4e20608f0ded52::t_7f56d0e9bf83b7 5-15,17-19
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteApiKeyRegistry.java
+  s_4e20608f0ded52::t_563e214194de53 4-6,10-15
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteRouteVersionStore.java
+  s_4e20608f0ded52::t_a8207e72a02486 3-5,7-12
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/VersionedRouteConfigSource.java
+  s_4e20608f0ded52::t_fce5f7a3aa60e8 3-5,8-10,14-18
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/AdminAuthorizationTest.java
+  s_4e20608f0ded52::t_cc1d3d0a194d99 16-18
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/BillingBindTest.java
+  s_4e20608f0ded52::t_67deba2b8903e8 9
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ControlScopeIsolationTest.java
+  s_4e20608f0ded52::t_335d975f61a14c 3-14,19-22
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/EncryptedResourceCatalogTest.java
+  s_4e20608f0ded52::t_b93da1deb71e3e 3,12-13
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ExtensionRuntimeHintsTest.java
+  s_4e20608f0ded52::t_7a1168acbc6d16 10-11
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/NativeRuntimeBridgeTest.java
+  s_4e20608f0ded52::t_5abfa8adcaec4e 13-19
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ProductionConfigurationTest.java
+  s_4e20608f0ded52::t_8b8f9a02c7a702 11-13
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ProviderDiscoveryTest.java
+  s_4e20608f0ded52::t_069acd95ebb2d0 6-9
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/SqliteApiKeyRegistryTest.java
+  s_4e20608f0ded52::t_62a5b883852ac9 4-15,19-23
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/TestPolicyModule.java
+  s_4e20608f0ded52::t_02ce7029ce40e2 3-4
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/TokenizerSelectionTest.java
+  s_4e20608f0ded52::t_616cbb4721e723 14-17
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/VersionedRouteConfigSourceTest.java
+  s_4e20608f0ded52::t_13645d53972780 3-4,7-9,14-17
+llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ResourceLifecycle.java
+  s_4e20608f0ded52::t_045f7cc2cf34e0 4-6,9-14
+llmgw-catalog/llmgw-catalog-default/src/test/java/io/github/leohou0430/llmgw/catalog/local/ResourceLifecycleTest.java
+  s_4e20608f0ded52::t_0dcdf26e9cb9ee 5-8,11-20
+llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/RouteVersionService.java
+  s_4e20608f0ded52::t_1e2198c74612ca 3-5
+llmgw-control/llmgw-control-default/src/test/java/io/github/leohou0430/llmgw/control/AtomicRoutePublicationTest.java
+  s_4e20608f0ded52::t_3943e64786714d 3-4,6-13
+llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/extension/ExtensionContext.java
+  s_4e20608f0ded52::t_8efecd929f8a47 3-12
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/extension/ExtensionContextTest.java
+  s_4e20608f0ded52::t_4d167a0a62acb3 7-9
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/extension/ExtensionsTest.java
+  s_4e20608f0ded52::t_7172d87c2f1939 10-16
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/protocol/ProtocolDiscoveryTest.java
+  s_4e20608f0ded52::t_90edcd4e6dd010 5-6
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/protocol/SsePayloadBoundaryTest.java
+  s_4e20608f0ded52::t_349d43545e17b1 4-6
+llmgw-core/src/test/java/io/github/leohou0430/llmgw/core/routing/TaskRouteIsolationTest.java
+  s_4e20608f0ded52::t_6a1ba9a5e56cc9 4-5
+llmgw-engine/llmgw-engine-api/src/test/java/io/github/leohou0430/llmgw/engine/AuthoritativeInputUsageTest.java
+  s_4e20608f0ded52::t_06f69d054ab156 6
+llmgw-engine/llmgw-engine-api/src/test/java/io/github/leohou0430/llmgw/engine/FileReferencePolicyTest.java
+  s_4e20608f0ded52::t_3991db834a28e3 3-6,9-10
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/FileReferenceOwnershipTest.java
+  s_4e20608f0ded52::t_7c06edef7ffb90 4-18,33-39,43-44
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/FilesStreamingDownloadTest.java
+  s_4e20608f0ded52::t_eb53e2e38d2d5a 4-18,35-39,46-50
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/FilesStreamingUploadTest.java
+  s_4e20608f0ded52::t_882fd743ffc269 4-24,41-46,52-55
+llmgw-engine/llmgw-engine-vt/src/test/java/io/github/leohou0430/llmgw/engine/vt/StreamDisconnectTest.java
+  s_4e20608f0ded52::t_6d0e50e279eb08 7-8,10-12,20-26
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/DataBufferBodySourceTest.java
+  s_4e20608f0ded52::t_fc25f3f47afcdd 18-22
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/FilesStreamingDownloadTest.java
+  s_4e20608f0ded52::t_4f05cea3288775 4-18,21-22,25-26,28-29,37-40,43-46
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/FilesUploadLimitsTest.java
+  s_4e20608f0ded52::t_b6200e04fc43bf 4-17,38-41,49-51
+llmgw-engine/llmgw-engine-webflux/src/test/java/io/github/leohou0430/llmgw/engine/webflux/SseResponseBuffersTest.java
+  s_4e20608f0ded52::t_5ca52c7004ccf3 5,9-16
+llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/DefaultGovernanceModule.java
+  s_4e20608f0ded52::t_e0641c5c6aebcd 6-17,19-24
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/GovernanceSafetyTest.java
+  s_4e20608f0ded52::t_02bd3be532617b 4-6,12-14
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/HttpGuardrailTest.java
+  s_4e20608f0ded52::t_ffe4ea0dcd30bb 11
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/ModelRateAccountingTest.java
+  s_4e20608f0ded52::t_2dec4594df8cf1 4-6,11-12
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/MultipartHeaderPolicyTest.java
+  s_4e20608f0ded52::t_816ec523c1368f 8-10
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/NativeGovernanceModuleTest.java
+  s_4e20608f0ded52::t_b0575febca2218 5-7,16-21
+llmgw-governance/llmgw-governance-default/src/test/java/io/github/leohou0430/llmgw/governance/inmemory/SnapshotSafetyTest.java
+  s_4e20608f0ded52::t_212fe4cc27d2de 8-14
+llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisGovernanceModule.java
+  s_4e20608f0ded52::t_6090989f2a36bc 6-9,13-15
+llmgw-governance/llmgw-governance-redis/src/test/java/io/github/leohou0430/llmgw/governance/redis/RedisTokenLimiterTest.java
+  s_4e20608f0ded52::t_4a18d21313be1a 3-6,10-15
+llmgw-identity/llmgw-identity-default/src/test/java/io/github/leohou0430/llmgw/identity/BoundedLoginRateLimiterTest.java
+  s_4e20608f0ded52::t_b363af4218f975 4-5
+llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteUsageLedger.java
+  s_4e20608f0ded52::t_7b805a4d502c1f 5-13
+llmgw-persistence/llmgw-persistence-sqlite/src/test/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteUsageLedgerTest.java
+  s_4e20608f0ded52::t_d2c1e6bf45847f 8-14
+llmgw-persistence/llmgw-persistence-sqlite/src/test/java/io/github/leohou0430/llmgw/persistence/sqlite/WalStorageGuardTest.java
+  s_4e20608f0ded52::t_e3f6dea05d431b 3-5,7-9
+llmgw-provider/llmgw-provider-api/src/main/java/io/github/leohou0430/llmgw/provider/UpstreamProvider.java
+  s_4e20608f0ded52::t_93dddff6872d1e 3-5
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/BlockingHeartbeatTest.java
+  s_4e20608f0ded52::t_7ce70208ed6c98 5-9,11-14,16-21
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/FetchStreamIdleTimeoutTest.java
+  s_4e20608f0ded52::t_4c715b9e2923f6 5-7,14-18,21-25
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/JdkFlowTransportTest.java
+  s_4e20608f0ded52::t_c781537f2b34b2 5-7,13-21,23-28
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/NativeUpstreamApiTest.java
+  s_4e20608f0ded52::t_69df2c0ac11fbe 4-5,8
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/SseIdleProgressTest.java
+  s_4e20608f0ded52::t_7f1be9e342fc33 5-9,14-18,23-29
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/SseLineDecoderTest.java
+  s_4e20608f0ded52::t_0d2a123e0edcab 4-8,12-14,16-21
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/SseLineLimitSubscriberTest.java
+  s_4e20608f0ded52::t_1cc3cc93fdac60 12-17
+llmgw-provider/llmgw-provider-http-jdk/src/test/java/io/github/leohou0430/llmgw/provider/http/jdk/SseLineLimitTest.java
+  s_4e20608f0ded52::t_72fde495c28f0d 8-12,14-16
+llmgw-provider/llmgw-provider-openai-sdk/src/test/java/io/github/leohou0430/llmgw/provider/openai/sdk/OpenAiVerifierDiscoveryTest.java
+  s_4e20608f0ded52::t_572836e0f2ba80 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9ed2c9cb3335fc4b8a8496ca327746c0736257e3",
+  "prompts": {},
+  "sessions": {
+    "s_4e20608f0ded52": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f61-58e2-74a1-80a9-ba9f4e69e5b9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    }
+  }
+}
