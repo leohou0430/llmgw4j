@@ -21,3 +21,6 @@
 # Preserve raw verification output, including Maven whitespace.
 docs/verification/**/*.log -whitespace
 docs/verification/**/*.patch -whitespace
+# Hash-bound audit evidence and upstream notices must retain their original bytes.
+docs/verification/stack-kit/** -text -whitespace
+docs/verification/supply-chain/** -text -whitespace
