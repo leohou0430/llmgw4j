@@ -1,7 +1,6 @@
 package io.github.leohou0430.llmgw.conversion.deepseek;
 
 import io.github.leohou0430.llmgw.conversion.CapabilityException;
-import io.github.leohou0430.llmgw.conversion.ContentPart;
 import io.github.leohou0430.llmgw.conversion.ImagePart;
 import io.github.leohou0430.llmgw.conversion.Role;
 import io.github.leohou0430.llmgw.conversion.SemanticEvent;

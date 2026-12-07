@@ -1,0 +1,6 @@
+PASS webflux start 1: non-root, readonly filesystem, login, JSON/SSE and persistent data
+PASS webflux start 2: non-root, readonly filesystem, login, JSON/SSE and persistent data
+PASS webflux: administrator survives restart without bootstrap credentials
+PASS vt start 1: non-root, readonly filesystem, login, JSON/SSE and persistent data
+PASS vt start 2: non-root, readonly filesystem, login, JSON/SSE and persistent data
+PASS vt: administrator survives restart without bootstrap credentials

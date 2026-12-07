@@ -1,0 +1,61 @@
+{
+  "artifact": "historical default JAR (Tomcat 11.0.27)",
+  "sha256": "ae2af253c0376a441ef1bc5a44a6584f5e03fb7aad2144d82cf7b6081367d45b",
+  "scan_exit_code": 2,
+  "matches": [
+    {
+      "id": "CVE-2026-116561",
+      "severity": "Critical",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-118028",
+      "severity": "Critical",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-116600",
+      "severity": "High",
+      "component": "tomcat-embed-websocket",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-118436",
+      "severity": "High",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-116830",
+      "severity": "High",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-118233",
+      "severity": "High",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-117517",
+      "severity": "High",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-106012",
+      "severity": "High",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    },
+    {
+      "id": "CVE-2026-121649",
+      "severity": "Medium",
+      "component": "tomcat-embed-core",
+      "version": "11.0.27"
+    }
+  ]
+}

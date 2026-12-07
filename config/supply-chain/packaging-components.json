@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "library",
+      "group": "org.springframework.boot",
+      "name": "spring-boot-jarmode-tools",
+      "version": "4.1.2",
+      "bom-ref": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@4.1.2?type=jar",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@4.1.2?type=jar",
+      "hashes": [
+        {"alg": "SHA-256", "content": "a0d9e74c09c81f2c8e096bc856f327605a34df2209e5cf6884351170c6aa3547"}
+      ],
+      "licenses": [
+        {"license": {"id": "Apache-2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0"}}
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-jarmode-tools/4.1.2/spring-boot-jarmode-tools-4.1.2.jar"
+        },
+        {
+          "type": "license",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-jarmode-tools/4.1.2/spring-boot-jarmode-tools-4.1.2.pom"
+        }
+      ]
+    }
+  ]
+}

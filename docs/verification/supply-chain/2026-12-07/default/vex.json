@@ -1,0 +1,19 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:db636288-b4cf-40c5-a6ca-660c14eeb542",
+  "author": "https://github.com/leohou0430/llmgw4j",
+  "role": "Local automated artifact assessment (unsigned)",
+  "timestamp": "2026-12-07T15:58:38Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {"name": "CVE-2026-133325"},
+      "products": [
+        {"@id": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar"}
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The embedded-core component and the checked gateway artifacts contain neither org/apache/catalina/tribes/ nor org/apache/catalina/ha/ code. The vulnerable cluster TLS-PSK implementation is not shipped. check-supply-chain.py verifies this absence across application classes and every nested JAR before applying this statement; it rejects a different component version or any introduced cluster code. The statement is restricted to this component and CVE. Reassess when upgrading Tomcat or adding clustering. Vendor reference: https://tomcat.apache.org/security-11.html"
+    }
+  ]
+}

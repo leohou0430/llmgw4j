@@ -9,7 +9,6 @@ import io.github.leohou0430.llmgw.core.governance.GatewayDecision;
 import io.github.leohou0430.llmgw.core.governance.GovernanceChain;
 import io.github.leohou0430.llmgw.core.governance.Guardrail;
 import io.github.leohou0430.llmgw.core.governance.RequestLogSink;
-import io.github.leohou0430.llmgw.core.governance.TokenValidator;
 import io.github.leohou0430.llmgw.core.governance.SemanticCache;
 import io.github.leohou0430.llmgw.core.governance.TokenLimiter;
 import io.github.leohou0430.llmgw.core.governance.UsageLedger;

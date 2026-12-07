@@ -3,7 +3,6 @@ package io.github.leohou0430.llmgw.persistence.sqlite;
 import io.github.leohou0430.llmgw.persistence.DatabaseContext;
 
 import java.nio.file.Path;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;

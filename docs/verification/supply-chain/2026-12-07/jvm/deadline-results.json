@@ -1,0 +1,10 @@
+[
+  {
+    "scenario": "retry-deadline",
+    "exit_code": 0
+  },
+  {
+    "scenario": "sse-line-limit",
+    "exit_code": 0
+  }
+]

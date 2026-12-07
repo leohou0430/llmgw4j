@@ -7,7 +7,6 @@ import io.github.leohou0430.llmgw.core.governance.GatewayPipeline;
 import io.github.leohou0430.llmgw.core.governance.GovernanceChain;
 import io.github.leohou0430.llmgw.core.governance.GovernanceUnavailableException;
 import io.github.leohou0430.llmgw.core.protocol.ParsedRequest;
-import io.github.leohou0430.llmgw.core.protocol.Protocols;
 import io.github.leohou0430.llmgw.core.protocol.ProtocolCodec;
 import io.github.leohou0430.llmgw.core.protocol.ProtocolKind;
 import io.github.leohou0430.llmgw.core.protocol.Protocols;

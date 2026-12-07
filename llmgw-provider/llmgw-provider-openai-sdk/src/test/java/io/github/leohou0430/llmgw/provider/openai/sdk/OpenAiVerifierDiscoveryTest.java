@@ -4,7 +4,8 @@ import io.github.leohou0430.llmgw.provider.ProviderVerifier;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
 import io.github.leohou0430.llmgw.core.extension.Extensions;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OpenAiVerifierDiscoveryTest {
 

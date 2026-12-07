@@ -2,9 +2,7 @@ package io.github.leohou0430.llmgw.app;
 
 import io.github.leohou0430.llmgw.control.ConfigValidator;
 import io.github.leohou0430.llmgw.control.local.DefaultConfigValidator;
-import io.github.leohou0430.llmgw.control.local.InMemoryRouteVersionStore;
 import io.github.leohou0430.llmgw.control.local.RouteVersionService;
-import io.github.leohou0430.llmgw.identity.Account;
 import io.github.leohou0430.llmgw.identity.Action;
 import io.github.leohou0430.llmgw.identity.AuthorizationService;
 import io.github.leohou0430.llmgw.identity.Role;
@@ -96,10 +94,10 @@ public class ControlPlaneController {
 	}
 
 	private static AuthorizationService authorizationStatic() {
-		return AUTHORIZATION_HOLDER.INSTANCE;
+		return AuthorizationHolder.INSTANCE;
 	}
 
-	private static final class AUTHORIZATION_HOLDER {
+	private static final class AuthorizationHolder {
 
 		private static final AuthorizationService INSTANCE = new RbacAuthorizationService();
 

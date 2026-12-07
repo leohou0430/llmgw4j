@@ -1,0 +1,2416 @@
+{
+  "scope": "tracked Maven POMs and main Java/resources; no ignored credentials",
+  "source_files": [
+    {
+      "file": "llmgw-app/pom.xml",
+      "sha256": "32b0b22883a1b11cacc2ba6e8c92bf9720e1d9f900b58b7d0eceeba1c2c567c3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/AdminController.java",
+      "sha256": "f50757d4e940a8a8f61029cd9794fa4ef8512810829bc1be1e41eea149499533",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/AdminTokenGuard.java",
+      "sha256": "183f0ecf4b0716c0a743ea2a0895592d95b7faf3cd2b135fe2ae095b43414e5f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/AdminTokenMigrationConfiguration.java",
+      "sha256": "55a4936c01270f0713622417d8cbe2a9b5ff0f92a67cf3f47b88789612f1520e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/AuditLog.java",
+      "sha256": "dcb4498f7243212b9304d2d69bc1670a9806e4737526ede8064db26e0a26b4e8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlAccess.java",
+      "sha256": "282ec7899833e7410c79034c8bb16ced1563eccea78926918c17b16bf69bfe00",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlAccountController.java",
+      "sha256": "10d9ef4471efec8a6bd4ba6a0a63f139f72c557e34842373cfdf2629166d7c96",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlApprovalController.java",
+      "sha256": "1a46673aea388233213691287882958428be0018d7b62f595bf0a7038b381269",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlAuditController.java",
+      "sha256": "c4d19a8aace9b971e90a06e7cdeda7420d7c4134314ea5d7fa0466a737df048a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlBillingController.java",
+      "sha256": "81db0d363dc23378b224fd2d031b7ee1f337d1df4ddf7049e20d75606d8545b6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlBlockingConfiguration.java",
+      "sha256": "4e80d7d13c330892c787d40f96cac59a10b4e5b383e96e3918200bfa736deea2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlCatalogController.java",
+      "sha256": "c9d253f9cdc9fbf7140dd821669478e7e860d64ce77b8f4315b14887532b6b9e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlExceptionHandler.java",
+      "sha256": "769ac3529fdee85a9a3bf8e85de18aa5ec6369f2ee3feac4a75cf102aa879dfc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlKeyController.java",
+      "sha256": "a6c6494f27c6f5d6935e1fb2b1964b0b56586db6de7e0eaa3bedfd0cc77db94c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlLoginController.java",
+      "sha256": "ebfb083642c569e6a3d2abfefb675ff2d384e49fbec983a5786f8218fd52d498",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlOrgController.java",
+      "sha256": "1bbffa72ef5764f7b74a9af2d51677ca6a1d44ac2faf7f7da1b2756085e4dc8a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPlaneController.java",
+      "sha256": "a9af59adf2cdcaa63daf3fd274caf99ee7c8cf8532893d0a5992a42bde9640c0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPlaneManagementConfiguration.java",
+      "sha256": "43eaff82937c6d48a0d48c6dbc7d72c1c4f7a912c80add9e0ecf65957ebc0683",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPriceController.java",
+      "sha256": "2cc173b486f9a3b9fb225dcbe939e4cc2c4862c118db9bd492dc5debec366b45",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlQuotaController.java",
+      "sha256": "0d8a6b5262e803222dc7f32cb0f4c1f528b9594d81a42640327664d9685756df",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlRecordingController.java",
+      "sha256": "7cd00f592aa23714bb743ffa1cfa35dd8da035b5e1631be4f03681a151cc95b3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlRecoveryController.java",
+      "sha256": "b0fe372a8a70b7f7adfeeb5a3db67e2a7a3db2d67eb59d7a7b088638716a83a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlRouteController.java",
+      "sha256": "fd4b3e7e568ccf60a3427f7451646485b14057891f4730224f92f9f011f19285",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlRuntimeModule.java",
+      "sha256": "2bfb5720abe9e67ab5df9bbbb8ae32b8fdfb06e703f1d714862511488dfd1729",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlSecretController.java",
+      "sha256": "bcaf21dd7d45b83e1fccc63daca3de04479d68c39530289a4af2e87b7a39f336",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlUsageController.java",
+      "sha256": "e4675ecc284afaa9decc61363da870d3ace200c978ca042f92ad8579b3e84014",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/EncryptedResourceCatalog.java",
+      "sha256": "b2faf6bcfdf19886fd982e52506a7745c3283b43582cd080e593d73c517427b5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/EngineKindEnvironmentPostProcessor.java",
+      "sha256": "1d5afe2cab61595458e58e1b588e46add8f1a81c27fbc9ceb4d6bbb90a2d1668",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayConfiguration.java",
+      "sha256": "1285015eed57bf766aa3dff118d65b77cd5d82c995dcc2f2e20d2114054599f2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayRuntimeConfiguration.java",
+      "sha256": "806ac16b51abba22c06aaeb441229697da6ae3b8b7f9df7a3f572d591b6e43d6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayRuntimeHints.java",
+      "sha256": "1e578a8523a0e1d77928703c8876262a8b0722b768f2285113dabcaf9e67f8bd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GenAiSpanBridge.java",
+      "sha256": "1b955657201dea10415f88466d47062a65ad88e57c3b1dfec3b7f4ed439d6e02",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/InMemoryKeyStore.java",
+      "sha256": "14e34b726ec6eec29b96d8d359a111bff7e7a79f6bcbdfb3eeb26068b665cdca",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/LlmGatewayApplication.java",
+      "sha256": "077ae33377411ce9dda4f180ebe0e7c45f69d1cc7cea51a734f8e4f9c9caeba5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/McpBodyConfiguration.java",
+      "sha256": "5af26d5adddaf149069e190f626d0c1ab08b4127767865477f9b3f2a5f96928d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/McpGatewayController.java",
+      "sha256": "c791d527d4f168b01a470bb2e383650de7edab9ec5ea41d7f89f7615af17d228",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/MockUpstreamServer.java",
+      "sha256": "e108ca1e7ae6c6b798fa31651c65f50ebef77d3072e521cbeb0aea3ebccff506",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/OrgStore.java",
+      "sha256": "cb573a24f48d3052109163c1e6cb4da28d74500eeeb152dabef970566e97d3c8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ProviderConfiguration.java",
+      "sha256": "4e5c37bd14c2ae8f9b2c2e2c46ece20c16ad30396f86f62cb1c326a1e089e403",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/RecoveryGate.java",
+      "sha256": "03c70f71eac167253afc5ea0e095ea6c8138028e23f75e4d0c9cfb5102bfbb22",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SecretStore.java",
+      "sha256": "0550f66ce868ec55280323e2b8a33a034f8deca64ebc83400631edd8c96ad490",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteAccountStore.java",
+      "sha256": "ae120d4cd3b267679f0eaff2b8ba2f7e3092b4816b446dfa6a05b2510d801159",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteApiKeyRegistry.java",
+      "sha256": "229931a6821e798009f032d2ead80e6314784013b376185c53d90c86bbcc6efc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteRouteVersionStore.java",
+      "sha256": "f47cd025fbc782a6364815ce82947a14b817b6bcad0a301b05c92015c3fef035",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/SqliteSessionStore.java",
+      "sha256": "f77868dd5d6cc0c5441249599627b96924e679a5cc698c8e7725fcb62ffe21b2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/StorageLimitAdvice.java",
+      "sha256": "ffafb3705d50b0c9c3e79a94c6a3189720ff2d598af351f4d15cb7111c1da9fc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/VersionedRouteConfigSource.java",
+      "sha256": "94482804d32b8a8e2377debe5ff79992e8f2d38a746b97cc7d3bbede00710f0a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/WriteGate.java",
+      "sha256": "391094439d6990450183eeaeeeb322dcd24bacfa5f65a143e0d28ccc010a4592",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "8acf0effc99c6f72d32c614afce4beb9f0cef0fc2dc446f3f1bb915703425b49",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/META-INF/native-image/llmgw/native-fixes/native-image.properties",
+      "sha256": "1f52da775b2f106a9e409e1fa06af77d3580e8b32ac7b29c4ac14950a7981e01",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/META-INF/spring.factories",
+      "sha256": "9e8c56858e8d3220364995ce2fc38f6823ba07d74351bd4bbdcb45113be087ae",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/application-real.yml",
+      "sha256": "ef1c5bc1294fde60a6a09351541ebbe601acf142b41b7db8fd645374dcec358f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/application-vt.yml",
+      "sha256": "b66378d7467ffee1abc5143c0d0dd389e4760a6a4e762caae37a7a93f4089e4d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/application-webflux.yml",
+      "sha256": "87c3bf55f5271d2de7574afe653305f4b4f5c7df791591b48bf412e8ec9da12d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/application.yml",
+      "sha256": "07d1e762ec2785f3f6a7de571b48e9aa161c18e3c788303f13ed4da5dd5d919b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-app/src/main/resources/static/control/index.html",
+      "sha256": "32fe5f76d63c34dd54dc12473cb4466c44f5e370c84360db540a4ce8ba08e8a5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-api/pom.xml",
+      "sha256": "2ffa548d1725e350c72614d3f5d5a77ce4790038c3ada1e2d90abba43347d9cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-api/src/main/java/io/github/leohou0430/llmgw/approval/ApprovalService.java",
+      "sha256": "c6d1314d62a21fa150fc2f973cd98bd94dbefeda8f3fc35ce802fe610d46a055",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-sqlite/pom.xml",
+      "sha256": "83c575854dd43ee10a59a54a1f00e26d7b502afde56bc47cec45446142a71b09",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-sqlite/src/main/java/io/github/leohou0430/llmgw/approval/sqlite/ApprovalMigrations.java",
+      "sha256": "287e2b867cdfcd9e20b33650d7996baf77fa0e022076cb1796c8058cfa351d2e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-sqlite/src/main/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalModule.java",
+      "sha256": "1288c78a39fd5f99a75a7f362b1b343cb5b308314121b54f807cef9ff1d07301",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-sqlite/src/main/java/io/github/leohou0430/llmgw/approval/sqlite/SqliteApprovalService.java",
+      "sha256": "b5495be430a7515b2d0b628ab85bc67285ea8ee54e8e3b18350793410ba19bb8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/llmgw-approval-sqlite/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "8d5be53e1b4da0778e55290885e77bae25514050942e8a934348f914603ecb33",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-approval/pom.xml",
+      "sha256": "28366f6b47a1cdde4ec8f59d1e6567229481994398f47265e45244a6a6fa5326",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/pom.xml",
+      "sha256": "96d91c58b8f71d87b3a83ecb9b4a0638c156b17308c9f48f4c9217b911d13b3d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingAccount.java",
+      "sha256": "4f4226b6c41c08fe3c89b357559a98358b88e451566b50515f83563b971e586d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingInput.java",
+      "sha256": "47829ad6d0d5285b299e3a28c97d46e5fdad45384e549059765ea8b1e98d81fb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingLedger.java",
+      "sha256": "6a5b9205a99a39325566ee534bccb1af5a07edb492baaf2100939b7bd4fa720e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingMeter.java",
+      "sha256": "d647c853ec1310272d4d4322d168b0a632306cffc34d10b201ae097ed90d9240",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingReservation.java",
+      "sha256": "2cbcd972e57663778095902300b012a3ef9871b51ab131ba9ee6f88960b3817f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingSettlement.java",
+      "sha256": "3f354f69e8cad6dc268d588373463a79be1e529d8df54effb124e5bf0ae1f022",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/MeteredQuantity.java",
+      "sha256": "3bc6eb23451970f19f06ab92a2fa337b957aebf7ed69a0a8d27816933498e510",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/MissingPriceException.java",
+      "sha256": "0ecd3b3a3b7bf4c7802c49133ba2ef6baee5ae5b84dfa806aad250d246538fb8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/Money.java",
+      "sha256": "344fb553072b1cdbb0e2e7d85c0aaa87d767c4ac63fc75a9fad22a2cc048925a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/Price.java",
+      "sha256": "4bd99c84dd8c3b1e18e9cf99fc694cb8e6c3f5eeab572304dcc0f68e7d95fe37",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/PriceBook.java",
+      "sha256": "66e44a1ca6a004b841790dde1707648d64ae6629613cdf002ce95745b13c21b7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/PriceVersion.java",
+      "sha256": "7c9a8f343ccac544b2f6eeefc90a28cfe00a0245d60a3c0d89329dedfb85ce8b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/RechargeCommand.java",
+      "sha256": "3caf36df85c04ac1921bfd9ab096384533676f855a2dc2fe6fdabfd568b5e2d1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/ReconciliationAction.java",
+      "sha256": "027a47f6b7e2777a647f834457172bedfe8b63b8ff83b93637fa448fb08ef0c5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/ReconciliationCommand.java",
+      "sha256": "f8ee021416ff6a5def2e5a563f48fbe932a10eb7bf3174179e3acee9c2ad7f96",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/ReversalCommand.java",
+      "sha256": "098189b6f9b01651802f7a539e08bda3d2eff510b3f473d2b756c6497cbd241b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/StrictBoundRequiredException.java",
+      "sha256": "885e0a61a58ab716b881c9229dc92bc30938a1842d87fd5ba7785ff025882af1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/TerminalEvidence.java",
+      "sha256": "5d2c086100228819c2c815e72d4a36f9d22c805c67c395cbbc31e962275ca8ca",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/TerminalRecovery.java",
+      "sha256": "b167646df315f489d94e21f930764b1a5733ed51bf930c94d2de3b1dda403ab0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/Unit.java",
+      "sha256": "fc761979e2a44384056b6f987f76e031087ebc9a940581b28d7e58a2e293f8b1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/UsageEvidence.java",
+      "sha256": "d645b1ad05c2665c0e4a3e1ddf349d401d9029f5593b62ffc9d288c59cc3f3ea",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/pom.xml",
+      "sha256": "ba30b78b44d3ad73835b323cb8b34f8852beea5d6be8145097c7d3e86ead9418",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/ArchiveDigest.java",
+      "sha256": "254f70252f00ef322a0e526e24025143416a877497c08fe5798f2d0a986d33eb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/BillingArchiveService.java",
+      "sha256": "e3b88f9fc9bae23477b20050fe822ff89f6139a2c70c6ca41998e8ff36206fa3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/BillingMigrations.java",
+      "sha256": "c219a3fd3a567929de9d0fa8e323e31b6e80f55c00f519840e788a74b2d7a66f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/BillingSqliteModule.java",
+      "sha256": "8dd4e562174598ea2f4bfe48f7eb10f47fd205acda8455f4c2c4eee0b57772f6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/DefaultBillingMeter.java",
+      "sha256": "7ff1098e17c815852ff421d7b3a63896bffb1f5ea26bacaa0ba128556fd055a6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/SqliteBillingLedger.java",
+      "sha256": "f3bd0ac371faf676c8ce9be9b1643c1062cb12e951d2ee06bf98f81a599c52c9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/SqlitePriceBook.java",
+      "sha256": "ca67464522a91bf22ce69819f6a75f7a2b981a115069896e57e645abb0e8074d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/SqliteTaskBillingLink.java",
+      "sha256": "c5b7d8b5bf25bedc557887e9470b0e02476616c0057a923b735a4c71c7be2905",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/llmgw-billing-sqlite/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "50f1cc5ee5486d6a27da90739a372dcfadfb32179a1c6498ec5ecb36a3834618",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-billing/pom.xml",
+      "sha256": "57aab7b471b17d23ba8cc1bde01a69b639bd4a17c85aed880daf8b9a06e8a8fc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/pom.xml",
+      "sha256": "9ed62eb7c668c7fdc949565a52c30ab4e3db0e3e8d6e8812e76e70ce9a8a8a74",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/CatalogAccessException.java",
+      "sha256": "9b10774dc44ea2b90967ee121284f2975c9dac37a20c8e61e08ea92d15e24c6d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/CatalogCursorException.java",
+      "sha256": "43b026e5cb3fdda1ebeb5dc83306135669ce4641ba622897ad64ce2910d21cce",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/CatalogPage.java",
+      "sha256": "3c379d4f3a63ed4a9953dee195871323cbca9f6dd2b99ad7cacd77431632f7e9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/CreationOutcome.java",
+      "sha256": "1b739083189c9d5bcd263bfc052d714825b44401b0635605c26953a6e218fa19",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/CreationRequest.java",
+      "sha256": "24d563226fd0e153e9f1606e5b0024ca3ae3163abe5f681e6e0748d19324b201",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/DeletionRecord.java",
+      "sha256": "5bf710d840b963b6afcd0aacdf99d79657cdc43e9f479ba1aed8fd2b1547433e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/DeletionState.java",
+      "sha256": "7e87f273a18d007e803141b93d419c8b271c10643225888e0d4c983ab38f9958",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/LegacyResource.java",
+      "sha256": "965718574166a8c0d09c9b44a5a02d734314164098f62e241dda83c3d9cc7150",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/MigrationApproval.java",
+      "sha256": "5cc8557674cfd2977620fc0da19008a071734c7af858e409190c37e10ad0e8b7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/MigrationAuditSink.java",
+      "sha256": "29df272db7f6f8012ae62d078d885cb42c25bde413cb0e9e4e514dd159cefab3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/MigrationPreview.java",
+      "sha256": "b33702d67e214c894cb60a68cf054ba908c33cf6ccfd5232d37c84ce8399ff4a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/PageRequest.java",
+      "sha256": "a99bcb06864f56d66e9e374d1ced055ff094d8dc21da5f2df53dfbbfe1d86221",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ProjectAuthorizer.java",
+      "sha256": "b84a0306f95ce0986ac8fe82512832cff69a0ac448780e29540bf7943d9f37f9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/RawContentUnavailableException.java",
+      "sha256": "badf81b9f95e49af5260115e4e956bf15aedd5dbafefb6eff0a188bd0e24482a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ReconciliationEvent.java",
+      "sha256": "b2e9147d58c7c433b9b011912e938867f124bfa5fc10abf04d10a2f5dc972621",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ReconciliationEventSink.java",
+      "sha256": "4617bc46399020b5aa53049b897dd987a2396d1ea2a0d4691ec6d441b2f5c7e0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ResourceCatalog.java",
+      "sha256": "17b06cceb22243371192e4d0690269ce49cc0e59410e8d04481c847ea10cffd6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ResourceEntry.java",
+      "sha256": "5e4be5b7a1d56fb01c8d87bdaad88e68eedf929c21a863a7bbce4af3ad7e580e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/ResourceLifecycle.java",
+      "sha256": "8503f26015c24d153c09851bd918abd69b62740215b5f384bdb10834109876a1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/TaskCanceller.java",
+      "sha256": "6c68743a1dc2f15b27c1b6f6a42245461366e60200d3e8d80e4f637008b5ac4b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/TaskCatalog.java",
+      "sha256": "d974e11324bf9d860737e68664cb463a92cac08c488f26be4b35440fbb18a61c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/UpstreamCreator.java",
+      "sha256": "38ca218998bad6e7b40acac60d5c385ceb83f52ab7ee3486bfe91dda4b18c460",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/UpstreamDeleteChecker.java",
+      "sha256": "5139847d46ea0bf595f0bd4798073a731ecc5528561654e5779a2d6868ee8c10",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-api/src/main/java/io/github/leohou0430/llmgw/catalog/UpstreamDeleter.java",
+      "sha256": "9028838723deb93ba93074774e00776f98e5a29ef99e3bead099e0421547eb81",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/pom.xml",
+      "sha256": "ee8463073f9bef4cd22a183d8abea943a6191319259023a96b92217c04809755",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/CreationService.java",
+      "sha256": "75b0c6e71d0a2816d58fc935a976a4aadb94d411a84b598f69c1bdf2f4a48ff9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/CursorCodec.java",
+      "sha256": "a6a366f8f871f50e711243a2e9b584985f5d5ad6d77668a45075cf75a2c70067",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/DeletionService.java",
+      "sha256": "238fa30a8c0c2d34527d2b60c3b2788dcb978f01d3e6b6cd9a9f173431f4af98",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/LegacyMigrationService.java",
+      "sha256": "5f64e425ee7cb82ec6e7c8bb03ad3cd70b43c6696016fd2cb5a5aecaa3601dff",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/LocalResourceCatalog.java",
+      "sha256": "6890141de2720513e5eae0536feed2c0a2bcd685526f19a593749b2978a84c78",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/LocalTaskCatalog.java",
+      "sha256": "902156b135ba8296e7f885af2807104f63b706f8601440112be21e266b078882",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/llmgw-catalog-default/src/main/java/io/github/leohou0430/llmgw/catalog/local/SqliteResourceCatalog.java",
+      "sha256": "66b9547a823cd67600e89af4639c4723c64f013f9d8e259c870e299177fc18e4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-catalog/pom.xml",
+      "sha256": "3f41c95b85fbcf148d67424fdfcbb19d83cc6abe311213f6b1937213a477b02d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/pom.xml",
+      "sha256": "74fc7a25bc70097fa1fa993d1a4526f66b7ab22b8bdce5a376e97f96d35e0020",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/AdminTokenDecision.java",
+      "sha256": "50762f7993d50758dc1e7f1edf7ad45ecc103457a157c0fd490168b5ecbffbd7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/AdminTokenMode.java",
+      "sha256": "fc0e951ef4b4e8f9f1c7187182a64aa975a066e66b5f5ef91bf183b270c09d62",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/AdminTokenPolicy.java",
+      "sha256": "08190550ac52e63a02f19fa4c6339232c4967b27f5e63ac3272d5c995cee8710",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/ConfigValidator.java",
+      "sha256": "776ea026aeca06414c718fc42be2de9633785e214325d7823411ba960641b9df",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/PlatformPolicy.java",
+      "sha256": "07225c4ea3abb128e322afeccd6ec61b2253de5a1416bcc6c39cdc2adb8afcd0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/RootKeyMismatchException.java",
+      "sha256": "736cb2a119fd312972ee95d9c7dbfe95b2ead102ead7288747ffd61b31f77b3c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/RootKeyMissingException.java",
+      "sha256": "8ce61a8c26d17d5113c3afe7e6a0913175acb34bcf27f8d025d1a77d0fa7c902",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/RootKeyProvider.java",
+      "sha256": "5518529f6b6d35f00f8798275f26343983369496b03878a0ec8b844fa19c3d5e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/RouteVersion.java",
+      "sha256": "3b0bc6a24b79058fc4d006251b5dea0917ec88bfb73d8edce079bafe9fc54d2a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/RouteVersionStore.java",
+      "sha256": "1ce3ee07b49b2da6ac1cc2c6cbcf29dfc5cf66b6a0260ae4daa0b9d3ed37e8d7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/SecretCipher.java",
+      "sha256": "98d341bfdb8a38fcb67336484806fc73217321ce902bb9d758dad40ace4cb0dc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/UpstreamCandidate.java",
+      "sha256": "7ad4ac15c7d761037ca61e1139446188dd919d1eee77da34bb8e7c2db6da8337",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-api/src/main/java/io/github/leohou0430/llmgw/control/VersionConflictException.java",
+      "sha256": "f1318a45b151bca366bf50da379ef80976541bfee7ae714a1188a2140efc17ac",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/pom.xml",
+      "sha256": "2680c6980a3d40143c938f113b61adc1d6b36a586f568c29f8aa8c3b607cdbb0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/AesGcmSecretCipher.java",
+      "sha256": "9b7b488d5372f48eb543027ed4b9fa875bc750ab8ffd7c57274df809de88c193",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/DefaultAdminTokenPolicy.java",
+      "sha256": "34fb88dd32f93fac4f9d5201beda53a8219cda2bdf053f6383915b026f2c7cfb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/DefaultConfigValidator.java",
+      "sha256": "80d0837355c661c3e682687f04222d15b366192b0dfb75746e3355ab2e796eef",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/InMemoryRouteVersionStore.java",
+      "sha256": "c173d13ffe2e7c5b6f5607a158dfffe49cce1b8fc6157572821739d60f93b33a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/RouteVersionService.java",
+      "sha256": "aead997ae63375e920fea1ac75c39954746e94487c0fea682ba33e1537cda902",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/StaticRootKey.java",
+      "sha256": "2cb164efe53ffda9087fdbb7bad260ac349624561758db090f844a533e34090b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/local/RestrictedNetworks.java",
+      "sha256": "38b3f198bdd5c8fc42f81a08b76647255c92c73f04deae1dfb506fd38f39b0ce",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/llmgw-control-default/src/main/java/io/github/leohou0430/llmgw/control/local/RouteCandidateValidator.java",
+      "sha256": "342145ac19942626bd932d2c1d8654f27ed35efa32f8c579699be6a421c9cf7c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-control/pom.xml",
+      "sha256": "aae4816ce394a759f10e8c9f2bdc464dba5d1a38dffa47c488fa9cd317e51360",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/pom.xml",
+      "sha256": "f980f50c59d9ca26fd14981958b110aae64eb246dec0af0b2422f00d5b925d60",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/AppliedDegradation.java",
+      "sha256": "7e27fe8d1b01c8320deff2d8292a5e0476681fcffd7bbfa38078de0e68e3d0cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/CapabilityContext.java",
+      "sha256": "e45aca9f06d1b94309175ffd860ee4d3b806b39b53480d5a41c3e7c3f5473610",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/CapabilityException.java",
+      "sha256": "9d73b1951940c22e42f34158c1fd37e16709a3c39b6760bfe0066ae13a6c8d96",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/CapabilityPolicy.java",
+      "sha256": "faca7c452c0a86c910e52202972158c6c30f6d6a30e1a2e0f5f35dd8ac24feb7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/Classification.java",
+      "sha256": "9c02e21cde6110acb1feeb5ffa57e7cd707698c20cb800c5329410ccfe2e0ac3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ContentPart.java",
+      "sha256": "9835590c48a47b352f2fadefbc4789890ca21f4b0ff051b72a3a5d7d7e45ddb6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ContinuationEnvelope.java",
+      "sha256": "b72720046dc54c167d6a3e97ee0f96f36bc3bfaa396b98e6fc02e12ff9ff939d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ConversionService.java",
+      "sha256": "0aa44ebcbe454af054afa6db6bfb3cb9f14b77894cb9616c386091659ec51d37",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/Decision.java",
+      "sha256": "e7e3aaf31be2f323223d2453b0fcda4043013d6465e8c230f1deaee90842e332",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/DegradationAudit.java",
+      "sha256": "45f7124faba3a88c875885a6c2103a80603947624c2838d876c065e16cfb8640",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/DegradationGrant.java",
+      "sha256": "8e1b6bcf4c423eef542e108027a2de11fdb9fdb06b827dd43fa28d4d1c9a6c81",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/EntryCodec.java",
+      "sha256": "84a3055fa74c44d1c74cfa2f43a216da2449f3244119c13d3a9b243de242d915",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/FieldRule.java",
+      "sha256": "f1189b56bf301d3e7d23fa1cde316d04d4511a32fd2c0475dc3cf16f9d701f41",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ImagePart.java",
+      "sha256": "1c6838afd9883dfddc08b08f3765122c975c85c0a054d2063c97ef081e2d9239",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/PreparedConversion.java",
+      "sha256": "90ba816c19ad965a9b95efad921b62df9ad54bd53d39e8df0f33693e58a7561a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/Role.java",
+      "sha256": "9ee8e260235017a2eddc0bb0f0f3072f4421d248436c20a8c52f9a9c4611d4c8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/SemanticEvent.java",
+      "sha256": "23eeb22b6ac7dee58738ddbe38b60f701575e3d188cd440cefa6a0486f651bd4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/SemanticMessage.java",
+      "sha256": "f184493db6de4f11f6a64a37eedccf81d0f1f13f7f2547e294de686b1e6dca7f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/SemanticRequest.java",
+      "sha256": "a565f63b0cff8b1e13bcad23b48c5285fc78471cb2f9c62be31bfa58686afc33",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/SemanticResponse.java",
+      "sha256": "2df17bbf03c810492af64a940919b00a98eb6a61cfd5c1e0ab8340393f5bc304",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/StopReason.java",
+      "sha256": "4e5b9e09b0e34f0d22895be33515bb11d7dd6af9ab12addd4a3f2be936a28905",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/StreamDecoder.java",
+      "sha256": "053684e14b0a6783fcaea5b6a142e6bf746b06234a7936cda96166d740a53999",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/StreamEncoder.java",
+      "sha256": "356acc126f80ccea970eb8fbaee6cdc942602ced1c79b8cd69d81912347e02a8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/StreamTranscoder.java",
+      "sha256": "e0c17a390c8f7e64b5b8be5aefe9c21967684801fbd2c0bf2e40df4d9052e2a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/TerminalEvent.java",
+      "sha256": "09419c8dc3e69cd1eef43d121d7f3e6a071e3630194f42d1cb62f0a0c2e3ffc6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/TextDelta.java",
+      "sha256": "dce9c72882e45592f30f6157fe3bafe20cc16f7eb1515d559995cf60dc0b6f03",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/TextPart.java",
+      "sha256": "2be1b3550f7bf0bfe0ef130719a9019ed746372809b2cb686a426cd897891916",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ThinkingDelta.java",
+      "sha256": "5cc1f89d0ae126ac1941c2d5046ca923957d06fef80400ed40862e1babc4b11c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ThinkingPart.java",
+      "sha256": "83914bc89b064a833470ae4814c873df366c92648e34496b7ad8b89f60611296",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ToolCallDelta.java",
+      "sha256": "cdaf9e0e4b58f7c5e6ed2978dc2481e702e0504a40f3aedcc454f9a127773f53",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ToolCallPart.java",
+      "sha256": "217ed1fdd6c9ea1ed58ca2326ae63bde5a2a32d3dd472206d5b1525227dc563d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ToolResultPart.java",
+      "sha256": "3ddaef20433dc309511f026c7010973da84ef2b11ee03cdc9b3d82a26e5b0082",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/ToolSpec.java",
+      "sha256": "65f99700633f4395e6046879140c28d9e44e7d3f8e2c145348559452696487f7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/UpstreamCodec.java",
+      "sha256": "c173c21af4f7158d74b1057df3accaf8a87b2edb1b6493e5635b6a07ea9606a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/UpstreamException.java",
+      "sha256": "a105d3ae8ab96766a6d61517aa9ce2e0cf88b7bc279fd61a57bc020fadea020b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/UpstreamPayload.java",
+      "sha256": "0574b1076ebc24d0d7642dd1abb2294f35fe5fb173b65832ac3a9454482fa024",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/Usage.java",
+      "sha256": "7dd66eeecdeb5a366b2fc68217b014d9cfc0517acc86afe93e6865ef9e18534b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/UsageEvent.java",
+      "sha256": "bd402fca440447f5ffec51eeae8f7bf320ecdc545b7551a18421f8ecb2f81823",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-api/src/main/java/io/github/leohou0430/llmgw/conversion/Violation.java",
+      "sha256": "3a23459d49ee92abada2554d772c294ac13d9742becdea9e9ad0a00090c1e788",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-chat/pom.xml",
+      "sha256": "1e8f5829d9a195fcf5e74f07943c6d882109da8e1ff54f821067bf837eda0552",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-chat/src/main/java/io/github/leohou0430/llmgw/conversion/chat/ChatEntryCodec.java",
+      "sha256": "ea5c31cd2f9c65442ff5fb594d9d71a46f32227307fa8a313c584a57f1d8b6ea",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-chat/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.EntryCodec",
+      "sha256": "81058558e30f8d6e1c677219f0032253102518bdeceda02b3307aef823cc5a57",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-deepseek/pom.xml",
+      "sha256": "4e9bb6e57eefcc5c52f4eaa7fb70857f6a396e6c8f097931f0148b87a10fdbfb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-deepseek/src/main/java/io/github/leohou0430/llmgw/conversion/deepseek/DeepSeekChatCodec.java",
+      "sha256": "2c025a30ef16ea05101717a38312f03a42c016df71578901174722125f25e9d4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-deepseek/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.UpstreamCodec",
+      "sha256": "c79a23aac0f37d97c921dbb4c257da7188841d471c4d082e53ea728700ef9cd8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-gemini/pom.xml",
+      "sha256": "329d6a385a04463a6db60bdf72b042eed543a4cfa222843f56feb9e7c2efc1f1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-gemini/src/main/java/io/github/leohou0430/llmgw/conversion/gemini/GeminiEntryCodec.java",
+      "sha256": "5e8b16710846e088ccebc788529d23378045473e740e5816ceed27970e8cd462",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-gemini/src/main/java/io/github/leohou0430/llmgw/conversion/gemini/GeminiPaths.java",
+      "sha256": "3de2461c4da9ea40abce9175843de313ece9f9aa34535724394c104f291cdc8e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-gemini/src/main/java/io/github/leohou0430/llmgw/conversion/gemini/GeminiUpstreamCodec.java",
+      "sha256": "3e154531ae758fb0c306976fa0dc969cf342d8f96d43c36226b58f7466054b63",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-gemini/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.EntryCodec",
+      "sha256": "b4a3bd5dabb5e4f598a24cf1dfd403e0023ce2b63eb1b06153ba3a658a8d9a67",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-messages/pom.xml",
+      "sha256": "3c57dca6c342028621e7254b9b0883e2aa92b8c07d40d62198b89f585d290b5c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-messages/src/main/java/io/github/leohou0430/llmgw/conversion/messages/MessagesEntryCodec.java",
+      "sha256": "f9cba7a1f20410897b45bd06ec72e2b53e10e5f52e27cfda3938192e44028d7c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-messages/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.EntryCodec",
+      "sha256": "4e5f577c006afbb5d5ec562fe0659a068af478a059cd7b0a577605329ffe9e74",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/pom.xml",
+      "sha256": "024055d6ce781d0d92e844ce14f478598b0a0ac3f678a600d0460e82a2889961",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/src/main/java/io/github/leohou0430/llmgw/conversion/module/ConversionModule.java",
+      "sha256": "5eb184fde36b6351c249bb306b02636b43614daec1ba97eee496a3e1a61fbc19",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/src/main/java/io/github/leohou0430/llmgw/conversion/module/DefaultConversionService.java",
+      "sha256": "c4ae69be1484d49dd0fadca7bc08b0a49fa5f11deed81ed64247ac11be091460",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/src/main/java/io/github/leohou0430/llmgw/conversion/module/DefaultPreparedConversion.java",
+      "sha256": "9db00e7e7946fcbda011bb78a8e2bfc9856db9996dc1f5a20ac3c0670f017a72",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/src/main/java/io/github/leohou0430/llmgw/conversion/module/DefaultStreamTranscoder.java",
+      "sha256": "7b9537df61bd8b1b26d381dd7391fc348359445b301d6359ad35dee7e0fe1f9a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-module/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "818aa15545114e9f31fbc2a9c3e525b7b65b27b0d36ba30748b2166d666051a4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-openai-chat/pom.xml",
+      "sha256": "3f7a7db70fafed8c4ebca1cdbc7521cd9b2054720c921c19335bc17cf6162e24",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-openai-chat/src/main/java/io/github/leohou0430/llmgw/conversion/openaichat/ChatUpstreamCodec.java",
+      "sha256": "9bff1785f661cc07e7ba3eeff8c44fbf52b85723b27b52bb9dfd370d0aeea6f6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-openai-chat/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.UpstreamCodec",
+      "sha256": "6c1423aa3f6fe69700c93dee879c534919d9347d0fe1f5d879c1da9f61d7b851",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-responses/pom.xml",
+      "sha256": "d7219a0d0955e96ad9d60ae4f3c4eff23acaea06eae6aa32986598c1c8e36d84",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-responses/src/main/java/io/github/leohou0430/llmgw/conversion/responses/ResponsesEntryCodec.java",
+      "sha256": "97ce33f1390d190b1d26fcb7bb83c93e54f84b91d69de8916e3047422f8e997f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/llmgw-conversion-responses/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.conversion.EntryCodec",
+      "sha256": "0c604978b5a05563003ff7f9471e9ec06ba84f69618cc1b94eb01a96e6534c76",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-conversion/pom.xml",
+      "sha256": "d0b7133410d156db1f125137a3f3a58ce9f3f1d5863fdffcc64a7503448266ef",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/pom.xml",
+      "sha256": "fb13f69459a47f749eb2d51fa8cfe13c5570657a0598fc0137a31112a9c179dc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/config/GatewayProperties.java",
+      "sha256": "3843354e107aec8237d7c94484d56518cce302c43a99fdd18e3b4778ab583c8c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/extension/ExtensionContext.java",
+      "sha256": "987167272bf7a330f8d9a8a7e75802a02eb5a398362f73293bf0e4c778b92d7c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/extension/ExtensionModule.java",
+      "sha256": "4cfe9ca74f3248fab1f69bf2f49974ff007b2e81217a7478197f5ea52fd80561",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/extension/ExtensionPoint.java",
+      "sha256": "09a9e596e1e8af51916616adbd2ba573b2f47c1aa1c8196c93b3e7d9210fc2bb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/extension/Extensions.java",
+      "sha256": "4af6390b1512ea180ea7ce03d5fa43dc2c2e5dcb96d72fe4ae0e517b92fc1e64",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/ApiKeyRegistry.java",
+      "sha256": "9696576c596af12ad07933e0d748a2c55a3aa4e76a559df6503a1085a0743e72",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/AuditSink.java",
+      "sha256": "054be23db3e0844af9bf2a248641278c22be585e136b16a2797cd31eed66f263",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/BudgetLedger.java",
+      "sha256": "248468b76dccabbf74b3e9c26544d1e6c0be936c65aa35ea96f8f02d38ada193",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/Embedder.java",
+      "sha256": "be2e62e085474ab4851a1fc7fcf12dc4f1639fb42ad1492f1cc8cbe587704923",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GatewayContext.java",
+      "sha256": "544ff5dda729b56a08186126cd6a73ecabb485217a78683ef9ee6d3106de71ed",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GatewayDecision.java",
+      "sha256": "8cbea83fb33afedcc9625a1624b201315ed815fa1f76ae384d775ddb663ba545",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GatewayPipeline.java",
+      "sha256": "ca60ea85bf30e0388d0c326be4001c866903169065966055ad22a6fde8caad17",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GenAiSpanSink.java",
+      "sha256": "db8c5d861e5212d95202ce26a4be9e96103774f64fe805c200aa3f45c62d7a21",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GovernanceChain.java",
+      "sha256": "46cef5f8dec3d38a05c6151ded39334b07b6ea76c9592b571a753811d8b77989",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/GovernanceUnavailableException.java",
+      "sha256": "feb49c9f04c897ed325a424b710f0e525dc0c914749a85b85666fde7a2c30820",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/Guardrail.java",
+      "sha256": "0a2358ec35e47c71dcf08c038d573b04f74054d0b8fc6604d75fa12eaafc7e25",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/KeyAdminService.java",
+      "sha256": "7f1ff6a3d9ef70765184f05e5a79e9ddc4d7ed5be057186ca1d20bb2b65a9453",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/KeyStore.java",
+      "sha256": "98647b7e55abfe473128d6e7f21ada3329fe89b6780a7ffeb818dc1a2ff99246",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/RequestLogSink.java",
+      "sha256": "c425484edfdb47380322c4c93ff3c85b7395caf06b0bb40e7bf270e96c6c4812",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/SemanticCache.java",
+      "sha256": "093c403ffba856920e8fdcee2abd1a2ad6b85aa5dd7544e938b389e69066a845",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/SnapshotStore.java",
+      "sha256": "8a2edbe4cbf2c6c3f9ec65a30792a6455875ca7908d0ce84caee6651324cc99b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/TokenLimiter.java",
+      "sha256": "d14053330d82ab763b8eee7622a9209346d4a97a1997634ecc19ea36e803a595",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/TokenValidator.java",
+      "sha256": "530e754420917bed01b05b64044e8d2c0cbfa2a8598b86ecd96bdc3118713245",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/governance/UsageLedger.java",
+      "sha256": "fb90e27c45f5b56ebddc0cddd2fff17773be737aa7aa46752d6d9253a408ef7b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/model/ModelCatalog.java",
+      "sha256": "9134bd5f400f68582e2d7d8927f7e2f03dc0e1fba21d71b48876b0b33515b7f5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/MultipartLimitException.java",
+      "sha256": "b13dc287aa2cbc6f458952123c0e369aced6a62ce153c2d0d6dee4739c18ba7c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/MultipartScanner.java",
+      "sha256": "60ac504aeb7fee1c9a9f83e39358778cfec06d2f464b37c11a194ee232331f85",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/MultipartUpload.java",
+      "sha256": "88be80a62820b24e0f03526a8d92ed56aaa52abef2ec79677a6f9085ae047831",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/Spool.java",
+      "sha256": "fe14faeb6ae9a0f64579e7d6db0d72c7d24129d0e3d6e115ba9ce5ef50c94942",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/SpoolLimitException.java",
+      "sha256": "5c85708096706ded83f317fd93c097deb97ec51533bc0b700f30b0c3ed7456f3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/multipart/SpoolManager.java",
+      "sha256": "1d99fed8576e87c1dc1479865428144610ebf27d7ff6126b3b8542a954874c3d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ChunkParser.java",
+      "sha256": "6f25251ea7e4667cba431dd17bbfd75612728eb2d0d7ecb12db012e886a0a445",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/DefaultProtocols.java",
+      "sha256": "88962c30996bb4de08382b28ca9f5787eb6bfc11d220191fa4ba267d6584f5c5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ImagesProtocol.java",
+      "sha256": "34ca7455b009ab08c43d4964168dcec2c60a7b66a8162d98a7e86f7ba56b4753",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/JsonProtocols.java",
+      "sha256": "f4e0d3a5243fb47084057d2da97be6cee8e610b1fc2a1bbee733aa45cccd23d3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/MessagesProtocol.java",
+      "sha256": "67db9a53a5f82a69c572c18b6063af69ebc280cff4b342633adbb67062591f25",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/MultipartProbe.java",
+      "sha256": "df7bec10e0a161bc1eb9bb73b7f7535c512a27923170f494b8ebac5c805cb47e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ParsedRequest.java",
+      "sha256": "73b1c0434e55da9b77492652fff04dac17580b07e5eca6be10ee5e70720ab443",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/Protocol.java",
+      "sha256": "00d6609d197bf7366fec54e85f868a1b54419b6cc3cff8ee0b82a37567890ca6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ProtocolCodec.java",
+      "sha256": "bfc624f59fa1e05b0e86a72a45a3747dc17af2d73c8463e15330866c0f99747f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ProtocolKind.java",
+      "sha256": "5f8f6de53d5f2dc84040dfab3fdd44a1431e7e5b762148baea7793027c61df9e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/Protocols.java",
+      "sha256": "c384361f2f70cd6614ab46201951deff9dee88ffb481445ec23ced3bb8afd300",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/ResponsesProtocol.java",
+      "sha256": "c23d245d4708a0ac136bd7b85254ac258f89417bac10107c8fb4c7485b3e4ed7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/protocol/VideosProtocol.java",
+      "sha256": "cb3acc5e09bbcf614c917d161cb5ae7c306c92e7d28aa08ab4b7f64e59cfc8ef",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/ConfigRouter.java",
+      "sha256": "e4461262259a9ef9f7e94a8976444d7671e283d694177b2ac6782b7e8259090f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/InMemoryRouteConfigSource.java",
+      "sha256": "80ad8a5353c6a86b0372d70a5a3bd1dfaef3969e07cbf28b84334fa315ad9733",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/InMemoryTaskRouteSticky.java",
+      "sha256": "571eaf1ebba7b527f52797fbc139c90455288d29f70238e6a7b890c8670ce131",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/Route.java",
+      "sha256": "1e4aaa6e25933f273fe0cc79a066aa4088a4b7dcbed05c8e335c6b9b2e9d7cef",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/RouteConfigSource.java",
+      "sha256": "be0e5a28815a1c7d0a6d3040d7ded08ec0392200729dda7e061592b0455f14e7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/RouteTable.java",
+      "sha256": "033c35bf6a5076e1eff53bc0264c2c09b13e57cc576abb2852306eab75e11849",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/Router.java",
+      "sha256": "096bee93721a8e4a7fb834cf00f43743db40753cef69993ee7ff490bfc7427b2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/routing/TaskRouteSticky.java",
+      "sha256": "3288f394d67ff6e21ebd6d38da39d4cecba1a8d5cfc76fc149ca4944d9eb3229",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/ByteChunk.java",
+      "sha256": "d65dcb7e314ea40894d6e93acbbc4ae8a5c8f348ed1b0a6824c3f642a004ba45",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/ByteStream.java",
+      "sha256": "03b1a9d91e41ddc5578d199f9db62b56e3284149857c389f125a3b359790a101",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/ChunkSink.java",
+      "sha256": "a63e771e67eb7821361b9a785d5cb2f43044b8ee74f28b2b7005f7c50688c99b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/CircuitBreaker.java",
+      "sha256": "2fbe0851d151232d0c72581346be2ae428da629e73cb268ec2302dbe8abbd705",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/CircuitOpenException.java",
+      "sha256": "5eeb29885d2e54bec5f550e8f6d711cf813bbd88367bb0da5f92975fb60907d6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/HeaderListener.java",
+      "sha256": "63fe8d2a69792bc2a49530415b994825e068519ddc58720f5d31bd4e2b16fdaa",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/HeaderPolicy.java",
+      "sha256": "a31b419e9bec3f2401f72f5bd5eb9005e9d0c3bc361298c0bc025af23aea68d2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/UpstreamMethod.java",
+      "sha256": "468274a3a6f16111b1390e200a42ad3c32545dd7e55127c772a89a9937138822",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/UpstreamRequest.java",
+      "sha256": "e60e015fbb1ead0a028c70e60514195bff061718fdd9a80f04f2708d39fda004",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/UpstreamStatusException.java",
+      "sha256": "bebbe1b16f5359477ea34f6f64f63596bbaaf3cdbbd62106d4a4974a9ac8bd78",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/upstream/UpstreamTimeoutException.java",
+      "sha256": "e60c6f34286b3f06f7458ca11edfc74adb8c2ae8880903c16ca4bed8f6d165d8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-core/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.protocol.Protocol",
+      "sha256": "127c042e261f5acf39bcd2786ccbd50f46023611990d28787259446865e1eb6c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/pom.xml",
+      "sha256": "8e0bf1153ed884dca8f4b252cac8908cf71c2410b5885ede740f1b0276b80c6e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/AbstractEngineConfiguration.java",
+      "sha256": "a095d02867fc08c3eb656b415d4e18e4631893488507fdb8d0bc1c724d01b034",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/BillableAttempt.java",
+      "sha256": "361181ce7cf966193aa9dfcf5090c57fefb5924e3277efb8ed5dda97cfcbcd94",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/BillableCall.java",
+      "sha256": "74d1fa7e1961ae7e7ebacccc18d7c21544fdf26135e4947bfc538475e2acfb95",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/CallLifecycle.java",
+      "sha256": "608338671b120065a308b1275a71b720141664ca4b8a6493321b8d558775b0b0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineHeaders.java",
+      "sha256": "96a86bf3f93b452b0e024528e82815a342d9c588dd4df31a3869e3bfc843f1cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineKind.java",
+      "sha256": "9f445fb94601da1d6ec69eb1ab9c5fa54928214e0d0b07eecbc237cdf83a02bb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineProfiles.java",
+      "sha256": "9fd0792d8c6a8b2d519c4d31c127f730fb9bfb53347528f404aeb3e93eef601b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineReasons.java",
+      "sha256": "6456ea819f1ef46dfffe864b140cca200bd465c2d79ceb3a1e49f996af796b26",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineRoutes.java",
+      "sha256": "45f38e6eaa0a8ea9c82134de52a1a0598a4c8bdb431d5782b66ec10f18f86273",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/EngineTimings.java",
+      "sha256": "aeb7b9e16a9d66c36dfc2376bb943fddfd5fb8487d8ca4e195ced28ea64e8732",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/ForwardingPolicy.java",
+      "sha256": "6f66562705093490c7635fca6e1a53cd3618d53a815489ad7074745cb21bf05b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/IdempotencyGate.java",
+      "sha256": "9a0f91950e57cca10af24c99c9802ae36d7790329cfaa3981a507fcab3f3407c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/MaintenanceGate.java",
+      "sha256": "7488a048f8cba209f5c9c8dffb3d704e5de0a72d67cb8d55bf7fc064516f0a51",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/SseChunkAccounting.java",
+      "sha256": "9ad816f68ba49786e5807d841e562150f5e866ed2fd86a9ecda7deacf9c12639",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-vt/pom.xml",
+      "sha256": "bace682db1f1c7a037294f3e1207c186532a46f34effcb8fec7a9b03163b1791",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-vt/src/main/java/io/github/leohou0430/llmgw/engine/vt/VirtualThreadEngineConfiguration.java",
+      "sha256": "8e4fda96ce1ce9fc061d9fe82104e87e7f1de81f5469aed10fdd5011b91afe47",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-vt/src/main/java/io/github/leohou0430/llmgw/engine/vt/VirtualThreadGatewayController.java",
+      "sha256": "2f5e13ae83853c13061f772bac42850d90d30929c2f6957ab783bf0fe6b42be3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-vt/src/main/java/io/github/leohou0430/llmgw/engine/vt/VirtualThreadMaintenanceFilter.java",
+      "sha256": "e342e1971821bd1aedb2e9752fe17139982431b89f0b91a37a969714830dcfa1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/pom.xml",
+      "sha256": "df94616f26766e2ebb7606bc3f535815b6dc8cf7600f458e4f1e08724590baac",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/DataBufferBodySource.java",
+      "sha256": "c34ba14745416962b1e934cd3dfa49a6d008190eb32783d00a9e138d625df413",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/SseResponseBuffers.java",
+      "sha256": "615e88489b03f742a15fc37bc9e4432ba8ba5a989cef31ea4758d5acc0000403",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/WebfluxCapacityAdmission.java",
+      "sha256": "8a5230f4afe9b5d6ae0e87ebc20fe134a341cd33c451857e44a6e01618dc9708",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/WebfluxEngineConfiguration.java",
+      "sha256": "a3ae79437262a53052915c1da175d29e6ff1710bc01a471d93066b0e29b7280e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/WebfluxGatewayController.java",
+      "sha256": "19e3222ad7fd33a66cd2ed0cc295fe82a655a485beb209c62f6250dc762dfc07",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-engine/pom.xml",
+      "sha256": "0214017b1191f73670451cfcb6ddb7ceb0959c9006f60cf803dd42f2521af615",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-api/pom.xml",
+      "sha256": "e54b738d298247009d445b030c2995921b07a23db3ad90ba08066589b7502f1e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-api/src/main/java/io/github/leohou0430/llmgw/governance/GovernanceLimits.java",
+      "sha256": "0b3ff17551d410095321fdaa2f28a311bbf63477a9b9549a01a6986f790a0386",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-api/src/main/java/io/github/leohou0430/llmgw/governance/GovernancePacks.java",
+      "sha256": "1b89a841ce8c829303139b9572959fd0e0554d69002db26baf9816d9a430a759",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-api/src/main/java/io/github/leohou0430/llmgw/governance/QuotaMath.java",
+      "sha256": "9eccf89c02bfbce457aa2ab05b5a736c0275e816327b2a2aa996442d49e4b14f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-api/src/main/java/io/github/leohou0430/llmgw/governance/UsageSummaries.java",
+      "sha256": "ac38a446f2cfdcfbf07baf1e734c66474c8713a82bb8a97edf4e2f7909d1ece0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/pom.xml",
+      "sha256": "095e2fcbb263044a913142491573207cb36c7d0c79a8833c87f028d89ea5dbbc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/AllowListHeaderPolicy.java",
+      "sha256": "be2d42770e5e1d5198c2bae8dd1e4de7b552d51b80723a3cda41ef6a07254e98",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/AtomicTokenLimiter.java",
+      "sha256": "0528a656c24e04388ffcbd06f860512b3448aac234bbdab548ff906f9a836845",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/CaffeineSemanticCache.java",
+      "sha256": "fd95a3fa9027ecc4eb40e4df9eeef19d5686a6cfc40ab7368d9d410afabaf195",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/ConfigModelCatalog.java",
+      "sha256": "60acd5502a6c81102e7e4be43feec5fb80979ec29f169fbf6a0ba2711eb86195",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/DefaultGovernanceChain.java",
+      "sha256": "94c8e3aac410c58829de906631020ce4b8a2a0e85508e31dea49af8a3ced3782",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/DefaultGovernanceModule.java",
+      "sha256": "cd36d5aa5ecd3bc826ec2fa1b2334e10a1949953379c07d30515276025eb118b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/DynamicGovernanceSettings.java",
+      "sha256": "3fa9443c2e507b27c853b845105e753eeca64a958ef43c5f92865951d1f7af11",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/GovernanceMetrics.java",
+      "sha256": "e07219cfcd7e564c6aab7a6dca4e6d72cf095caea263c6e9e608b558b217c43d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/GuardrailChain.java",
+      "sha256": "c0c0cded1fb8a95f1c92fa850b92c951fe6d297f419269a8f047acd2ca627cd7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/HttpEmbedder.java",
+      "sha256": "40c6d6f436a776d197f19382466d8501cf8028dd0587b1292a130e490b8e62e2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/HttpGuardrail.java",
+      "sha256": "5eed60d16bb10184378fe0cf4e36058b78012e30e031fbe939579c7c6e8f29da",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryApiKeyRegistry.java",
+      "sha256": "98891ba8ffeb26845f48fadaccea27b31454465642baa5a01de70d7cd440885e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryAuditSink.java",
+      "sha256": "4c536ead51a763cc943ebe7f605173cd30fa95cf16c96d104fcacc227cbdd7a6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryBudgetLedger.java",
+      "sha256": "aa8709c238d39b60236c7d2809cba7080b8aca2a53bdf489fb1b0f1560703e85",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryRequestLog.java",
+      "sha256": "fa89664d095e86028ed63a96a117e70ffe4723f57c883d562b978d3fdcd19996",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryUsageLedger.java",
+      "sha256": "fbee13a04d1ab17e87b07fb8932cf3f93cde153472d0313fa2a63698b21d12a7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/InMemoryVectorStore.java",
+      "sha256": "a0d91e482b6413f9b045f9c1f410357e371057980f84f63737c8c4838f3e6896",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/JsonKeyStore.java",
+      "sha256": "d1c14b513b72c3e04c1176dffc2c509574677b4f3b30355ea4ebad60f256f3c7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/JsonSnapshotStore.java",
+      "sha256": "6b91674a18a3e923c36342a997db04430aee1a9b2c8e1a77fa6c400bfc616c7a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/JwtTokenValidator.java",
+      "sha256": "e522643885c9bd90f53c3b855021a04d3ad08aa904279dd24252e1db5b101572",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/ManagedApiKeyRegistry.java",
+      "sha256": "8fd3d5e01939cfbf18b64de0b02dbc0acebd06be67e3651ce8ea61029884a807",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/PatternGuardrail.java",
+      "sha256": "3bb5f815df5c4317050c07977e5d76b07d7c4727d233dd43091f3eb948ad492e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/WindowedCircuitBreaker.java",
+      "sha256": "958df4c7746078adba177a2ca023ea4686f0d291caa5033a6d0e272e1e4f1ee2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-default/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "61fcd9a274a093f14284ae0a29c39b31715b34f25139567e66799d3590587f7e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/pom.xml",
+      "sha256": "d107f29961962e2df5fb00b992b0fd2a38b6e3e35c6b76cddecd922c19ace5e1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisApiKeyRegistry.java",
+      "sha256": "0104989d444053a51ed4e908b8e303406a060599d26dd26a674f6f4a056e0cab",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisCircuitBreaker.java",
+      "sha256": "3abfb9892e885d4f6b7aa5fe2e0e49a1dbf6bdadbadb18d005710c11f9f5f1c9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisFailurePolicy.java",
+      "sha256": "5a8a2630b26b7184581e63d2cb131abed034d5e0fa920407ff48e67949ef7519",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisGovernanceModule.java",
+      "sha256": "928e79cc8dcfa5ca2f9dfae0923fb9a6b2ff83877a129749c0491e7ad55e2467",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisScripts.java",
+      "sha256": "c7941bd9861f949db7e68bdb15d92809195730345d485784140cc7427066d747",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisSemanticCache.java",
+      "sha256": "d8c58c3e4212bf9fe3f341805bae7d87de3469a425eefd195b7fe42e0287922b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisTaskRouteSticky.java",
+      "sha256": "d9b6b54ca8e2c3831bfec5f0654ef041faedb0b1ded4b35db775e3addeef080a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisTokenLimiter.java",
+      "sha256": "436fc390e841c7697c3ad6da559de197fc358e7cc57cbfa6c96b6ab2f4049f39",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/java/io/github/leohou0430/llmgw/governance/redis/RedisUsageLedger.java",
+      "sha256": "ce57bdc8cf745da3b99e3cec673708c2a471a66127781037875f9d30891631c1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/llmgw-governance-redis/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "5b7c0f3f465460ee002fbfad85dd6ed821e1c35ee7ca608124a155aac47d7150",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-governance/pom.xml",
+      "sha256": "3ec7e1244546fbd0b77c06eb0eae88ed4f1ae2cccb45dee681539122de20fb83",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-api/pom.xml",
+      "sha256": "e5bc5e66c684c910067a581e70807c353baef390f8ea0620f030e1fc198ad34c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-api/src/main/java/io/github/leohou0430/llmgw/idempotency/IdempotencyStore.java",
+      "sha256": "c0a07b6a1add6ec3b2151980e16df702956535cbd1fc7e2bf0eef73033453c81",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-sqlite/pom.xml",
+      "sha256": "b8989e247f37c0cc897bd60f0132b966c7436da038108d9b365fec73c0f550a8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-sqlite/src/main/java/io/github/leohou0430/llmgw/idempotency/sqlite/IdempotencyMigrations.java",
+      "sha256": "c11baab4675f544c9bba67268af75f729d3b17eec7783e8db08ae4518292b737",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-sqlite/src/main/java/io/github/leohou0430/llmgw/idempotency/sqlite/SqliteIdempotencyModule.java",
+      "sha256": "b5e9184534d39876439fd81819a5777f38fa382aac4cdb286147df11e2a50f61",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-sqlite/src/main/java/io/github/leohou0430/llmgw/idempotency/sqlite/SqliteIdempotencyStore.java",
+      "sha256": "fdee87c01650a71c8f0c4dffc47122849be2b420766d5ad0ebd5d0925baa52ac",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/llmgw-idempotency-sqlite/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "e0f42ac0de22d048335dd6ff5b8f29eb0c54da828970b4adc00e42de56b7e8e9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-idempotency/pom.xml",
+      "sha256": "65e055594e34744928d14f075fd91357493318fff1d87dc2c6828ca270903d32",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/pom.xml",
+      "sha256": "97c70bf3fccd94a7a9a51b52d2b9cdd652fcfe976f35f2a0c121711f8550125d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Account.java",
+      "sha256": "083dbf3fadcca111426688114e51f1e8beb961ba438ea3af8723d59552307db6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/AccountStore.java",
+      "sha256": "2fcbb05f39ef86a00bc7bcbd16d89a7953be10ae6f97b777ad8e1efb21692a22",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Action.java",
+      "sha256": "44322ac614b07931166c625e4306a461058e0a2c32310705a3e7c123a524b054",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/AuthorizationService.java",
+      "sha256": "f1e391799995d1812133c91ba76019130396a201ecaca08e524aae98204fbaf2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/CsrfTokenService.java",
+      "sha256": "a2392df5d8b6ec834ab351c242a3851bf6af7a2157b5008aef63f4181729802d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Decision.java",
+      "sha256": "3b68e5d357c580f475842cb9004863e68301ef500a4455cec0365736723ddbd8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/IssuedCredential.java",
+      "sha256": "346700d87162290591495bbf165fde738ca1226105e25f4bf73f503af7444966",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/LoginRateLimiter.java",
+      "sha256": "e037634974187683c136f8d58da568d0ffc13a2c51c72f73c8d8d094059b3fe4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/PasswordHasher.java",
+      "sha256": "c0d6f514a3ad0c03a4e72e63587ab92a34f4bb1e68d3b130b6e905d9487c75f7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Role.java",
+      "sha256": "55768c5631d9c157b600d43ca959ce8a0dd347321913b1cc2f337fcaaad05005",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Scope.java",
+      "sha256": "a99f6a2a7360a832ad6bcf7eb333aeefc45980e34cd36ac00669cf969012698a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Session.java",
+      "sha256": "e3991a1968559683da5ef3f45d7a768e4b423910792be2bcda8aa392165fba95",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/SessionStore.java",
+      "sha256": "2edd68f464a9500a69c592e5419dfb319d2b0ceeba271415d7161be645833780",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Subject.java",
+      "sha256": "f68e6657c0ef6c0662fa061fa8a85209e4e5a9160db3aa79a71e84d30b38fadb",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-api/src/main/java/io/github/leohou0430/llmgw/identity/Target.java",
+      "sha256": "73289da819a32c17aacccdc748f9d8d5e7a58ed4ac0a09dcbd26fde2f1550b46",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/pom.xml",
+      "sha256": "731341c09d86d1d8af552ad52265436358fb2ffeafc2fd000815ae8926d932a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/AdministratorBootstrap.java",
+      "sha256": "2adb85483083ead4f9d928772d16c7e31f321079aa032dd065ec4e9500113d34",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/AuthOutcome.java",
+      "sha256": "a2d334b972e08a643660d7c7d4c955002aaa64d029e2a2e7c87b941926aa1984",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/AuthenticatedRequest.java",
+      "sha256": "af30fa471cec0630abe0bc52ab81f6076d5ead202bf1423a1d117de01da0ddcc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/CredentialIssuer.java",
+      "sha256": "96f8b1e4241b62f7d6d612d464fa11002b084de20673382264f7d67b35f830dd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/FixedWindowRateLimiter.java",
+      "sha256": "137ad556eda548887af3b04e2cc905b1aa64e1888dfd8d9910aae1c627d81d77",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/HmacCsrfTokenService.java",
+      "sha256": "e3b560a51c422e2f89f9ab99c00a7f46c06d1e4209d9590d8acf548bd897eb2f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/InMemoryAccountStore.java",
+      "sha256": "7ade94503d99347fd37f84bcff126bf3bab44ac3675a9bbacc4cc954c514a5c9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/InMemorySessionStore.java",
+      "sha256": "f0c931e6507948d4fce5a7a8b695e7265addbe8c28c72657dca8e87a99a811cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/ManagedKeyService.java",
+      "sha256": "8243658242696845d0f455c6be35127164d6352f0c435baceddd36c550f4c54f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/Pbkdf2PasswordHasher.java",
+      "sha256": "b1e7aaa53795a16f1427cfdadaa29320894dd7961532c977da1bb8e28f8a3e0b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/RbacAuthorizationService.java",
+      "sha256": "79a274beeac039057f722807e67597bed45b69791ad7f9596d2f42c0123b9940",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/RequestAuthorizer.java",
+      "sha256": "65d9a5b61e279cba46d6ffa7377ff7deda3cd1c6768fb7211428a9d2435793e6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/llmgw-identity-default/src/main/java/io/github/leohou0430/llmgw/identity/SessionService.java",
+      "sha256": "cc17b47b74bac9316c62e5b748bef42a83cdb6294b41801bc46a9f1e7c6ffb09",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-identity/pom.xml",
+      "sha256": "8f04581a2d269f90fd919bf1ef228f48b5f3e7f6018ba72d78baadbd4d8f736f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/pom.xml",
+      "sha256": "aab7312a74a3dff90135af27e475c0ae585f0bd056458281cc96269dedfd98a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpAccessPolicy.java",
+      "sha256": "03cc9db2272b0d183f341d61fa15b4ec256981ceb2910a83e92f1c3d52c74898",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpGatewayService.java",
+      "sha256": "3025f19c75d24fd6adaabf1ab2c3a5bf3a630a8bd742c2ffb8716b0f96582d35",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpHttpRequest.java",
+      "sha256": "13e8fa1538c4b7f819911c7accdb83aa094039b7a954da4773a54f76b774c77e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpHttpResponse.java",
+      "sha256": "3825c147d133d827b25a272c028e49da680dfac7245eed1361aa02248b9798cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpProtocol.java",
+      "sha256": "c8bb8966f575c1cae540e14c4e25dffd6e0118e38c155a358ff44eaa2771c46a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpRule.java",
+      "sha256": "ac444c4eab43cc2c180d7e8e1932bf0ee1ae46fbb1e0d5122d92d9ac65f3adc0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpServerDef.java",
+      "sha256": "c4cd790755bb53f9e0c03ac5ecd418a12ee4a6db296b65bb3853e1a1bae9c4a3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-api/src/main/java/io/github/leohou0430/llmgw/mcp/McpSettings.java",
+      "sha256": "d00f23861c290fe1b878fc16f23710ac57f8e2eab5a9aaf32c2655f3a986305f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-default/pom.xml",
+      "sha256": "34a9d713862c62bad979b822fda6b57a95f974c8c3beed2ba77c7c453fd13ed7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-default/src/main/java/io/github/leohou0430/llmgw/mcp/defaultgate/ConfiguredMcpAccessPolicy.java",
+      "sha256": "e172155bb059c47179e3046317a9381bcb62796784b05510c0efa0089c8119ff",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-default/src/main/java/io/github/leohou0430/llmgw/mcp/defaultgate/DefaultMcpGatewayService.java",
+      "sha256": "98ac12122a5f7423bc04f9cd522cff36f42520adb4bb81f0bb8f434fa9f1f93b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-default/src/main/java/io/github/leohou0430/llmgw/mcp/defaultgate/McpGatewayModule.java",
+      "sha256": "d6661f34614e56e4ea487f2136ac08e4aa23a8e3c49c99edc7381a6136f6fca5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/llmgw-mcp-default/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "459a1b320e96d328c2a07a300c377e130890a623a673c27c016d8dbefa6c40a8",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-mcp/pom.xml",
+      "sha256": "20483364c004df81786091fbf529b14c9e8631444f62cb54b80a1c7fd2251740",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-api/pom.xml",
+      "sha256": "04a1a6613d2cbe796409b989ccfe114eb8db863c280884fe547f9dbd0a3d277b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-api/src/main/java/io/github/leohou0430/llmgw/persistence/DatabaseContext.java",
+      "sha256": "ed0b5171f612d7074f626eaff42f84e15e412790fbd3a09c7789fdc96e0c84f0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-api/src/main/java/io/github/leohou0430/llmgw/persistence/PayloadRecordStore.java",
+      "sha256": "bc6b6853a9360fbfcf297ec150895256e1820b0b5c98d9bad2df69f330f0e0b6",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-api/src/main/java/io/github/leohou0430/llmgw/persistence/PayloadStoreUnavailableException.java",
+      "sha256": "81c2a4f3bf18b67aabd0c85af962f26dedbbeb6d0f7c94a3e5645b0cd1f265c0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/pom.xml",
+      "sha256": "2cc7a328b17ac686f926529f465fb1a5a2d649f28b02469fa7ecc15d8b538b5e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/AuditedChange.java",
+      "sha256": "83d5a774f8d6f74db354bd0bd13d790a84a5ef90eede4be8404f37daf05ae1ea",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/BoundedObservationQueue.java",
+      "sha256": "299e7029b5b58a186ad6cbc876e96884d152bf0d2181b3c24e8718fbde6a8608",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/Migration.java",
+      "sha256": "aa895415ee5633da144caa771a74e0e0f13b005a0c7c28ca3d65d1ff10ec69f1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/Migrations.java",
+      "sha256": "440470c6f2a6e999e34066b5a6f1c7f6bea99647b062bcbb77937167177317d5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/OnlineBackup.java",
+      "sha256": "39bf60ba29cf1fcbcef0359b80ae1aa9efd84d6fffd5bba775300197cbd39c88",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/RetentionPolicy.java",
+      "sha256": "00081281e7c10713185d2d778aaa89e56612ecf797409c567f5f568e9e458576",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SchemaMigrator.java",
+      "sha256": "7f74558103d6065f7931e29a268b3da8f9d7378373e01029d5de4aebfb95b045",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteConfig.java",
+      "sha256": "b302c2dcad4408a564f90a3cd592821ed1ce7efbd8e709c95abe0f995465e1b7",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteContext.java",
+      "sha256": "ed3a7fca09b53800ec8ed70318b6edbd68d36505184cb7afe15e5b48180afe72",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteErrors.java",
+      "sha256": "0d8a6a079bec903c6cc8a7faae05eba0179867da3aedd1793d8d891cfe994093",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteKeyStore.java",
+      "sha256": "1e27d03a3900f66e392b68ce1aa5f5631c6459e5d1c7f4fa7275470b0870f1cd",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteModule.java",
+      "sha256": "b04f2a5887c77f29d58459417ab08b1a357c7e94f1f3b7f8888ecbc6e8aeaf47",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqlitePayloadRecordStore.java",
+      "sha256": "d17c3d273830d49caf6ea2cf865693b8fc7a531cd7f9519daa7e45df8eab8108",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqliteUsageLedger.java",
+      "sha256": "224a36fefbd848b5d4f0e57a6cc74196e5eed5b6a10f3c949c0db5319e04fe43",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/StorageGuard.java",
+      "sha256": "3fba96c2f8634a71078926a1d6f03d43fa74c0b95161f5665d9b4f821b146764",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/StorageLimitException.java",
+      "sha256": "7d0d4e3e5cb1b76c3516b50a873070b3cd83888a9bbe4dd0478fcd896209ba4d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/TokenUsageMigration.java",
+      "sha256": "ec037f9b53fcbee6e74fa18193a1190ae31f0bd1e42c330bc8c53a6274b5865a",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/llmgw-persistence-sqlite/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "c459111f35011ef636546e78a5ad517b8041b3838a1bd7079c0d0171e3665541",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-persistence/pom.xml",
+      "sha256": "828d86996bc2ad7130b218a1866aa74470c2064b2d6382490e2df322519dba52",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-anthropic/pom.xml",
+      "sha256": "578fadba159aa9ea1f05806b4c51d435521a634eb6a12e7ac113bb3420d55401",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-anthropic/src/main/java/io/github/leohou0430/llmgw/provider/anthropic/AnthropicAuthenticator.java",
+      "sha256": "670f1b9f60022ccada51fffbc43c70df2d67af6cd3a59ada987d78400129830f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-anthropic/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.provider.UpstreamAuthenticator",
+      "sha256": "4e2da590b487d7273024b9264edfc1d809ef1f462e07f8ea8d6fcbf1e0232481",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-api/pom.xml",
+      "sha256": "04c85ba895a56054bb3abe4b2c6f7756b154bcbf67f018a3fa3aebe46eef120b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-api/src/main/java/io/github/leohou0430/llmgw/provider/ProviderVerifier.java",
+      "sha256": "b8980978ae985ab5ceb1bd0bb74daa76a9a342231ca18a7c0b69116f78406e7b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-api/src/main/java/io/github/leohou0430/llmgw/provider/UpstreamAuthenticator.java",
+      "sha256": "9b5d45191bb4916c2b20b6901b58e1193e8deedd41a2988578afd96f957d3677",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-api/src/main/java/io/github/leohou0430/llmgw/provider/UpstreamProvider.java",
+      "sha256": "3fcf2562d8070da2939bb331d49523d3614bbe0020c29412b80323af5e296fbc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-gemini/pom.xml",
+      "sha256": "e91b941535dae5e76022b748a632caa15d4d784f2a49c82477d8ed4f06393b41",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-gemini/src/main/java/io/github/leohou0430/llmgw/provider/gemini/GeminiAuthenticator.java",
+      "sha256": "36200c929f7c40020d293c8054a7c720f8852d775b69a26c73e0ec0aa2466114",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-gemini/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.provider.UpstreamAuthenticator",
+      "sha256": "5d03d85a1eb96156e174ae67ecbad3eda5e9d08ecd5fc4ecd2182c50d4888b9c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/pom.xml",
+      "sha256": "2de0729b12338e20fd57729a5c0d3d5f4a8bb1170131280af19e1ab9f1f10577",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/java/io/github/leohou0430/llmgw/provider/http/jdk/BlockingSseBodySubscriber.java",
+      "sha256": "8a97ae64ea4a0b4771972ca79eae28eb9bfc98bb7c40052cc4f30a1ed3f20c65",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/java/io/github/leohou0430/llmgw/provider/http/jdk/JdkHttpModule.java",
+      "sha256": "3b8f353b126e8d416deeb9ae6a6d2e6c710c2616b5a9b3fd6aff4e6aa6283c5d",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/java/io/github/leohou0430/llmgw/provider/http/jdk/JdkHttpUpstream.java",
+      "sha256": "bff6e56435b2e102732543a1e1096f359784d9239faf30bff517e88dd89781d2",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/java/io/github/leohou0430/llmgw/provider/http/jdk/SseLineDecoder.java",
+      "sha256": "de882613fd7a84bb5dd1f9432790a015286aff9a73d5de6df6c0a41b5da23ba1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/java/io/github/leohou0430/llmgw/provider/http/jdk/SseLineLimitSubscriber.java",
+      "sha256": "aca9ca5cbad24fb484c6292a461b98b07d72b427a4abc57b0ee3e2a8c522dc87",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-http-jdk/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "6139e52b08add56249a41fc5599412200d3793c528f5af299885e4c7ca67da35",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai-sdk/pom.xml",
+      "sha256": "ef5813cd2707ee8c29ccb5c1cef58b9dd083e522dc8f27b7aad1eb1615b93d30",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai-sdk/src/main/java/io/github/leohou0430/llmgw/provider/openai/sdk/OpenAiSdkVerifier.java",
+      "sha256": "cae3480f2286152fc9cba86d9a35a47be94fb1428737487541d95f4c99e8e746",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai-sdk/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.provider.ProviderVerifier",
+      "sha256": "2c90c6b070f4225f2c7072f006c297d4986bdd94f68612c01b15521293c6ced4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai/pom.xml",
+      "sha256": "3c9f1034003d689c8f7f78f2fc4d825bcf04bb693bac608e5e5c23bb94534e4c",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai/src/main/java/io/github/leohou0430/llmgw/provider/openai/OpenAiAuthenticator.java",
+      "sha256": "d379975d1c3c6ba95ee7b17e07dc0eec5e72fe648ee10a956ff0177275dc6585",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/llmgw-provider-openai/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.provider.UpstreamAuthenticator",
+      "sha256": "ee532817dfbe0379a7a11507b6504da57a6e98be488aac799095cdf3555bbedc",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-provider/pom.xml",
+      "sha256": "ca4c92e684d5231df220ac1016fcd7a7c7bf52a2ba57cff81be5af9a7e1aa5f1",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/pom.xml",
+      "sha256": "666307aa1f42e27e44864537fb06681d3f5c49b1a6e2bc83760c65b92ab2a7f3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordedEvent.java",
+      "sha256": "65ba07b68f04c12ab7da4725e8806797b65accba10e1a17277119ef7d26025b5",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingEntry.java",
+      "sha256": "76d79eb76a8f9de205fe7acfbd6cf1cb3d9fe698ae916bcd8b000738d418d40e",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingHandle.java",
+      "sha256": "394efaa7165033fb49b6894c7c21b9443e4737816b1bb8dd36c51b6081f649fa",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingOutcome.java",
+      "sha256": "e47d640d96fa4660e015fce1252344d5fac6373264570a7d8a8af3f85a2ea908",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingOwner.java",
+      "sha256": "8a287950f0cc3d64d4ea670f5341b4f4e4ad677d588619470a2c06d13ad5dbb0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingPage.java",
+      "sha256": "9e371e517f2fffbde407d5b34ab821e47b1e80e7fedf908157ff59ab2f47e346",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingStart.java",
+      "sha256": "66b08ad9d36cf77ed776e1774ebb3218bb9d35b784d134a47ea89b2039c21872",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingStore.java",
+      "sha256": "fcbe4b3fe2c8fe167b067add9af27fcd758ea265b3b1847fbbd0f024a7d26800",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-local/pom.xml",
+      "sha256": "864e56cf669d89ec47be49f61084f38d46c05c33d7c6d8716c30093b06ce5f42",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-local/src/main/java/io/github/leohou0430/llmgw/recording/local/LocalRecordingStore.java",
+      "sha256": "8cd67aa2d74b7f69954391a269777440ab29fb378e652da8de2dff9f39d9a34f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-local/src/main/java/io/github/leohou0430/llmgw/recording/local/RecordingModule.java",
+      "sha256": "7ec96ac3bb22e49e76caf475462f7723d17bc0ceb6304b610e4c0dcde0cc9dc4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-local/src/main/java/io/github/leohou0430/llmgw/recording/local/RecordingSanitizer.java",
+      "sha256": "51b0ba9aea91856c0ebca2c4be3841a0b9c0ad53a36ef842ce51c1b344289a59",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/llmgw-recording-local/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.core.extension.ExtensionModule",
+      "sha256": "67c8fd28c1a7f7acbddccfdc039a2e1c9d16257d3ac0d5e699bbf00d3c72db33",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-recording/pom.xml",
+      "sha256": "a4d5cdf7123bb8855d9f52564ef7d6fc1431ff36a561fbbf1fc89751e5ba78d4",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-api/pom.xml",
+      "sha256": "089cbd35118eec4383b3e39ec049f064ab6f0c8f753b7281aec6c63e1658fd1f",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-api/src/main/java/io/github/leohou0430/llmgw/tokenizer/TokenCounter.java",
+      "sha256": "724082434bb52002fac911ac173ed87a1b547113b1a158788112507d3143fff0",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-heuristic/pom.xml",
+      "sha256": "99000d32d473cb2d083c2ab2d7a18b9737aa38d6f125b4a2196e0c002353abe3",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-heuristic/src/main/java/io/github/leohou0430/llmgw/tokenizer/heuristic/HeuristicTokenCounter.java",
+      "sha256": "5f9120bf4adab35a5ec1fd81c99d56dd985006835190d6dfe7caf77cdf3f7115",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-heuristic/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.tokenizer.TokenCounter",
+      "sha256": "0da4084c9eb61c144a411e06c7d52c1413d3845e64fa348a649c6324b74fbfa9",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-jtokkit/pom.xml",
+      "sha256": "a1dfe7c8b3d85699579123927d495c07c7a12111a8527a83fb081fdf9dd6aaed",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-jtokkit/src/main/java/io/github/leohou0430/llmgw/tokenizer/jtokkit/JtokkitTokenCounter.java",
+      "sha256": "d76b873a18a3a41c709b191cf720a968dac02244dbb5c40cd968eb9aedc1ca0b",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/llmgw-tokenizer-jtokkit/src/main/resources/META-INF/llmgw/extensions/io.github.leohou0430.llmgw.tokenizer.TokenCounter",
+      "sha256": "98dff30681bd4d5f20f08b8f3b4bbc3961fb4ae9650827a3c0c994fd0fcfb477",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "llmgw-tokenizer/pom.xml",
+      "sha256": "6371468e264cdf8ce1a971665e8cfe3bcd719be14a4888bdbfd458c4c0017927",
+      "native_snapshot_matches": true
+    },
+    {
+      "file": "pom.xml",
+      "sha256": "d5f567cf336b42c86ed12084342e6b96db63f046ca61c86e57c79fac54af4184",
+      "native_snapshot_matches": true
+    }
+  ],
+  "snapshot_mismatches": []
+}

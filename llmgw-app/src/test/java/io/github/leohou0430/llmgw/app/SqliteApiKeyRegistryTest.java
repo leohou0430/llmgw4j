@@ -1,15 +1,26 @@
 package io.github.leohou0430.llmgw.app;
 
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
-import io.github.leohou0430.llmgw.core.governance.*;
-import io.github.leohou0430.llmgw.identity.*;
-import io.github.leohou0430.llmgw.identity.local.*;
-import io.github.leohou0430.llmgw.persistence.sqlite.*;
+import io.github.leohou0430.llmgw.core.governance.ApiKeyRegistry;
+import io.github.leohou0430.llmgw.identity.Role;
+import io.github.leohou0430.llmgw.identity.Scope;
+import io.github.leohou0430.llmgw.identity.Subject;
+import io.github.leohou0430.llmgw.identity.Target;
+import io.github.leohou0430.llmgw.identity.local.CredentialIssuer;
+import io.github.leohou0430.llmgw.identity.local.ManagedKeyService;
+import io.github.leohou0430.llmgw.identity.local.RbacAuthorizationService;
+import io.github.leohou0430.llmgw.persistence.sqlite.Migrations;
+import io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigrator;
+import io.github.leohou0430.llmgw.persistence.sqlite.SqliteContext;
+import io.github.leohou0430.llmgw.persistence.sqlite.SqliteKeyStore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
-import java.util.*;
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.List;
+import java.util.Set;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SqliteApiKeyRegistryTest {
 

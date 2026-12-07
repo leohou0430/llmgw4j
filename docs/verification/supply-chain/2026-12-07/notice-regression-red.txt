@@ -1,0 +1,27 @@
+....F......
+======================================================================
+FAIL: test_notices_keep_original_license_bytes_but_exclude_java_classes (test_supply_chain.RuntimeBomTest.test_notices_keep_original_license_bytes_but_exclude_java_classes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/bin/test_supply_chain.py", line 113, in test_notices_keep_original_license_bytes_but_exclude_java_classes
+    self.assertEqual(["BOOT-INF/lib/lib-2.jar:META-INF/LICENSE.txt"], [item["source"] for item in bundled])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['BOO[36 chars].txt'] != ['BOO[36 chars].txt', 'BOOT-INF/lib/lib-2.jar:annotations/Lic[63 chars]ass']
+
+Second list contains 2 additional elements.
+First extra element 1:
+'BOOT-INF/lib/lib-2.jar:annotations/License.class'
+
+- ['BOOT-INF/lib/lib-2.jar:META-INF/LICENSE.txt']
+?                                               ^
+
++ ['BOOT-INF/lib/lib-2.jar:META-INF/LICENSE.txt',
+?                                               ^
+
++  'BOOT-INF/lib/lib-2.jar:annotations/License.class',
++  'BOOT-INF/lib/lib-2.jar:licenses/Implementation.class']
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.075s
+
+FAILED (failures=1)

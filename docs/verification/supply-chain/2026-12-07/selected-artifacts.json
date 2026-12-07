@@ -1,0 +1,17 @@
+{
+  "default_jar": {
+    "file": "llmgw-app/target/llmgw-app-0.5.1.jar",
+    "sha256": "55f13dc001aa9e0fea143754f39f141525cbcb8324b79e7c78f7c13f8fcc390a"
+  },
+  "native": [
+    {
+      "file": "bin/native/llmgw-webflux",
+      "sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+    },
+    {
+      "file": "bin/native/llmgw-vt",
+      "sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+    }
+  ],
+  "historical_default_jar": "preserved unchanged; never used for patched regression evidence"
+}

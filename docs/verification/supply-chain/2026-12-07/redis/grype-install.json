@@ -1,0 +1,7 @@
+{
+  "tool": "grype",
+  "version": "0.122.1",
+  "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_darwin_amd64.tar.gz",
+  "archive_sha256": "8063aef11b52e6da342068aa6980e92f40b28849eff990c8375a0a8e6b6dfbc5",
+  "binary_sha256": "ca82c975f0788c9fa5a882c5eaa4b848e9d2c7c7d28d20519eadfe3cdc9a22f4"
+}

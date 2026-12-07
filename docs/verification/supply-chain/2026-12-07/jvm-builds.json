@@ -1,0 +1,62 @@
+[
+  {
+    "name": "default",
+    "command": [
+      "mvn",
+      "-B",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 360.86,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-default.jar",
+    "sha256": "55f13dc001aa9e0fea143754f39f141525cbcb8324b79e7c78f7c13f8fcc390a",
+    "note": "default build precedes optional-only overrides; runtime graph and actual hashes unchanged, see optional-default-invariance.json"
+  },
+  {
+    "name": "redis",
+    "command": [
+      "mvn",
+      "-B",
+      "-Predis",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 249.05,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-redis.jar",
+    "sha256": "5938d44ee74efc0ff447c75472182075ad669acd36a91af764832ad725f60396"
+  },
+  {
+    "name": "combined",
+    "command": [
+      "mvn",
+      "-B",
+      "-Predis,jtokkit,otel",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 217.26,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-combined.jar",
+    "sha256": "c6e76f674172a4ebf73727bfe22a7dbd5afbda51888908ef996325bf47742474"
+  }
+]

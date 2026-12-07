@@ -1,6 +1,6 @@
 package io.github.leohou0430.llmgw.app;
 
-import io.github.leohou0430.llmgw.catalog.*;
+import io.github.leohou0430.llmgw.catalog.ResourceEntry;
 import io.github.leohou0430.llmgw.catalog.local.LocalResourceCatalog;
 import io.github.leohou0430.llmgw.control.local.AesGcmSecretCipher;
 import io.github.leohou0430.llmgw.control.local.StaticRootKey;
@@ -9,7 +9,8 @@ import io.github.leohou0430.llmgw.core.routing.Route;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class EncryptedResourceCatalogTest {
 

@@ -26,7 +26,7 @@ mvn -B -Predis clean verify                # Redis profile 同样执行 JUnit
 mvn -B -Predis,jtokkit,otel clean verify   # 组合 profile（CI 同样执行）
 ```
 
-默认产物：`llmgw-app/target/llmgw-app-0.5.1.jar`。
+默认产物：`llmgw-app/target/llmgw-app-0.5.2.jar`。
 `-Predis` 只在显式启用时才把 `llmgw-governance/llmgw-governance-redis` 链入 fat jar；
 默认 jar 不含任何 Redis 依赖，这是刻意保持的边界。
 
@@ -80,6 +80,7 @@ Provider 与 tokenizer 均已采用聚合/api/实现模块，不能再恢复平�
 bash bin/check-module-layout.sh
 python3 bin/check-native-boundaries.py
 python3 -m unittest discover -s bin -p 'test_native_*.py'
+python3 -m unittest discover -s bin -p 'test_module_layout.py'
 mvn -B clean verify
 mvn -B -Predis,jtokkit,otel clean verify
 ```
@@ -89,8 +90,8 @@ HTTP 回归可用 `LLMGW_TEST_JAR=/absolute/path/verified.jar` 固定被测产�
 ## 3. 两个数据面
 
 ```bash
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar --spring.profiles.active=webflux
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar --spring.profiles.active=vt
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar --spring.profiles.active=webflux
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar --spring.profiles.active=vt
 ```
 
 同一套 `llmgw-governance/llmgw-governance-default` 治理层驱动两条数据面。
@@ -136,6 +137,13 @@ java -jar llmgw-app/target/llmgw-app-0.5.1.jar --spring.profiles.active=vt
   仅限一次性只读构建（如产物复验），不要作为常规跳过手段。风格固定为
   Tab 缩进、120 列，格式化器不接受项目级配置调整——代码适配格式化器，
   而不是反过来。
+- Java 规范由根 POM 的 Checkstyle 3.6.0 / 引擎 14.5.0 在 `validate` 阶段强制，
+  覆盖生产和测试源码。规则集中在 `config/checkstyle/checkstyle.xml`，检查显式及有效导入、
+  命名、修饰符、空 catch/语句和 equals/hashCode；缩进与括号仍由 spring-javaformat 管理。
+  空 catch 必须说明有意忽略的原因，不以异常变量改名豁免。无目录级抑制。
+  根目录运行 `mvn -B validate`；子模块也可直接运行，例如
+  `cd llmgw-core && mvn -B validate`，`.mvn/` 确保规则从仓库根定位。
+  `python3 bin/check-java-style-gate.py` 在临时副本验证合法 Java 25 语法、生产/测试违规阻断及规则缺失失败。
 
 ## 6. 性能数字规矩（重要）
 
@@ -163,3 +171,38 @@ java -jar llmgw-app/target/llmgw-app-0.5.1.jar --spring.profiles.active=vt
 
 本项目采用 **Apache License 2.0**。提交 PR 即表示你同意你的贡献按同一许可证发布，
 并确认你有权提交这些代码。
+
+## 9. 产物供应链检查
+
+先完成对应 profile 的 `clean verify`，再生成 Maven 依赖图和实际分发 JAR 的清单：
+
+```sh
+python3 bin/install-grype.py --dir /tmp/llmgw-grype-tools
+mvn -B -pl llmgw-app -am org.cyclonedx:cyclonedx-maven-plugin:makeBom
+python3 bin/check-supply-chain.py \
+  --jar llmgw-app/target/llmgw-app-0.5.2.jar --bom llmgw-app/target/bom.json \
+  --out /tmp/llmgw-supply-chain-default --grype /tmp/llmgw-grype-tools/grype \
+  --vex config/supply-chain/tomcat-cluster.vex.json
+```
+
+Redis/组合包在构建和 `makeBom` 两步分别携带 `-Predis` / `-Predis,jtokkit,otel`，
+每次使用新的输出目录。输出的 `resolved.cdx.json` 保留解析依赖图；`runtime.cdx.json`
+只列实际 `BOOT-INF/lib`，记录每个嵌套 JAR 的 SHA-256。外部 JAR 摘要必须匹配，
+打包工具注入的组件由 `config/supply-chain/packaging-components.json` 按官方制品摘要核对；
+新增或不匹配的组件会失败，不能根据文件名猜 Maven 坐标。
+
+`notices/index.json` 对应去重后的原始 LICENSE/NOTICE/COPYING 文件，许可证声明与全文
+保存在 SBOM 中。该步骤核对声明和随包材料，不作许可证兼容性认证。`--inventory-only`
+仅生成清单，会明确记录未执行漏洞检查，CI/release 不使用此选项。
+
+Grype 固定版本并校验下载摘要；首次运行需要下载漏洞库，可通过 `GRYPE_DB_CACHE_DIR`
+指定缓存目录。无效数据库、缺少 GitHub/NVD 数据源、扫描错误，以及未解释的 High/Critical
+或未知级别漏洞都会失败。中低级别仍保留在报告中。
+
+唯一当前 VEX 是 Tomcat 11.0.29 的 CVE-2026-133325：扫描前核对组件版本，并遍历应用类和
+所有嵌套 JAR，确认没有 Tribes/HA 集群代码。引入集群类、改变版本或更换声明都会使该例外失败。
+这是未签名的本地产物评估，原始匹配和适用性理由仍留在报告中。升级 Tomcat 后须重新核对并清理
+过时 VEX；当 Boot BOM 已管理修复版本时移除根 POM 的临时 `tomcat.version` 覆盖。
+
+CI 检查三种 JVM 包并归档报告；发布工作流为默认/Redis 包准备供应链附带包，内含清单、原始
+声明和扫描结果。远端运行结果以对应 Actions 记录为准。

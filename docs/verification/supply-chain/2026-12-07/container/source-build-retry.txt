@@ -1,0 +1,378 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 992B 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-25
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 269B 0.0s done
+#4 DONE 0.2s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/4] FROM docker.io/library/maven:3.9-eclipse-temurin-25
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:25-jre
+#7 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.31MB 0.7s done
+#5 DONE 0.9s
+
+#8 [build 2/4] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/4] COPY . .
+#9 DONE 6.9s
+
+#10 [build 4/4] RUN mvn -q -B  clean verify
+#10 302.8 SLF4J(W): No SLF4J providers were found.
+#10 302.8 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 302.8 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 451.1 16:24:08.240 [netty-completion-test] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [57151b3a] Error [java.io.IOException: client closed during DONE write] for HTTP POST "/v1/chat/completions", but ServerHttpResponse already committed (200 OK)
+#10 451.3 16:24:08.477 [netty-completion-test] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [de579ff] Error [java.io.IOException: client closed during DONE write] for HTTP POST "/v1/chat/completions", but ServerHttpResponse already committed (200 OK)
+#10 453.7 16:24:10.880 [boundedElastic-2] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [342beaf6] Error [java.lang.UnsupportedOperationException] for HTTP POST "/v1/chat/completions", but ServerHttpResponse already committed (200 OK)
+#10 455.7 16:24:12.878 [boundedElastic-3] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [14d1737a] Error [java.lang.UnsupportedOperationException] for HTTP POST "/v1/audio/speech", but ServerHttpResponse already committed (200 OK)
+#10 455.8 16:24:12.974 [boundedElastic-3] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [33f4c769] Error [java.lang.UnsupportedOperationException] for HTTP POST "/v1/audio/transcriptions", but ServerHttpResponse already committed (200 OK)
+#10 461.7 16:24:18.860 [virtual-120] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [1592e540] Error [java.lang.UnsupportedOperationException] for HTTP POST "/v1/files", but ServerHttpResponse already committed (200 OK)
+#10 462.4 16:24:19.569 [boundedElastic-1] ERROR org.springframework.web.server.adapter.HttpWebHandlerAdapter -- [540212be] 500 Server Error for HTTP POST "/v1/files"
+#10 462.4 java.lang.IllegalStateException: governance unavailable
+#10 462.4 	at io.github.leohou0430.llmgw.engine.webflux.FilesStreamingUploadTest.synchronousGovernanceFailureStillReleasesTheUploadSpool(FilesStreamingUploadTest.java:214)
+#10 462.4 	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+#10 462.4 Error has been observed at the following site(s):
+#10 462.4 	*__checkpoint ⇢ io.github.leohou0430.llmgw.engine.webflux.WebfluxCapacityAdmission@476c137b
+#10 462.4 	*__checkpoint ⇢ HTTP POST "/v1/files" [ExceptionHandlingWebHandler]
+#10 462.4 Original Stack Trace:
+#10 462.4 		at io.github.leohou0430.llmgw.engine.webflux.FilesStreamingUploadTest.synchronousGovernanceFailureStillReleasesTheUploadSpool(FilesStreamingUploadTest.java:214)
+#10 462.4 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+#10 462.4 		at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+#10 462.4 		at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+#10 462.4 		at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+#10 462.4 		at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+#10 462.4 		at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+#10 462.4 		at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+#10 462.4 		at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+#10 462.4 		at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+#10 462.4 		at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+#10 462.4 		at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+#10 462.4 		at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+#10 462.4 		at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+#10 462.4 		at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+#10 462.4 		at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+#10 462.4 		at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+#10 462.4 		at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+#10 462.4 		at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+#10 462.4 		at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+#10 462.4 		at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+#10 462.4 		at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+#10 462.4 		at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+#10 462.4 		at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+#10 462.4 		at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+#10 462.4 		at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+#10 462.4 		at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+#10 462.4 		at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+#10 462.4 		at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+#10 462.4 		at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+#10 462.4 		at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+#10 462.4 		at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+#10 462.4 		at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+#10 462.4 		at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+#10 462.4 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+#10 462.4 		at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+#10 462.4 		at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+#10 462.4 		at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+#10 462.4 		at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+#10 462.4 		at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+#10 462.4 		at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+#10 462.4 		at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+#10 462.4 		at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+#10 462.4 		at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+#10 462.4 		at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+#10 462.4 		at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+#10 506.7 SLF4J(W): No SLF4J providers were found.
+#10 506.7 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 506.7 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 777.3 SLF4J(W): No SLF4J providers were found.
+#10 777.3 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 777.3 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 777.9 WARNING: A restricted method in java.lang.System has been called
+#10 777.9 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.2.1/sqlite-jdbc-3.53.2.1.jar)
+#10 777.9 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 777.9 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 777.9 
+#10 792.2 SLF4J(W): No SLF4J providers were found.
+#10 792.2 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 792.2 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 792.5 WARNING: A restricted method in java.lang.System has been called
+#10 792.5 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.2.1/sqlite-jdbc-3.53.2.1.jar)
+#10 792.5 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 792.5 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 792.5 
+#10 847.9 SLF4J(W): No SLF4J providers were found.
+#10 847.9 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 847.9 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 849.6 WARNING: A restricted method in java.lang.System has been called
+#10 849.6 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+#10 849.6 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 849.6 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 849.6 
+#10 898.7 SLF4J(W): No SLF4J providers were found.
+#10 898.7 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 898.7 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 899.5 WARNING: A restricted method in java.lang.System has been called
+#10 899.5 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+#10 899.5 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 899.5 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 899.5 
+#10 908.9 SLF4J(W): No SLF4J providers were found.
+#10 908.9 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 908.9 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 909.2 WARNING: A restricted method in java.lang.System has been called
+#10 909.2 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+#10 909.2 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 909.2 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 909.2 
+#10 923.8 SLF4J(W): No SLF4J providers were found.
+#10 923.8 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+#10 923.8 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+#10 924.3 WARNING: A restricted method in java.lang.System has been called
+#10 924.3 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+#10 924.3 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 924.3 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 924.3 
+#10 1000.3 WARNING: A restricted method in java.lang.System has been called
+#10 1000.3 WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/root/.m2/repository/org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar)
+#10 1000.3 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#10 1000.3 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#10 1000.3 
+#10 1014.5 16:33:31.588 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1014.5 16:33:31.629 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1014.5 16:33:31.634 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 4 ms
+#10 1015.0 16:33:32.163 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1015.0 16:33:32.164 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1015.0 16:33:32.164 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+#10 1015.2 16:33:32.376 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1015.2 16:33:32.376 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1015.2 16:33:32.376 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+#10 1015.5 16:33:32.671 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1015.5 16:33:32.672 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1015.5 16:33:32.672 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+#10 1015.7 16:33:32.906 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1015.7 16:33:32.906 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1015.7 16:33:32.907 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+#10 1016.0 16:33:33.178 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+#10 1016.0 16:33:33.179 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+#10 1016.0 16:33:33.179 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+#10 1016.2 16:33:33.356 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35941
+#10 1017.5 16:33:34.679 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36251
+#10 1017.6 16:33:34.773 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36631
+#10 1017.7 16:33:34.861 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35799
+#10 1017.8 16:33:34.963 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43913
+#10 1017.9 16:33:35.071 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 33469
+#10 1017.9 16:33:35.119 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46415
+#10 1017.9 16:33:35.124 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37575
+#10 1017.9 16:33:35.137 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36687
+#10 1018.0 16:33:35.183 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40533
+#10 1018.0 16:33:35.253 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37143
+#10 1018.1 16:33:35.292 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46779
+#10 1018.1 16:33:35.346 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46247
+#10 1018.2 16:33:35.361 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38989
+#10 1018.2 16:33:35.375 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37665
+#10 1018.2 16:33:35.388 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39203
+#10 1018.2 16:33:35.405 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38595
+#10 1018.2 16:33:35.418 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38929
+#10 1018.2 16:33:35.438 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43341
+#10 1018.3 16:33:35.471 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39391
+#10 1018.3 16:33:35.512 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39299
+#10 1018.3 16:33:35.549 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 33171
+#10 1018.4 16:33:35.583 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 45035
+#10 1018.4 16:33:35.616 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35267
+#10 1018.4 16:33:35.642 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34719
+#10 1018.5 16:33:35.693 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43505
+#10 1018.5 16:33:35.732 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 42565
+#10 1018.6 16:33:35.776 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 42323
+#10 1018.6 16:33:35.806 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43011
+#10 1018.6 16:33:35.842 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 33485
+#10 1018.7 16:33:35.881 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46021
+#10 1018.7 16:33:35.921 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38253
+#10 1018.7 16:33:35.954 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37289
+#10 1018.8 16:33:35.992 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38583
+#10 1018.8 16:33:36.029 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43207
+#10 1018.9 16:33:36.074 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40841
+#10 1018.9 16:33:36.113 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41575
+#10 1018.9 16:33:36.147 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39457
+#10 1019.0 16:33:36.177 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43791
+#10 1019.0 16:33:36.220 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41923
+#10 1019.0 16:33:36.237 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 45481
+#10 1019.0 16:33:36.250 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36381
+#10 1019.1 16:33:36.269 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35983
+#10 1019.1 16:33:36.281 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37017
+#10 1019.1 16:33:36.294 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 42089
+#10 1019.1 16:33:36.308 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43425
+#10 1019.1 16:33:36.322 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36813
+#10 1019.1 16:33:36.352 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35307
+#10 1019.2 16:33:36.366 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46799
+#10 1019.2 16:33:36.378 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44529
+#10 1019.2 16:33:36.398 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35109
+#10 1019.2 16:33:36.451 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34051
+#10 1019.3 16:33:36.498 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41513
+#10 1019.3 16:33:36.535 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41569
+#10 1019.3 16:33:36.563 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46305
+#10 1019.4 16:33:36.596 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38309
+#10 1019.4 16:33:36.623 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41169
+#10 1019.4 16:33:36.649 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40681
+#10 1019.5 16:33:36.685 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43817
+#10 1019.5 16:33:36.717 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35395
+#10 1019.6 16:33:36.751 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43939
+#10 1019.6 16:33:36.778 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38245
+#10 1019.6 16:33:36.810 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43511
+#10 1019.7 16:33:36.853 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44011
+#10 1019.7 16:33:36.883 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 45441
+#10 1019.7 16:33:36.917 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34359
+#10 1019.8 16:33:36.950 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44453
+#10 1019.8 16:33:36.961 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38595
+#10 1019.8 16:33:36.971 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43091
+#10 1019.8 16:33:36.982 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38855
+#10 1019.8 16:33:36.992 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40393
+#10 1019.8 16:33:37.002 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39293
+#10 1019.8 16:33:37.012 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36249
+#10 1019.8 16:33:37.022 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34011
+#10 1019.8 16:33:37.031 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38589
+#10 1019.9 16:33:37.046 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44439
+#10 1019.9 16:33:37.073 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38125
+#10 1019.9 16:33:37.113 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43681
+#10 1020.0 16:33:37.150 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44691
+#10 1020.1 16:33:37.193 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37505
+#10 1020.1 16:33:37.204 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35123
+#10 1020.1 16:33:37.213 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40265
+#10 1020.1 16:33:37.223 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43189
+#10 1020.1 16:33:37.233 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 33979
+#10 1020.1 16:33:37.253 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34483
+#10 1020.1 16:33:37.268 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36313
+#10 1020.1 16:33:37.278 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44909
+#10 1020.1 16:33:37.287 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37947
+#10 1020.1 16:33:37.299 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44945
+#10 1020.1 16:33:37.310 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34759
+#10 1020.2 16:33:37.325 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37705
+#10 1020.3 16:33:37.372 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34247
+#10 1020.3 16:33:37.401 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 43231
+#10 1020.4 16:33:37.480 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 35877
+#10 1020.4 16:33:37.511 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 45189
+#10 1020.4 16:33:37.523 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36145
+#10 1020.4 16:33:37.556 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 46863
+#10 1020.4 16:33:37.570 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41813
+#10 1020.4 16:33:37.582 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 38813
+#10 1020.4 16:33:37.599 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37533
+#10 1020.4 16:33:37.636 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44141
+#10 1020.5 16:33:37.665 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 34683
+#10 1020.5 16:33:37.703 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39453
+#10 1020.6 16:33:37.735 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 37233
+#10 1020.6 16:33:37.747 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 42627
+#10 1020.6 16:33:37.757 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44945
+#10 1020.6 16:33:37.768 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40945
+#10 1020.6 16:33:37.779 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 44075
+#10 1020.6 16:33:37.790 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40221
+#10 1020.6 16:33:37.803 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40709
+#10 1020.6 16:33:37.817 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 36909
+#10 1020.6 16:33:37.829 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 39159
+#10 1020.7 16:33:37.845 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 41793
+#10 1020.7 16:33:37.870 [main] INFO io.github.leohou0430.llmgw.app.MockUpstreamServer -- Mock upstream listening on port 40637
+#10 1023.7 2026-12-07T16:33:40.829Z  INFO 3526 --- [llmgw] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 25.0.4.1 with PID 3526 (started by root in /src/llmgw-app)
+#10 1023.7 2026-12-07T16:33:40.838Z  INFO 3526 --- [llmgw] [           main] o.a.maven.surefire.booter.ForkedBooter   : The following 1 profile is active: "vt"
+#10 1027.7 2026-12-07T16:33:44.899Z  INFO 3526 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+#10 1027.8 2026-12-07T16:33:44.962Z  INFO 3526 --- [llmgw] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+#10 1027.8 2026-12-07T16:33:44.963Z  INFO 3526 --- [llmgw] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.29]
+#10 1028.0 2026-12-07T16:33:45.138Z  INFO 3526 --- [llmgw] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4203 ms
+#10 1032.8 2026-12-07T16:33:49.972Z  INFO 3526 --- [llmgw] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+#10 1033.1 2026-12-07T16:33:50.218Z  INFO 3526 --- [llmgw] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 41109 (http) with context path '/'
+#10 1033.1 2026-12-07T16:33:50.247Z  INFO 3526 --- [llmgw] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 10.845 seconds (process running for 42.782)
+#10 1033.7 2026-12-07T16:33:50.855Z  INFO 3526 --- [llmgw] [omcat-handler-0] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+#10 1033.7 2026-12-07T16:33:50.856Z  INFO 3526 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+#10 1033.7 2026-12-07T16:33:50.859Z  INFO 3526 --- [llmgw] [omcat-handler-0] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+#10 1033.9 2026-12-07T16:33:51.093Z  INFO 3526 --- [llmgw] [           main] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+#10 1033.9 2026-12-07T16:33:51.101Z  INFO 3526 --- [llmgw] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+#10 1034.0 2026-12-07T16:33:51.153Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 45563
+#10 1034.1 2026-12-07T16:33:51.199Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 42425
+#10 1034.2 2026-12-07T16:33:51.418Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 37537
+#10 1034.2 2026-12-07T16:33:51.442Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 42379
+#10 1034.3 2026-12-07T16:33:51.463Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 35345
+#10 1034.3 2026-12-07T16:33:51.480Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 34127
+#10 1034.3 2026-12-07T16:33:51.502Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 35555
+#10 1034.3 2026-12-07T16:33:51.519Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 39261
+#10 1034.4 2026-12-07T16:33:51.541Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 42229
+#10 1034.4 2026-12-07T16:33:51.569Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 40701
+#10 1034.4 2026-12-07T16:33:51.586Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 44123
+#10 1034.5 2026-12-07T16:33:51.648Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 36377
+#10 1034.6 2026-12-07T16:33:51.802Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 34745
+#10 1034.7 2026-12-07T16:33:51.912Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 45617
+#10 1034.7 2026-12-07T16:33:51.928Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 40361
+#10 1034.7 2026-12-07T16:33:51.944Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 39377
+#10 1034.8 2026-12-07T16:33:51.963Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 45799
+#10 1034.8 2026-12-07T16:33:51.980Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 36527
+#10 1034.8 2026-12-07T16:33:51.999Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 35407
+#10 1034.8 2026-12-07T16:33:52.015Z  INFO 3526 --- [llmgw] [           main] i.g.l.llmgw.app.MockUpstreamServer       : Mock upstream listening on port 32771
+#10 1039.2 2026-12-07T16:33:56.455Z  WARN 3526 --- [llmgw] [           main] s.c.a.AnnotationConfigApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'gatewayRuntime' defined in io.github.leohou0430.llmgw.app.GatewayRuntimeConfiguration: Failed to instantiate [io.github.leohou0430.llmgw.core.extension.ExtensionContext]: Factory method 'gatewayRuntime' threw exception with message: unknown extension 'missing-module' for io.github.leohou0430.llmgw.core.extension.ExtensionModule; available: [approval-sqlite, billing-sqlite, control-sqlite, conversion, idempotency-sqlite, in-memory, jdk-http, mcp-default, recording-local, sqlite, test-policy]
+#10 1040.2 2026-12-07T16:33:57.308Z  INFO 3526 --- [llmgw] [           main] i.g.l.l.g.inmemory.JsonKeyStore          : Restored 2 runtime API key(s) from /tmp/junit-479094222032218009/legacy-false.json
+#10 1040.4 2026-12-07T16:33:57.551Z  INFO 3526 --- [llmgw] [           main] i.g.l.l.g.inmemory.JsonKeyStore          : Restored 2 runtime API key(s) from /tmp/junit-479094222032218009/legacy-true.json
+#10 DONE 1114.7s
+
+#11 [stage-1 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/4] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 10001 llmgw     && useradd --uid 10001 --gid llmgw --no-create-home --shell /usr/sbin/nologin llmgw     && install -d -o llmgw -g llmgw -m 0700 /app/data
+#12 CACHED
+
+#13 [stage-1 4/4] COPY --from=build /src/llmgw-app/target/llmgw-app-0.5.1.jar /app/llmgw.jar
+#13 DONE 0.2s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 2.1s done
+#14 writing image sha256:1b4aedd538a78bb30d19652e10b2e339fdab9c23e7a808ae2f08e5c12bc57207 done
+#14 naming to docker.io/library/llmgw-supply-chain:tomcat-fixed 0.0s done
+#14 DONE 2.1s

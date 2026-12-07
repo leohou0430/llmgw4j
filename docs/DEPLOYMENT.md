@@ -1,4 +1,4 @@
-# llmgw4j 部署指南（v0.5.0）
+# llmgw4j 部署指南（v0.5.2）
 
 > v0.5.0 使用项目内原生 SPI。内部 API、模块及 Redis 配置升级方式见 [扩展与迁移说明](EXTENSIONS.md)。
 
@@ -72,6 +72,24 @@ server {
 `docker compose up --build` 仅绑定 `127.0.0.1:8080`，保留演示 key 与 mock。
 不要将这个演示配置原样转为公网生产部署。
 
+镜像以专用 UID/GID `10001:10001` 运行，JAR 与 `/app` 保持只读权限，
+只有 `/app/data`（0700）作为持久可写目录；Java 临时文件仍需要可写的 `/tmp`。
+新建 Docker 命名卷会继承该数据目录的所有权。绑定宿主目录或复用旧 root 所有的卷时，
+先离线备份，再由宿主/卷管理员将该卷目录及其中的数据库、WAL/SHM和录制文件
+移交给 `10001:10001`；不要通过 `chmod 777` 或改回 root 用户绕过权限。
+容器可以配合只读根文件系统、`/tmp` tmpfs 与 `/app/data` 数据卷运行。
+SQLite JDBC 需要在临时目录解压并加载本地库，`/tmp` tmpfs 应显式配置
+`rw,exec,nosuid,nodev`；Docker 默认的 `noexec` tmpfs 会阻止数据库初始化。
+
+本地验证非 root 权限、两引擎 JSON/SSE、控制面登录及持久卷重启：
+
+```sh
+docker build -t llmgw-container-test .
+python3 bin/smoke-container.py --image llmgw-container-test
+```
+
+脚本只创建并清理本次随机命名的容器和数据卷，使用合成管理员身份，不访问真实供应商。
+
 ## Redis 治理包
 
 ```bash
@@ -81,8 +99,8 @@ docker compose -f docker-compose.yml -f docker-compose.redis.yml up --build
 docker build --build-arg MAVEN_PROFILES=-Predis -t llmgw4j:redis .
 ```
 
-Redis 包替换 `TokenLimiter` / `UsageLedger` / `CircuitBreaker` / `ApiKeyRegistry` /
-`SemanticCache` / `TaskRouteSticky`，任务归属与路由绑定可跨副本共享。
+原生 Redis 包提供 `TokenLimiter` / `UsageLedger` / `CircuitBreaker` / `ApiKeyRegistry` /
+`SemanticCache` / `TaskRouteSticky` 实现；当前应用仅启用适用的治理替换，Key 与累计 token 账本保持 SQLite 权威。独立 SPI 的共享状态能力不代表应用支持多副本。
 Redis 服务使用 AOF 数据卷，但仍需自行定义备份、故障恢复和一致性验证方案。
 **金额 `BudgetLedger`、请求日志与快照文件仍为本地实现，不提供分布式财务级预算。**
 Redis提供可选限流、熔断和缓存等能力，密钥、累计token账本和发布路由仍以本实例SQLite为权威。部署范围为单进程，不运行多个网关共享SQLite；独立Redis原生SPI的历史迁移说明见配置文档。
@@ -115,15 +133,17 @@ gateway:
 
 容器将文件挂载到 `/app/config/application.yml`；提供非空强随机管理与客户端凭据、
 真实上游地址和密钥。`SPRING_PROFILES_ACTIVE` 仍只选择 `webflux` 或 `vt` 数据面。
-不要使用占位演示 key，不要关闭生产治理，也不要启用当前内建账本无法可靠支持的金额预算。
+不要使用占位演示 key，不要关闭生产治理，也不要启用生产模式禁止的旧
+`api-keys[].budget-micro-usd` / `group-budgets[]` 估算预算。租户预付费使用独立的
+SQLite 持久账本，配置价格、充值与未知费用对账见[控制面操作](control-plane-operations.md)。
 生产校验不是财务对账保证；对供应商最终收费仍须保留对账与告警。
 
 ## 生产清单
 
 - [ ] `gateway.production=true`，管理 token 和客户端 key 已配置且不是示例值
 - [ ] 前置 TLS、`/admin` 内网隔离，数据面端口不直接暴露公网
-- [ ] 明确 token 配额允许估算偏差；没有把内存金额账本当作硬预算
-- [ ] 多副本明确使用 Redis 构建与运行配置，并验证跨副本 token 配额及资源归属
+- [ ] 明确 token 配额允许估算偏差；没有把旧内存估算预算或持久金额账本当作供应商账单硬封顶
+- [ ] 保持单进程部署，数据库、暂存与录制目录由实例独占；启用 Redis 不代表支持多副本共享 SQLite
 - [ ] 审核依赖故障时返回 503；缓存、向量检索等优化能力可独立降级
 - [ ] 超时结果未知时不自动重复提交付费操作
 - [ ] 观测：`-Potel` + OTLP collector；配好指标、告警和审计保留策略
@@ -133,17 +153,17 @@ gateway:
 
 `main` CI 执行默认、Redis 和 Redis/jtokkit/otel 组合 profile 的 clean verify、真实 Redis JUnit、YAML/OpenAPI/模块布局、Python 基准测试，以及双引擎契约、隔离和管理/JWT 鉴权回归。
 
-tag 必须与 Maven 版本一致（本版 `v0.5.0` / `0.5.0`）。推送 tag 后，Release workflow 先验证默认 JAR 及契约，再验证 Redis JAR；随后构建 Linux amd64 WebFlux native 并运行其流式错误与多协议契约。全部通过后才统一发布默认/Redis JAR、native、文档包及 SHA256SUMS。VT native 及其他平台需自行构建；native 契约不等于性能复测。
+tag 必须与 Maven 版本一致（本版 `v0.5.2` / `0.5.2`）。推送 tag 后，Release workflow 先验证默认 JAR 及契约，再验证 Redis JAR；随后分别构建 Linux amd64 WebFlux 和 VT native，并运行各自的协议、流式、鉴权、计费与恢复契约。全部通过后才统一发布默认/Redis JAR、两种 native、文档包及 SHA256SUMS。其他平台需自行构建；native 契约不等于性能复测。
 
 ```sh
 git push origin main
 # 等待 main CI 通过后再标记已经验证的 commit
-git tag -a v0.5.0 -m 'llmgw4j v0.5.0'
-git push origin v0.5.0
+git tag -a v0.5.2 -m 'llmgw4j v0.5.2'
+git push origin v0.5.2
 gh run list --workflow release.yml
 ```
 
-[版本说明](releases/v0.5.0.md)列出资产和兼容边界。发布产物下载后校验 SHA256SUMS；日志和 Actions 的 commit SHA 是验收依据，不能只看 tag 存在。本流程不发布容器镜像或 Maven Central；后者需要另行配置签名、命名空间、凭据及部署插件并独立验收。
+[版本说明](releases/v0.5.2.md)列出资产和兼容边界。发布产物下载后校验 SHA256SUMS；日志和 Actions 的 commit SHA 是验收依据，不能只看 tag 存在。本流程不发布容器镜像或 Maven Central；后者需要另行配置签名、命名空间、凭据及部署插件并独立验收。
 
 ### 资源和内存限制补充
 

@@ -1,0 +1,1 @@
+PASS repeated formatting leaves all 562 module Java source files unchanged

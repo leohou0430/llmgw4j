@@ -1,0 +1,26 @@
+{
+  "artifact": "container-default.jar",
+  "sha256": "04a5e1a38dad7e36ddaf90ca996dd9ceaec53bcde663faefcf6d392b7b711215",
+  "runtime_archives": 147,
+  "notice_entries": 280,
+  "license_scope": "declared licenses and original bundled notices; compatibility is not certified",
+  "vulnerability_status": "passed",
+  "vex_proof": {
+    "vulnerability": "CVE-2026-133325",
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+    "absent_class_prefixes": [
+      "org/apache/catalina/tribes/",
+      "org/apache/catalina/ha/"
+    ],
+    "artifact_sha256": "04a5e1a38dad7e36ddaf90ca996dd9ceaec53bcde663faefcf6d392b7b711215"
+  },
+  "severities": {},
+  "scanner_version": "0.122.1",
+  "database": {
+    "schemaVersion": "v6.1.10",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-07T00:24:14Z_1796624964.tar.zst?checksum=sha256%3A78c2acbe4df16b06bb03f7803e072cd852fcbfc24024b961954e92a123455205",
+    "built": "2026-12-07T06:29:24Z",
+    "valid": true
+  },
+  "ignored_findings": 1
+}

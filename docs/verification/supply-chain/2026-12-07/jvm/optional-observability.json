@@ -1,0 +1,9 @@
+{
+  "artifact": "llmgw-app-0.5.1-combined.jar",
+  "artifact_sha256": "c6e76f674172a4ebf73727bfe22a7dbd5afbda51888908ef996325bf47742474",
+  "engines": [
+    "webflux",
+    "vt"
+  ],
+  "exit_code": 0
+}

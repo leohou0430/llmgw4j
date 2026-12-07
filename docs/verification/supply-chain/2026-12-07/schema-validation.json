@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "default",
+    "schema": "CycloneDX 1.6 official Draft7 schema",
+    "documents_validated": 2,
+    "notice_hashes_verified": 280
+  },
+  {
+    "profile": "container",
+    "schema": "CycloneDX 1.6 official Draft7 schema",
+    "documents_validated": 2,
+    "notice_hashes_verified": 280
+  },
+  {
+    "profile": "redis",
+    "schema": "CycloneDX 1.6 official Draft7 schema",
+    "documents_validated": 2,
+    "notice_hashes_verified": 282
+  },
+  {
+    "profile": "combined",
+    "schema": "CycloneDX 1.6 official Draft7 schema",
+    "documents_validated": 2,
+    "notice_hashes_verified": 288
+  }
+]

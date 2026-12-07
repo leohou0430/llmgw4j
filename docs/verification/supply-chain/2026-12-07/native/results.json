@@ -1,0 +1,156 @@
+[
+  {
+    "engine": "webflux",
+    "scenario": "stream-errors",
+    "exit_code": 0,
+    "seconds": 152.8,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "multi-protocol",
+    "exit_code": 0,
+    "seconds": 54.59,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "heartbeat-deadline",
+    "exit_code": 0,
+    "seconds": 8.1,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "retry-deadline",
+    "exit_code": 0,
+    "seconds": 6.92,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "sse-line-limit",
+    "exit_code": 0,
+    "seconds": 7.14,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "observability",
+    "exit_code": 0,
+    "seconds": 8.65,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "control-plane",
+    "exit_code": 0,
+    "seconds": 30.16,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "jwt-auth",
+    "exit_code": 0,
+    "seconds": 6.36,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "mcp",
+    "exit_code": 0,
+    "seconds": 7.27,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "gemini",
+    "exit_code": 0,
+    "seconds": 5.41,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "webflux",
+    "scenario": "billing",
+    "exit_code": 0,
+    "seconds": 7.76,
+    "binary_sha256": "0819cc54e370b7dd0d8e6310be114510446b44f04e85a1e384c35f28fedbed0b"
+  },
+  {
+    "engine": "vt",
+    "scenario": "stream-errors",
+    "exit_code": 0,
+    "seconds": 100.27,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "multi-protocol",
+    "exit_code": 0,
+    "seconds": 35.61,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "heartbeat-deadline",
+    "exit_code": 0,
+    "seconds": 3.22,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "retry-deadline",
+    "exit_code": 0,
+    "seconds": 1.53,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "sse-line-limit",
+    "exit_code": 0,
+    "seconds": 1.79,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "observability",
+    "exit_code": 0,
+    "seconds": 5.48,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "control-plane",
+    "exit_code": 0,
+    "seconds": 9.06,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "jwt-auth",
+    "exit_code": 0,
+    "seconds": 1.86,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "mcp",
+    "exit_code": 0,
+    "seconds": 1.98,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "gemini",
+    "exit_code": 0,
+    "seconds": 1.86,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  },
+  {
+    "engine": "vt",
+    "scenario": "billing",
+    "exit_code": 0,
+    "seconds": 2.4,
+    "binary_sha256": "bd0094f20530b9b507960fcde57bced3f78c8f1cb694265a3c8b9e58bf99e8c4"
+  }
+]

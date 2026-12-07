@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "$WORKSPACE/bin/smoke-container.py", line 93, in <module>
+    verify(args.image, selected_engine)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/bin/smoke-container.py", line 19, in verify
+    docker("run", "--rm", "--entrypoint", "sh", image,
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           "-ec", 'test "$(id -u)" != 0')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/bin/smoke-container.py", line 15, in docker
+    return subprocess.check_output(["docker", *args], text=True).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 587, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['docker', 'run', '--rm', '--entrypoint', 'sh', 'llmgw4j:v13-test', '-ec', 'test "$(id -u)" != 0'] returned non-zero exit status 1.

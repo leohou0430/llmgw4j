@@ -1,6 +1,5 @@
 package io.github.leohou0430.llmgw.billing.sqlite;
 
-import io.github.leohou0430.llmgw.billing.BillingLedger;
 import io.github.leohou0430.llmgw.persistence.sqlite.Migrations;
 import io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigrator;
 import io.github.leohou0430.llmgw.persistence.sqlite.SqliteContext;

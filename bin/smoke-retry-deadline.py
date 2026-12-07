@@ -130,7 +130,7 @@ def verify(artifact, engine, binary=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--jar', type=Path, default=Path(os.environ.get(
-        'LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.1.jar')))
+        'LLMGW_TEST_JAR', ROOT / 'llmgw-app/target/llmgw-app-0.5.2.jar')))
     parser.add_argument('--binary', type=Path)
     parser.add_argument('--engine', choices=['webflux', 'vt'])
     args = parser.parse_args()

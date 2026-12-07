@@ -1,19 +1,31 @@
 package io.github.leohou0430.llmgw.mcp.defaultgate;
 
-import io.github.leohou0430.llmgw.approval.ApprovalService;
 import io.github.leohou0430.llmgw.approval.sqlite.SqliteApprovalService;
-import io.github.leohou0430.llmgw.mcp.*;
-import io.github.leohou0430.llmgw.persistence.sqlite.*;
+import io.github.leohou0430.llmgw.mcp.McpAccessPolicy;
+import io.github.leohou0430.llmgw.mcp.McpHttpRequest;
+import io.github.leohou0430.llmgw.mcp.McpHttpResponse;
+import io.github.leohou0430.llmgw.mcp.McpRule;
+import io.github.leohou0430.llmgw.mcp.McpServerDef;
+import io.github.leohou0430.llmgw.mcp.McpSettings;
+import io.github.leohou0430.llmgw.persistence.sqlite.Migrations;
+import io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigrator;
+import io.github.leohou0430.llmgw.persistence.sqlite.SqliteContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.nio.file.Path;
-import java.util.*;
-import java.util.concurrent.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class McpApprovalWorkflowTest {
 

@@ -1,0 +1,5 @@
+PASS root and child validate use the same rules; Java 25 syntax is accepted
+PASS main source violation blocks validate (AvoidStarImport)
+PASS test source violation blocks validate (AvoidStarImport)
+PASS missing rule file blocks validate
+PASS clean source tree passes after all probes are removed

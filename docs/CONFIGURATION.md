@@ -5,11 +5,12 @@
 审查修复补充：`gateway.production=true`（或 `LLMGW_PRODUCTION=true`）启用生产启动校验。
 `gateway.max-response-bytes` 默认 `4194304`，独立限制上游非流式响应；当前工作区还统一限制流式调用的非成功状态错误体，VT 不再无界等待 EOF。成功 SSE 不按累计大小套用此上限。v0.4.0另以 `gateway.upstream.max-sse-line-bytes` 限制上游 SSE 单行，默认 `1048576` 字节，CR/LF 不计入；超长行在 UTF-8 解码缓冲前中止。该值必须为正整数；使用较大单帧的供应商需按实际帧大小配置。
 `gateway.max-concurrent-requests` 默认 `64`，达到上限返回 `503`，请求结束或取消后释放容量。v0.4.0的容量拒绝增加 `Retry-After: 1`，建议客户端至少退避一秒后再发起尝试；服务端不排队、不自动重试上游。WebFlux 在已匹配到数据面控制器后、参数解析前准入，名额保持到响应结束/取消；管理接口与未知路径不占用数据面名额。
-当前金额预算仅为演示估算账本，生产启用会被拒绝；未知模型价格不能当作免费。
-未知资源返回 `404`，文件和批任务列表暂不支持并返回 `501`。
+旧 `api-keys[].budget-micro-usd` / `group-budgets[]` 估算预算在生产模式下禁用。
+租户预付费使用独立的 SQLite 持久金额账本，支持预留、结算与未知挂账；启用后未知模型价格不能当作免费，详见[控制面操作](control-plane-operations.md)。
+未知或跨项目资源返回 `404`；文件和批任务列表查询本项目的持久目录，不枚举共享上游的全部资源。
 
-> **适用版本**：`0.3.1`（包名 `io.github.leohou0430.llmgw`）
-> **文档日期**：2026-11-11，逐项核对 `GatewayProperties.java`、`application*.yml`、`bin/*.sh`、`bench/*` 实读结果
+> **适用版本**：`0.5.2`（包名 `io.github.leohou0430.llmgw`）。历史测量与验证记录仍按各自固定产物解释。
+> **维护日期**：2026-12-07。配置字段以 `GatewayProperties.java`、`application*.yml` 和当前装配为准；历史测量保留原日期与产物归属。
 > **配套**：[使用手册](USER_GUIDE.md) · [项目 README](../README.md) · [压测口径](../bench/README.md)
 
 ---
@@ -197,9 +198,9 @@ api-keys:
 | `gateway.redis.pool-size` | int | `64` | 连接池上限，必须为正 |
 | （常量）Redis key 前缀 | String | `llmgw:` | `GovernancePacks.DEFAULT_REDIS_KEY_PREFIX` |
 
-实现为 Jedis，不再要求 Spring Data。app 边缘保留部分 `spring.data.redis.*` 别名（详见扩展说明），旧 URL 形式必须迁移。默认产物无 Redis 客户端，多个网关实例可共享同一 Redis；这不等同于 Redis Cluster/Sentinel 支持。固定前缀下，同一 Redis database 视为同一个逻辑网关；独立部署应使用不同 database 或 Redis 实例，避免共享凭据、缓存、账本及路由绑定。
+实现为 Jedis，不再要求 Spring Data。app 边缘保留部分 `spring.data.redis.*` 别名（详见扩展说明），旧 URL 形式必须迁移。默认产物无 Redis 客户端。独立原生 Redis SPI 的多个调用方可共享同一 Redis；这不等同于应用支持多网关副本或 Redis Cluster/Sentinel。固定前缀下，同一 Redis database 视为同一个逻辑网关；独立部署应使用不同 database 或 Redis 实例，避免共享凭据、缓存、账本及路由绑定。
 
-覆盖 `TokenLimiter` / `UsageLedger` / `CircuitBreaker` / `ApiKeyRegistry` / `SemanticCache` / `TaskRouteSticky`；`BudgetLedger` / `RequestLogSink` / `SnapshotStore` 仍是本地实现。每请求 2–4 次 Redis 往返，无流水线合并。
+原生 Redis SPI 包提供 `TokenLimiter` / `UsageLedger` / `CircuitBreaker` / `ApiKeyRegistry` / `SemanticCache` / `TaskRouteSticky`；`BudgetLedger` / `RequestLogSink` / `SnapshotStore` 仍是本地实现。当前应用装配保留 SQLite 密钥注册表与累计 token 账本；Redis 不替换这两项权威状态。Redis 往返次数随启用能力和命中路径变化。
 
 v0.4.0的多副本加固：共享熔断在整个冷却期拒绝请求，冷却结束后以 10 秒租约竞争单个探测；探测失败立即重新冷却，成功清理共享状态，失联探测在租约到期后可重试。探测超过 10 秒仍未结束时可能出现下一次探测；这不是无限期独占锁。升级需统一副本版本，旧脚本不识别新增的 `cb:tripped:*` 标记。限流使用 Redis 服务端时间；所有副本必须使用一致的限流参数及凭据策略。启动种子仅新增凭据，已有同 token 的策略冲突会使启动失败，整批校验失败不会发布其中的新凭据。路由、模型目录、策略和管理接口的更新仍作用于单个进程，没有版本化分布式控制面。
 
@@ -539,7 +540,7 @@ gateway:
 
 ```bash
 export DASHSCOPE_API_KEY='<密钥>'
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux,real \
   --gateway.upstream.base-url=http://127.0.0.1:8000/v1 \
   --gateway.routes[0].target-url=http://127.0.0.1:8000/v1 \
@@ -567,7 +568,9 @@ java -jar <jar> --spring.profiles.active=webflux,real \
   --gateway.mock.enabled=false
 ```
 
-**仍需外部补齐**：TLS/mTLS/WAF/入口限流（网关无内建）、日志采集与轮转（无 `logback.xml`）、状态持久化（默认全内存）、配额硬上限（需替换 `UsageLedger`）。见 `SECURITY.md`。
+**持久化与配额**：当前应用默认使用单进程 SQLite，持久保存密钥、项目/key 累计 token 额度及预留、租户金额账本、会话、审计、资源目录与已发布路由。累计 token 准入使用原子预留，未知结果跨重启保守占额；估算与实际 usage 的偏差仍可能使最终用量超过预留，不能承诺供应商账单硬封顶。Redis 是可选治理后端，不改变 SQLite 权威或单进程部署范围。
+
+**仍需外部补齐**：TLS/mTLS/WAF/入口防护、日志采集与轮转、持久卷与独立备份域、根密钥保管、告警及恢复演练。生产还须显式设置 `gateway.production=true`，按[生产部署指南](DEPLOYMENT.md#生产配置)配置非演示凭据、关闭 mock，并按[控制面操作](control-plane-operations.md)初始化账号、项目额度与备份；上述命令仅演示参数组合。安全边界见 [SECURITY.md](../SECURITY.md)。
 
 ### 9.4 加权路由 + fallback（配置文件形式）
 

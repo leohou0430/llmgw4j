@@ -1,0 +1,42 @@
+[
+  {
+    "name": "smoke-stream-errors.sh",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-v13-extensions.sh",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-v13-hardening.sh",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-multi-protocol.sh",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-tenant-isolation.py",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-admin-auth.py",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-jwt-auth.py",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-control-plane.py",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-heartbeat-deadline.py",
+    "exit_code": 0
+  },
+  {
+    "name": "smoke-billing.py",
+    "exit_code": 0
+  }
+]

@@ -3,11 +3,16 @@ package io.github.leohou0430.llmgw.governance.redis;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
 import io.github.leohou0430.llmgw.core.extension.ExtensionContext;
 import io.github.leohou0430.llmgw.core.extension.ExtensionModule;
-import io.github.leohou0430.llmgw.core.governance.*;
+import io.github.leohou0430.llmgw.core.governance.ApiKeyRegistry;
+import io.github.leohou0430.llmgw.core.governance.SemanticCache;
+import io.github.leohou0430.llmgw.core.governance.TokenLimiter;
+import io.github.leohou0430.llmgw.core.governance.UsageLedger;
 import io.github.leohou0430.llmgw.core.routing.TaskRouteSticky;
 import io.github.leohou0430.llmgw.core.upstream.CircuitBreaker;
 import io.github.leohou0430.llmgw.governance.GovernanceLimits;
-import redis.clients.jedis.*;
+import redis.clients.jedis.Connection;
+import redis.clients.jedis.DefaultJedisClientConfig;
+import redis.clients.jedis.JedisPooled;
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 
 /**

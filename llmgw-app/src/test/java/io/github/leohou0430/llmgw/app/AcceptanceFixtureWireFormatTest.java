@@ -9,7 +9,6 @@ import io.github.leohou0430.llmgw.conversion.DegradationGrant;
 import io.github.leohou0430.llmgw.conversion.EntryCodec;
 import io.github.leohou0430.llmgw.conversion.ImagePart;
 import io.github.leohou0430.llmgw.conversion.Role;
-import io.github.leohou0430.llmgw.conversion.SemanticMessage;
 import io.github.leohou0430.llmgw.conversion.SemanticRequest;
 import io.github.leohou0430.llmgw.conversion.ThinkingPart;
 import io.github.leohou0430.llmgw.conversion.ToolResultPart;

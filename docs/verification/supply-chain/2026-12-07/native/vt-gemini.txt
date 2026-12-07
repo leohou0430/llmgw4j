@@ -1,0 +1,11 @@
+PASS vt: model path injection rejected 400 :: status=400
+PASS vt: cross-segment injection rejected 400 :: status=400
+PASS vt: missing price rejected 402 :: status=402 body=b'{"error":{"message":"no customer price for model \'unknown-model\' at price version 0; call rejected until a price is conf'
+PASS vt: missing-price rejection never reached upstream
+PASS vt: native generation succeeds with candidates passthrough :: status=200 text='ok'
+PASS vt: route key rides x-goog-api-key :: auth=gemini-route-secret
+PASS vt: caller key never forwarded upstream :: bearer=None
+PASS vt: reservation settled from usageMetadata :: rows=[('settled', 1000)]
+PASS vt: balance debited by posted micro unit :: balance=9999000
+
+9/9 checks passed

@@ -15,6 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  container:
+    name: Non-root container and persistent volume (both engines)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the distributable image from source
+        run: docker build -t llmgw-container-test .
+      - name: Verify read-only filesystem, permissions and restart
+        run: python3 bin/smoke-container.py --image llmgw-container-test
   verify:
     name: Tests + both engine contracts (JDK 25)
     runs-on: ubuntu-latest
@@ -49,10 +59,22 @@ jobs:
           bash bin/check-module-layout.sh
           python3 bin/check-native-boundaries.py
           python3 -m unittest discover -s bin -p 'test_native_*.py'
+          python3 -m unittest discover -s bin -p 'test_module_layout.py'
+          python3 -m unittest discover -s bin -p 'test_supply_chain.py'
+      - name: Install checksum-verified vulnerability scanner
+        run: python3 bin/install-grype.py --dir "$RUNNER_TEMP/llmgw-grype"
       - name: Verify versioned acceptance fixtures
         run: python3 -m unittest discover -s bin -p 'test_acceptance_*.py'
       - name: Verify default artifact (including JUnit)
         run: mvn -B clean verify
+      - name: Audit packaged default dependencies and license evidence
+        run: |
+          mvn -B -pl llmgw-app -am org.cyclonedx:cyclonedx-maven-plugin:makeBom
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/default" \
+            --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
+      - name: Prove production and test Java style violations block the build
+        run: python3 bin/check-java-style-gate.py
       - name: Verify both data planes against the same artifact
         run: |
           python3 bin/smoke-heartbeat-deadline.py
@@ -75,11 +97,11 @@ jobs:
           bash bin/smoke-hot-reload.sh vt
       - name: Verify billing lifecycle against the default artifact
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.1.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.2.jar
         run: python3 bin/smoke-billing.py
       - name: Verify cross-device billing recovery on both engines
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.1.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.2.jar
         run: |
           python3 -m unittest discover -s bin -p 'test_control_recovery.py'
           BACKUP_DIR="/dev/shm/llmgw-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -100,12 +122,30 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/sdk-venv"
           "$RUNNER_TEMP/sdk-venv/bin/pip" install -r bin/requirements-sdk.txt
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
-            --jar llmgw-app/target/llmgw-app-0.5.1.jar \
+            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
             --out "$RUNNER_TEMP/sdk-contracts"
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
-            --jar llmgw-app/target/llmgw-app-0.5.1.jar \
+            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
             --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify optional Redis profile (including JUnit)
         run: mvn -B -Predis clean verify
+      - name: Audit packaged Redis dependencies and license evidence
+        run: |
+          mvn -B -pl llmgw-app -am -Predis org.cyclonedx:cyclonedx-maven-plugin:makeBom
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/redis" \
+            --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
       - name: Verify combined optional profiles
         run: mvn -B -Predis,jtokkit,otel clean verify
+      - name: Audit packaged combined dependencies and license evidence
+        run: |
+          mvn -B -pl llmgw-app -am -Predis,jtokkit,otel org.cyclonedx:cyclonedx-maven-plugin:makeBom
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/combined" \
+            --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supply-chain-evidence
+          path: ${{ runner.temp }}/llmgw-supply-chain/
+          if-no-files-found: warn

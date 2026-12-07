@@ -1,7 +1,6 @@
 package io.github.leohou0430.llmgw.governance.inmemory;
 
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
-import io.github.leohou0430.llmgw.core.governance.ApiKeyRegistry;
 import io.github.leohou0430.llmgw.core.governance.KeyAdminService;
 import io.github.leohou0430.llmgw.core.governance.KeyStore;
 

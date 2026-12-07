@@ -1,0 +1,12 @@
+{
+  "change": "JSON-java and OpenTelemetry managed versions only",
+  "changed_runtime_source_files": [
+    "pom.xml"
+  ],
+  "current_pom_sha256": "f09e0984a8b595d65ef117e5bb8f7cf7f7caaaa1bfa09074286acbf54071394d",
+  "default_resolved_component_identities_unchanged": 157,
+  "default_packaged_component_hashes_unchanged": 147,
+  "default_jar_sha256": "55f13dc001aa9e0fea143754f39f141525cbcb8324b79e7c78f7c13f8fcc390a",
+  "scope": "default JVM, default container and per-engine default native dependency graphs remain unchanged; optional profiles rebuilt separately",
+  "native_source_snapshot": "runtime-source.json records the prior POM and identical Java/resources"
+}

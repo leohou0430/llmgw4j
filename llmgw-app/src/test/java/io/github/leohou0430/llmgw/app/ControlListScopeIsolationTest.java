@@ -1,6 +1,5 @@
 package io.github.leohou0430.llmgw.app;
 
-import io.github.leohou0430.llmgw.approval.ApprovalService;
 import io.github.leohou0430.llmgw.approval.sqlite.SqliteApprovalService;
 import io.github.leohou0430.llmgw.billing.BillingAccount;
 import io.github.leohou0430.llmgw.billing.BillingLedger;

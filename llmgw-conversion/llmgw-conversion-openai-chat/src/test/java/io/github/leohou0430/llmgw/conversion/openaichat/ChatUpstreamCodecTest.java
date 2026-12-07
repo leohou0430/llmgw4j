@@ -14,7 +14,6 @@ import io.github.leohou0430.llmgw.conversion.TextPart;
 import io.github.leohou0430.llmgw.conversion.ToolCallPart;
 import io.github.leohou0430.llmgw.conversion.ToolSpec;
 import io.github.leohou0430.llmgw.conversion.ThinkingPart;
-import io.github.leohou0430.llmgw.conversion.Usage;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

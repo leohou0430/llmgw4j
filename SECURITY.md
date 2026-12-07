@@ -13,6 +13,12 @@
 
 ## 当前部署边界
 
+供应链检查命令见[贡献指南](CONTRIBUTING.md#9-产物供应链检查)。CI/release 基于实际分发
+JAR 核对依赖摘要、许可证声明和原始随包通知，并使用 Grype 的 GitHub/NVD 数据源；
+扫描失败或数据库不可用不算通过。扫描器分级、厂商分级与实际功能影响分别记录。
+Tomcat 集群 TLS-PSK 的单项 VEX 仅在版本和代码缺失证据均满足时使用，不屏蔽其他组件、
+其他漏洞或未来引入的集群代码。该本地评估未签名，分发方应在发布前核对记录与制品。
+
 1. **单进程Java + SQLite**：密钥、累计token额度、目录、会话、审计与已发布路由共用本实例数据库。不支持多网关副本共享SQLite；Redis可选治理不改变这个范围。
 2. **管理入口**：`/control`使用账号/会话/角色及真实租户项目关系；写入需要CSRF。首次从外部设置`LLMGW_ADMIN_USERNAME`、`LLMGW_ADMIN_PASSWORD`，没有默认管理密码或公开注册。HTTPS设置`gateway.control-cookie-secure=true`，管理入口应放在受信网络。
 3. **旧管理接口的本地演示例外**：完整和只读legacy token都未配置时，旧`/admin`仅按直连socket的loopback来源放行，远程匿名请求返回403；不要把这种实例放在会把客户端连接终结为loopback的反向代理后。生产校验要求非空完整管理token；配置legacy凭据后`gateway.admin-token-mode=disabled`默认拒绝携带legacy token的旧管理访问。需要迁移时显式启用`migration`并限制来源网络；只读token不授权写入。

@@ -1,6 +1,5 @@
 package io.github.leohou0430.llmgw.persistence.sqlite;
 
-import io.github.leohou0430.llmgw.persistence.DatabaseContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

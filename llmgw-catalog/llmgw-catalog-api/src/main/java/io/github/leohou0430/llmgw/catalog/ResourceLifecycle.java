@@ -1,10 +1,17 @@
 package io.github.leohou0430.llmgw.catalog;
 
 import io.github.leohou0430.llmgw.core.governance.ApiKeyRegistry;
-import io.github.leohou0430.llmgw.core.protocol.*;
+import io.github.leohou0430.llmgw.core.protocol.ParsedRequest;
+import io.github.leohou0430.llmgw.core.protocol.ProtocolCodec;
+import io.github.leohou0430.llmgw.core.protocol.ProtocolKind;
 import io.github.leohou0430.llmgw.core.routing.Route;
 import tools.jackson.databind.JsonNode;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /** The catalog owns routing snapshots; wire responses contain only provider objects. */
 public final class ResourceLifecycle {

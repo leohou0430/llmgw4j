@@ -7,7 +7,8 @@ import io.github.leohou0430.llmgw.core.protocol.DefaultProtocols;
 import io.github.leohou0430.llmgw.governance.inmemory.DefaultGovernanceModule;
 import io.github.leohou0430.llmgw.provider.http.jdk.JdkHttpModule;
 import io.github.leohou0430.llmgw.provider.openai.OpenAiAuthenticator;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class ExtensionRuntimeHintsTest {
 

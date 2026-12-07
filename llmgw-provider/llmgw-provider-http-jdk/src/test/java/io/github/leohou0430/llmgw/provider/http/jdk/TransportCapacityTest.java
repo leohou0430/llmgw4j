@@ -2,13 +2,30 @@ package io.github.leohou0430.llmgw.provider.http.jdk;
 
 import com.sun.net.httpserver.HttpServer;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
-import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.core.upstream.ChunkSink;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamMethod;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamStatusException;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamTimeoutException;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.util.Map;
-import java.util.concurrent.*;
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class TransportCapacityTest {
 
@@ -219,6 +236,8 @@ class TransportCapacityTest {
 					Thread.currentThread().interrupt();
 				}
 				catch (java.io.IOException cancelled) {
+					// The deadline closes the client while this fixture is still sending
+					// its body.
 				}
 				finally {
 					e.close();

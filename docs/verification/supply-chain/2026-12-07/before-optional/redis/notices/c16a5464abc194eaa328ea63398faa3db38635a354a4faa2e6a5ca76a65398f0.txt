@@ -1,0 +1,15 @@
+llmgw4j
+Copyright 2026 leohou0430
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Third-party dependencies (Spring Boot, Caffeine, openai-java, Jedis,
+Netty and others) remain under their respective license terms; consult
+each artifact's own metadata for details.
+
+The release workflow prepares per-variant supply-chain evidence archives.
+These include runtime.cdx.json, the resolved Maven dependency BOM, and
+notices/index.json linking each component to its original bundled notices.
+Third-party license declarations and notices retain their upstream terms;
+this project does not relicense those components.

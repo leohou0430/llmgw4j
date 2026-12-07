@@ -18,7 +18,7 @@ Java 包名 `io.github.leohou0430.llmgw`，采用 [Apache-2.0](LICENSE) 许可�
 > 部署前的安全边界见 [SECURITY.md](SECURITY.md)。
 > 生产必须启用 `gateway.production=true`；默认配置仅用于本地演示。金额准入有两条独立路径：**租户预付费计费**（`gateway.billing.enabled=true`，ADR-0007：SQLite 持久账户、充值/透支、独立售价版本、估算预留与核实结算、未知结果跨重启待对账）与**遗留演示预算**（key/group 的 `budgetMicroUsd`；生产在无持久账本时直接拒绝）。需要可证明金额上界时启用严格预算档位（`gateway.billing.strict-budget`，ADR-0009）——无显式输出上界的调用会被拒绝，这是承诺可证明性的代价。计费不宣称最终欠款的硬上限。
 
-> 当前发布：**v0.5.1**。详见[发布与升级说明](docs/releases/v0.5.1.md)。应用面向单进程 Java + SQLite（ADR-0006）：密钥、项目/key累计token账本、租户计费账本、幂等与审批状态、资源目录和已发布路由统一持久化；v0.5.1 包含审查修复，SQLite schema 为 V17，升级边界见[本轮修复验收](docs/verification/audit-remediation/2026-12-02/README.md)。Redis 为可选治理后端，不代表支持多网关副本共享此数据库。
+> 当前发布：**v0.5.2**。详见[发布与升级说明](docs/releases/v0.5.2.md)。应用面向单进程 Java + SQLite（ADR-0006）：密钥、项目/key累计token账本、租户计费账本、幂等与审批状态、资源目录和已发布路由统一持久化；v0.5.2 包含审查修复，SQLite schema 为 V17，升级边界见[本轮修复验收](docs/verification/audit-remediation/2026-12-02/README.md)。Redis 为可选治理后端，不代表支持多网关副本共享此数据库。
 >
 > `/control/` 提供基于账号、会话、CSRF和角色范围的管理闭环，覆盖租户/项目/key、额度与金额对账、售价、审批、录制、目录、用量、审计与路由发布回滚。首次设置 `LLMGW_ADMIN_USERNAME`、`LLMGW_ADMIN_PASSWORD`，凭据加密另需 `LLMGW_ROOT_KEY`，详见[控制面操作](docs/control-plane-operations.md)。旧`/admin`无凭据本地演示例外不可暴露；生产配置legacy凭据后默认禁用token访问，迁移需显式受限模式。
 >
@@ -283,7 +283,7 @@ curl -X POST http://127.0.0.1:8080/admin/snapshot/save
 接真实上游（阿里百炼 OpenAI 兼容端点，读环境变量 `DASHSCOPE_API_KEY`）：
 
 ```bash
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux,real
 curl -sS http://127.0.0.1:8080/admin/verify   # SDK 连通性验证
 ```
@@ -462,7 +462,7 @@ JVM 冷启动 **3.538–6.946s**、native **0.387–0.560s**（矩阵实测，�
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | 部署拓扑 / TLS 立场 / 单机范围 |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) / [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | 接口与配置全典（含计费、幂等、审批、MCP） |
 | [docs/adr/](docs/adr/) | 架构决策：单机交付、租户预付费计费、严格预算、Gemini、MCP、审批、幂等 |
-| [docs/releases/v0.5.1.md](docs/releases/v0.5.1.md) | 当前发布说明、升级步骤与兼容变化 |
+| [docs/releases/v0.5.2.md](docs/releases/v0.5.2.md) | 当前发布说明、升级步骤与兼容变化 |
 | [docs/reviews/2026-11-20-chapter9-governance-review/README.md](docs/reviews/2026-11-20-chapter9-governance-review/README.md) | 第 9 章治理轮的验证产物与未覆盖范围 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更史 |
 | [docs/archive/](docs/archive/) | 历史归档：逐版本压测演进、第一轮差距分析、执行看板 |

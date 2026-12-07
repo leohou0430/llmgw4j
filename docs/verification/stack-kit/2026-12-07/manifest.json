@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-07",
+  "scope": "本轮 stack-kit 审查的 F01–F05；本地修复与验证，不包含生产发布。",
+  "base_commit": "371c6216dce6da57bade233af22ca8a50f69db13",
+  "worktree_runtime_sources_sha256_at_recording": "af11d86e9306b1c0cd9cd21e4c4720ad053e7a2ac3403773c627decc52e8dcdd",
+  "status": "F01–F05 已修复并验证，未提交、推送或发布。",
+  "issues": {
+    "F01": "恢复与 HEAD 完全一致的应用 POM，保留所有 profile；三组 clean verify 与固定产物双引擎契约通过。",
+    "F02": "根模块使用 XML 解析并校验 POM 存在性；缺失 app/core/能力域/API/实现、换行声明与畸形 POM 反例通过，CI/release 均执行回归。",
+    "F03": "根 POM 在 validate 执行 Checkstyle，覆盖生产和测试；562 文件零违规，根/子模块和违规阻断/规则缺失/Java 25 语法探针通过，再次格式化无变化。",
+    "F04": "镜像以 UID/GID 10001 运行；双引擎在只读根文件系统下验证拒绝越界写入、数据目录 0700、登录、JSON/SSE、账号与卷数据重启保留；旧 root 镜像被拒绝。",
+    "F05": "更新配置、部署和生产指南，统一 SQLite 权威、单进程、Redis SPI 与应用装配、持久目录列表及两类金额预算边界；维护 0.5.1 发布工作流说明。"
+  },
+  "builds": [
+    {
+      "name": "default",
+      "command": [
+        "mvn",
+        "-B",
+        "-o",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 494.65,
+      "junit": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifact": "llmgw-app-0.5.1-default.jar",
+      "sha256": "e4b1ac09c857fc61b229dfe6f409505fad48e2ff8b2ef7b136e458f5ef4f36e6"
+    },
+    {
+      "name": "redis",
+      "command": [
+        "mvn",
+        "-B",
+        "-o",
+        "-Predis",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 230.05,
+      "junit": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifact": "llmgw-app-0.5.1-redis.jar",
+      "sha256": "882949b97a75beadcd4d08dccb221c5cc56d718063a7075fbb1bbcdcd07abb58"
+    },
+    {
+      "name": "combined",
+      "command": [
+        "mvn",
+        "-B",
+        "-o",
+        "-Predis,jtokkit,otel",
+        "clean",
+        "verify"
+      ],
+      "exit_code": 0,
+      "seconds": 220.71,
+      "junit": {
+        "tests": 1511,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifact": "llmgw-app-0.5.1-combined.jar",
+      "sha256": "bb331ca58539df528800759167529a0d46b7564eb2dfc6417614013b4cdc4cb2"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "smoke-stream-errors.sh",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-v13-extensions.sh",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-v13-hardening.sh",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-multi-protocol.sh",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-tenant-isolation.py",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-admin-auth.py",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-jwt-auth.py",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-control-plane.py",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-heartbeat-deadline.py",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-billing.py",
+      "exit_code": 0
+    }
+  ],
+  "runtime_contract_jar": {
+    "path": "/tmp/llmgw-stack-default-verified.jar",
+    "sha256": "ae2af253c0376a441ef1bc5a44a6584f5e03fb7aad2144d82cf7b6081367d45b"
+  },
+  "container": {
+    "tag": "llmgw-stack-kit:20261207",
+    "id": "sha256:77ef2647ec648b5096bb2d4899d0b39644b1c3991e6d3fe0eacf8ae807c2ac1c",
+    "user": "10001:10001",
+    "os": "linux",
+    "architecture": "amd64",
+    "jar_sha256": "d22fa730289a92e4766bdcb89555b80d222c91b4ef971fd84e5d35c990c028c7"
+  },
+  "static_checks": {
+    "layout_pass": 236,
+    "layout_fail": 0,
+    "native_java_files": 562,
+    "native_modules": 57,
+    "descriptors": 24,
+    "named_extensions": 37,
+    "python_tests": 117,
+    "checkstyle_files": 562,
+    "checkstyle_violations": 0,
+    "local_markdown_file_targets_checked": 27
+  },
+  "verification_notes": [
+    "构建环境为本机 Maven 3.9.16 / Oracle GraalVM JDK 25；Docker 从源代码执行 clean verify，再实际启动 Linux amd64 镜像。",
+    "默认、Redis、组合构建均使用任务独立 loopback Redis，关闭持久化；两个任务实例都已终止。",
+    "Docker 构建未配置 Redis 集成测试环境，不能以该次构建代替本机零跳过矩阵。",
+    "首次流式验证外层执行器 600 秒超时，未计为通过；最终记录为 1800 秒执行限时下的完整套件，原断言和产品配置未放宽。",
+    "首次只读根文件系统探针因 Docker 默认 noexec tmpfs 阻止 SQLite JNI 加载；最终显式使用 rw,exec,nosuid,nodev，保留非 root、只读根文件系统、cap-drop 与 no-new-privileges。",
+    "首次 Redis 日志文件复用未用作最终完整日志证据；最终 Redis 构建与服务日志分离后独立复验。",
+    "日志副本仅替换本机工作区、用户目录和临时目录前缀，摘要对应归档后的副本。"
+  ],
+  "not_verified": [
+    "远端 CI 与生产部署",
+    "真实付费供应商与生产恢复/长稳",
+    "本轮未改动 AOT 配置，未重建 native",
+    "本轮未新增漏洞扫描、SBOM 或完整第三方许可证认证"
+  ],
+  "operational_requirement": "已有 root 所有的数据卷须先备份，再按 docs/DEPLOYMENT.md 将目录与文件所有权移交给 10001:10001。",
+  "references": [
+    "https://maven.apache.org/plugins/maven-checkstyle-plugin/check-mojo.html",
+    "https://checkstyle.org/release-notes.html"
+  ],
+  "evidence": [
+    {
+      "path": "evidence/default-build.txt",
+      "sha256": "0af17858cc0601320d7dc9cd734a2d902680bed241276dfe1d144f9dd31eb7a4"
+    },
+    {
+      "path": "evidence/redis-build.txt",
+      "sha256": "40ca1a452dd1789260591f6c517f6415cc57ffc58e2d7188a6c0a8804c26c383"
+    },
+    {
+      "path": "evidence/combined-build.txt",
+      "sha256": "38eff38d0610b76eabdfa9f60a51801348a4fcd702a4234048cfcfef33b36baf"
+    },
+    {
+      "path": "evidence/redis-service.txt",
+      "sha256": "2a1be04bcb3579f885651e6c4f22b1bec1143f8742df625b879633e45ca5bae0"
+    },
+    {
+      "path": "evidence/style-probes.txt",
+      "sha256": "5304c387639a59ecbc54f48f0847a29e59d304be2581aff9135aed91dadbf45e"
+    },
+    {
+      "path": "evidence/format-idempotence.txt",
+      "sha256": "0e695af8dcac8c7824d58566146fa881239041ad9681227954780853973d2317"
+    },
+    {
+      "path": "evidence/static-checks.txt",
+      "sha256": "2e1ee1b038dd08e29e7df3c4de32d2a523055c2232043ee640ba10de366ea786"
+    },
+    {
+      "path": "evidence/container.txt",
+      "sha256": "a48ddf86c1c0d367234e8955216407e08d13a3e2a093605dc1266e5776ce9858"
+    },
+    {
+      "path": "evidence/docker-build.txt",
+      "sha256": "dfdefa0de266cd529fca24cd1cfe32ee0f2e9967a8dd00e3e059ff530be8f403"
+    },
+    {
+      "path": "evidence/root-image-negative.txt",
+      "sha256": "9fa04008cbf921d2ee04db2deeff03c7c8b0ed66e04b5e89a20ba77a2968b491"
+    },
+    {
+      "path": "evidence/noexec-negative.txt",
+      "sha256": "701caa4454456a98413df238a103f445356a8a089de3c3d41ace7f5a21c5a1f7"
+    },
+    {
+      "path": "evidence/smoke-stream-errors.sh.txt",
+      "sha256": "148fff777ac125a704d4909b7066828288bae26add1b416b46cc17ea3cd1e505"
+    },
+    {
+      "path": "evidence/smoke-v13-extensions.sh.txt",
+      "sha256": "a66e8cccd56fe171c7be769e2d96201f26506a0f42d6afbda24f0b8ef7606040"
+    },
+    {
+      "path": "evidence/smoke-v13-hardening.sh.txt",
+      "sha256": "61fa7c184a72d036123e5e65a6256381a65cb71249aa64b295c9cc95a87a5a3a"
+    },
+    {
+      "path": "evidence/smoke-multi-protocol.sh.txt",
+      "sha256": "92fe40bf73e97aa5b8f70960c4446f270082f912a9566334929ab5258a0f8986"
+    },
+    {
+      "path": "evidence/smoke-tenant-isolation.py.txt",
+      "sha256": "087fd53aa8f89b5a16a2bca25ac67eaa36a6a80004d46b7cda277415c749e2ac"
+    },
+    {
+      "path": "evidence/smoke-admin-auth.py.txt",
+      "sha256": "2af17596bf9d5df93e66d9aa0e4b9ff8485f2ee52eef5d1579aeb0297036de32"
+    },
+    {
+      "path": "evidence/smoke-jwt-auth.py.txt",
+      "sha256": "aceb79813f7c167a9c1aef90ab855b0ad89ba8bc4aece45fa15b79232b9ca4fd"
+    },
+    {
+      "path": "evidence/smoke-control-plane.py.txt",
+      "sha256": "95e783bb62ba7c4a051f1ab5c25d13c8f9b11888fd91d3c56d96f1a8df2707b9"
+    },
+    {
+      "path": "evidence/smoke-heartbeat-deadline.py.txt",
+      "sha256": "5c35085da01df70ba2859634fa90865924f30c2299e21404a1d1a42770b3dce9"
+    },
+    {
+      "path": "evidence/smoke-billing.py.txt",
+      "sha256": "0431495207de27ee37c22affad79dc15a652d29b13da4e65e644516134a2ab04"
+    }
+  ]
+}

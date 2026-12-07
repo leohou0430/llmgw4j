@@ -2,11 +2,12 @@ package io.github.leohou0430.llmgw.provider.http.jdk;
 
 import com.sun.net.httpserver.HttpServer;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
-import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamMethod;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
-import java.util.Map;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class UpstreamResponseLimitTest {
 

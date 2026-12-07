@@ -1,0 +1,1694 @@
+[
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-core-2.21.7.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-core-2.21.7.jar:META-INF/NOTICE",
+    "file": "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1.txt",
+    "sha256": "e6aef1c0f4cf5b0f802c16b31fce309b3c3737450b93c40d6291bf6540aae3d1"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-databind-2.21.7.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-databind-2.21.7.jar:META-INF/NOTICE",
+    "file": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt",
+    "sha256": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+  },
+  {
+    "component": "pkg:maven/io.swagger.core.v3/swagger-annotations@2.2.31?type=jar",
+    "source": "BOOT-INF/lib/swagger-annotations-2.2.31.jar:META-INF/LICENSE",
+    "file": "aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb.txt",
+    "sha256": "aa4dc81ef2c6b4c2fd8cb7a7a4245c34396acd5a5dfa1ba6c8c0cf9ee88423fb"
+  },
+  {
+    "component": "pkg:maven/io.swagger.core.v3/swagger-annotations@2.2.31?type=jar",
+    "source": "BOOT-INF/lib/swagger-annotations-2.2.31.jar:META-INF/NOTICE",
+    "file": "f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef.txt",
+    "sha256": "f1fc76fa8bfb48a9a794376e1be0609d8d723b530e98b1970c7369b19587caef"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-datatype-jdk8-2.21.7.jar:META-INF/LICENSE",
+    "file": "bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0.txt",
+    "sha256": "bc3d1a9b9fe02f5b9186447ca2896a63015e5e626eccfdda6a04bd7d71be3ce0"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-datatype-jdk8-2.21.7.jar:META-INF/NOTICE",
+    "file": "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt",
+    "sha256": "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-datatype-jsr310-2.21.7.jar:META-INF/LICENSE",
+    "file": "66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92.txt",
+    "sha256": "66ea9c8987b1674aababbcc24f61c83ab4fb7baf3af1d701caf0a3aaea97fa92"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-datatype-jsr310-2.21.7.jar:META-INF/NOTICE",
+    "file": "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed.txt",
+    "sha256": "7347397a0665f6898b32894a1869a514251abef7da7620902b0e57c5026cf1ed"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-module-kotlin-2.21.7.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.21.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-module-kotlin-2.21.7.jar:META-INF/NOTICE",
+    "file": "523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237.txt",
+    "sha256": "523aa7e837cf8fc6ee81bd414f873592c5e21fbee2a2aa8af69170d986351237"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml/classmate@1.7.3?type=jar",
+    "source": "BOOT-INF/lib/classmate-1.7.3.jar:META-INF/LICENSE",
+    "file": "7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94.txt",
+    "sha256": "7d8d549eb31995fe67822c860acc7ac3dd958a03a5a71aef4069033e7df72d94"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml/classmate@1.7.3?type=jar",
+    "source": "BOOT-INF/lib/classmate-1.7.3.jar:META-INF/NOTICE",
+    "file": "1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d.txt",
+    "sha256": "1a8c67aaade274bc7bf06a7044571ab280d59fe3686941b6499b2176a072ea6d"
+  },
+  {
+    "component": "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0?type=jar",
+    "source": "BOOT-INF/lib/okhttp-4.12.0.jar:okhttp3/internal/publicsuffix/NOTICE",
+    "file": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a.txt",
+    "sha256": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-core-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-core-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/commons-logging/commons-logging@1.3.6?type=jar",
+    "source": "BOOT-INF/lib/commons-logging-1.3.6.jar:META-INF/LICENSE.txt",
+    "file": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7.txt",
+    "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
+  },
+  {
+    "component": "pkg:maven/commons-logging/commons-logging@1.3.6?type=jar",
+    "source": "BOOT-INF/lib/commons-logging-1.3.6.jar:META-INF/NOTICE.txt",
+    "file": "d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237.txt",
+    "sha256": "d649e220dd0497197a266b7d7304a009d06bcefce3141fa6ff4f2ceddb438237"
+  },
+  {
+    "component": "pkg:maven/tools.jackson.core/jackson-databind@3.1.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-databind-3.1.7.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/tools.jackson.core/jackson-databind@3.1.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-databind-3.1.7.jar:META-INF/NOTICE",
+    "file": "d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302.txt",
+    "sha256": "d3fa47349b4ba4a3763bf635b930f8877073aa3915a3f3e45fe4b1842fc60302"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+    "source": "BOOT-INF/lib/jackson-annotations-2.21.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+    "source": "BOOT-INF/lib/jackson-annotations-2.21.jar:META-INF/NOTICE",
+    "file": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201.txt",
+    "sha256": "612b14bc77c944ce229cbba0d14919162cfea8ed802cbf06a8e865e032d03201"
+  },
+  {
+    "component": "pkg:maven/tools.jackson.core/jackson-core@3.1.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-core-3.1.7.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/tools.jackson.core/jackson-core@3.1.7?type=jar",
+    "source": "BOOT-INF/lib/jackson-core-3.1.7.jar:META-INF/NOTICE",
+    "file": "a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d.txt",
+    "sha256": "a8eb9ab6d21e719ba217c6367621a7ab5baa3d38df896ef258a9754a6b97527d"
+  },
+  {
+    "component": "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
+    "source": "BOOT-INF/lib/slf4j-api-2.0.20.jar:META-INF/LICENSE.txt",
+    "file": "6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447.txt",
+    "sha256": "6632f550c207be8d7d6b5e87f5d7b905bee218d18392d531df457bf60bec1447"
+  },
+  {
+    "component": "pkg:maven/com.github.ben-manes.caffeine/caffeine@3.3.1?type=jar",
+    "source": "BOOT-INF/lib/caffeine-3.3.1.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-core@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-core-1.17.2.jar:META-INF/LICENSE",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-core@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-core-1.17.2.jar:META-INF/NOTICE",
+    "file": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt",
+    "sha256": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-commons@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-commons-1.17.2.jar:META-INF/LICENSE",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-commons@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-commons-1.17.2.jar:META-INF/NOTICE",
+    "file": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt",
+    "sha256": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538"
+  },
+  {
+    "component": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2?type=jar",
+    "source": "BOOT-INF/lib/HdrHistogram-2.2.2.jar:META-INF/LICENSE.txt",
+    "file": "ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483.txt",
+    "sha256": "ba550515c77c9e6f8b6a400381eacd3c47569297f8f27884801a95dff5309483"
+  },
+  {
+    "component": "pkg:maven/org.xerial/sqlite-jdbc@3.53.4.0?type=jar",
+    "source": "BOOT-INF/lib/sqlite-jdbc-3.53.4.0.jar:META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus",
+    "file": "89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048.txt",
+    "sha256": "89167dab92289c7e5e2b65b044f0856b703d05e5d5e35c3548e73d9c7d2f5048"
+  },
+  {
+    "component": "pkg:maven/org.xerial/sqlite-jdbc@3.53.4.0?type=jar",
+    "source": "BOOT-INF/lib/sqlite-jdbc-3.53.4.0.jar:META-INF/maven/org.xerial/sqlite-jdbc/LICENSE",
+    "file": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5.txt",
+    "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+  },
+  {
+    "component": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.25.5?type=jar",
+    "source": "BOOT-INF/lib/log4j-to-slf4j-2.25.5.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.25.5?type=jar",
+    "source": "BOOT-INF/lib/log4j-to-slf4j-2.25.5.jar:META-INF/NOTICE",
+    "file": "0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95.txt",
+    "sha256": "0ccd7e8250b33edc64612733af1b614c40eec22505446b6faec1c7a40cbeda95"
+  },
+  {
+    "component": "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.5?type=jar",
+    "source": "BOOT-INF/lib/log4j-api-2.25.5.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.5?type=jar",
+    "source": "BOOT-INF/lib/log4j-api-2.25.5.jar:META-INF/NOTICE",
+    "file": "0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f.txt",
+    "sha256": "0b23e26a6260c82e2608899128a81a0c82e81f15d708779d0639227f6a2f801f"
+  },
+  {
+    "component": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20?type=jar",
+    "source": "BOOT-INF/lib/jul-to-slf4j-2.0.20.jar:META-INF/LICENSE.txt",
+    "file": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc.txt",
+    "sha256": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-autoconfigure-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-autoconfigure-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
+    "source": "BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar:META-INF/LICENSE.md",
+    "file": "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b.txt",
+    "sha256": "6e1f002892b81cbe0647019b150c8a056efc1add565671a4f8af629b6cd2cc7b"
+  },
+  {
+    "component": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
+    "source": "BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar:META-INF/NOTICE.md",
+    "file": "20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08.txt",
+    "sha256": "20bf986a153cc3095639379c99ef0a5a3bf99ac4895429920d380414a3eecf08"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-jackson@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-jackson-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-jackson@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-jackson-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-reactor-netty@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-reactor-netty-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-reactor-netty@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-reactor-netty-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/io.projectreactor.netty/reactor-netty-http@1.3.8?type=jar",
+    "source": "BOOT-INF/lib/reactor-netty-http-1.3.8.jar:META-INF/LICENSE",
+    "file": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt",
+    "sha256": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.libdivsufsort.txt",
+    "file": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt",
+    "sha256": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jboss-marshalling.txt",
+    "file": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt",
+    "sha256": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.hyper-hpack.txt",
+    "file": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt",
+    "sha256": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jctools.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.log4j.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.compress-lzf.txt",
+    "file": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt",
+    "sha256": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jzlib.txt",
+    "file": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt",
+    "sha256": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.lzma-java.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.dnsinfo.txt",
+    "file": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt",
+    "sha256": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.brotli4j.txt",
+    "file": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt",
+    "sha256": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.quiche.txt",
+    "file": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt",
+    "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.zstd-jni.txt",
+    "file": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt",
+    "sha256": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/NOTICE.harmony.txt",
+    "file": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt",
+    "sha256": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.lz4.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/LICENSE.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.hpack.txt",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jsr166y.txt",
+    "file": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt",
+    "sha256": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.aalto-xml.txt",
+    "file": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt",
+    "sha256": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.harmony.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.base64.txt",
+    "file": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt",
+    "sha256": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.bouncycastle.txt",
+    "file": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt",
+    "sha256": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.mvn-wrapper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.slf4j.txt",
+    "file": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt",
+    "sha256": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jfastlz.txt",
+    "file": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt",
+    "sha256": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.commons-logging.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.boringssl.txt",
+    "file": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt",
+    "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.jbzip2.txt",
+    "file": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt",
+    "sha256": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.nghttp2-hpack.txt",
+    "file": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt",
+    "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.commons-lang.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.webbit.txt",
+    "file": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt",
+    "sha256": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.snappy.txt",
+    "file": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt",
+    "sha256": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.protobuf.txt",
+    "file": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt",
+    "sha256": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/NOTICE.txt",
+    "file": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt",
+    "sha256": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-x86_64.jar:META-INF/license/LICENSE.caliper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.slf4j.txt",
+    "file": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt",
+    "sha256": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.dnsinfo.txt",
+    "file": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt",
+    "sha256": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.quiche.txt",
+    "file": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt",
+    "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.zstd-jni.txt",
+    "file": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt",
+    "sha256": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/NOTICE.harmony.txt",
+    "file": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt",
+    "sha256": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.lz4.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/LICENSE.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.libdivsufsort.txt",
+    "file": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt",
+    "sha256": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.commons-logging.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jctools.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.hpack.txt",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.aalto-xml.txt",
+    "file": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt",
+    "sha256": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.harmony.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.log4j.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.protobuf.txt",
+    "file": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt",
+    "sha256": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.compress-lzf.txt",
+    "file": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt",
+    "sha256": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jfastlz.txt",
+    "file": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt",
+    "sha256": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.lzma-java.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.caliper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jzlib.txt",
+    "file": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt",
+    "sha256": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.brotli4j.txt",
+    "file": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt",
+    "sha256": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/NOTICE.txt",
+    "file": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt",
+    "sha256": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jboss-marshalling.txt",
+    "file": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt",
+    "sha256": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.hyper-hpack.txt",
+    "file": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt",
+    "sha256": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.boringssl.txt",
+    "file": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt",
+    "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jbzip2.txt",
+    "file": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt",
+    "sha256": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.nghttp2-hpack.txt",
+    "file": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt",
+    "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.jsr166y.txt",
+    "file": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt",
+    "sha256": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.commons-lang.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.base64.txt",
+    "file": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt",
+    "sha256": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.webbit.txt",
+    "file": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt",
+    "sha256": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.bouncycastle.txt",
+    "file": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt",
+    "sha256": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.snappy.txt",
+    "file": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt",
+    "sha256": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=linux-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-linux-aarch_64.jar:META-INF/license/LICENSE.mvn-wrapper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.aalto-xml.txt",
+    "file": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt",
+    "sha256": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.base64.txt",
+    "file": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt",
+    "sha256": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.boringssl.txt",
+    "file": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt",
+    "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.zstd-jni.txt",
+    "file": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt",
+    "sha256": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.brotli4j.txt",
+    "file": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt",
+    "sha256": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.mvn-wrapper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jctools.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.log4j.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/NOTICE.harmony.txt",
+    "file": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt",
+    "sha256": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.protobuf.txt",
+    "file": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt",
+    "sha256": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jbzip2.txt",
+    "file": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt",
+    "sha256": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.lz4.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.commons-lang.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.bouncycastle.txt",
+    "file": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt",
+    "sha256": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.harmony.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.commons-logging.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.dnsinfo.txt",
+    "file": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt",
+    "sha256": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.slf4j.txt",
+    "file": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt",
+    "sha256": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jboss-marshalling.txt",
+    "file": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt",
+    "sha256": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jsr166y.txt",
+    "file": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt",
+    "sha256": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.lzma-java.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.webbit.txt",
+    "file": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt",
+    "sha256": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jfastlz.txt",
+    "file": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt",
+    "sha256": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.quiche.txt",
+    "file": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt",
+    "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.libdivsufsort.txt",
+    "file": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt",
+    "sha256": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.hyper-hpack.txt",
+    "file": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt",
+    "sha256": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.nghttp2-hpack.txt",
+    "file": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt",
+    "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.hpack.txt",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.jzlib.txt",
+    "file": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt",
+    "sha256": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.caliper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.snappy.txt",
+    "file": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt",
+    "sha256": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/license/LICENSE.compress-lzf.txt",
+    "file": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt",
+    "sha256": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/NOTICE.txt",
+    "file": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt",
+    "sha256": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-x86_64.jar:META-INF/LICENSE.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/NOTICE.harmony.txt",
+    "file": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt",
+    "sha256": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.protobuf.txt",
+    "file": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt",
+    "sha256": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.lz4.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.dnsinfo.txt",
+    "file": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt",
+    "sha256": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.slf4j.txt",
+    "file": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt",
+    "sha256": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jboss-marshalling.txt",
+    "file": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt",
+    "sha256": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.aalto-xml.txt",
+    "file": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt",
+    "sha256": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jsr166y.txt",
+    "file": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt",
+    "sha256": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.base64.txt",
+    "file": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt",
+    "sha256": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.boringssl.txt",
+    "file": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt",
+    "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/LICENSE.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jbzip2.txt",
+    "file": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt",
+    "sha256": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.commons-logging.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.commons-lang.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.bouncycastle.txt",
+    "file": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt",
+    "sha256": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.harmony.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.lzma-java.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.hyper-hpack.txt",
+    "file": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt",
+    "sha256": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.nghttp2-hpack.txt",
+    "file": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt",
+    "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.hpack.txt",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jzlib.txt",
+    "file": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt",
+    "sha256": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jctools.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.snappy.txt",
+    "file": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt",
+    "sha256": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.log4j.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.webbit.txt",
+    "file": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt",
+    "sha256": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.jfastlz.txt",
+    "file": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt",
+    "sha256": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.zstd-jni.txt",
+    "file": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt",
+    "sha256": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.quiche.txt",
+    "file": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt",
+    "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.libdivsufsort.txt",
+    "file": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt",
+    "sha256": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.brotli4j.txt",
+    "file": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt",
+    "sha256": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.mvn-wrapper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.caliper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/license/LICENSE.compress-lzf.txt",
+    "file": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt",
+    "sha256": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=osx-aarch_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-osx-aarch_64.jar:META-INF/NOTICE.txt",
+    "file": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt",
+    "sha256": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.bouncycastle.txt",
+    "file": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f.txt",
+    "sha256": "3ad769df48f54692f561debc1be6134efb95b63b6e5031b8167f821bd82a204f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.caliper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/NOTICE.txt",
+    "file": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571.txt",
+    "sha256": "1775b0d91666fcb82493a5198f761b59a6d4d050bae6a4d26ecc377354068571"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.aalto-xml.txt",
+    "file": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df.txt",
+    "sha256": "2dca650805d8e96b8fcd3c2ac8bd17a8813fee479caefce929c75528710f35df"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.brotli4j.txt",
+    "file": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7.txt",
+    "sha256": "c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.commons-lang.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.commons-logging.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.hpack.txt",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jboss-marshalling.txt",
+    "file": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290.txt",
+    "sha256": "ff420781e0005270cd1894a265e526dec4eb332f99df62a481b06672db202290"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jfastlz.txt",
+    "file": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d.txt",
+    "sha256": "06c1bf4cd5304c64bb72a6e03b461c389c35af26d623e3add7d828c398482e1d"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jsr166y.txt",
+    "file": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb.txt",
+    "sha256": "17869cb6184447de9663a752a7663c118a9ed0d4ce0a2208986afc75206e1bbb"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jzlib.txt",
+    "file": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1.txt",
+    "sha256": "2ce9cdc96c015e5bb03fb1b565f33ffc7590c35ff2a33abe923e299135c01ce1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.log4j.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.lzma-java.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.nghttp2-hpack.txt",
+    "file": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a.txt",
+    "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.protobuf.txt",
+    "file": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093.txt",
+    "sha256": "8fa16eae6ec99dfa982ab552ecbf9e98421bf5062356538cac4cd0c7bacd0093"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.slf4j.txt",
+    "file": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106.txt",
+    "sha256": "e45deaad2824e38410545e2ed8ced91eccd13bc03b41643a4bd79c96e106e106"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.snappy.txt",
+    "file": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1.txt",
+    "sha256": "38139f9e51ce002fccec3b6cf2011a24e18e5096b8e6ad715f718828fa0b57d1"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.webbit.txt",
+    "file": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046.txt",
+    "sha256": "9a746c7a218e6ee1ef719a39a0a66454c82ada93c60f06f9f819b505f6401046"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.zstd-jni.txt",
+    "file": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133.txt",
+    "sha256": "101b8b218e3784b326bcbf7fb4a6b0138f63e8df53242d9b10eb80a0056a1133"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/LICENSE.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.boringssl.txt",
+    "file": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f.txt",
+    "sha256": "827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.base64.txt",
+    "file": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954.txt",
+    "sha256": "922754f715103e9366d1099f85bfea7df192d3d457cd7e222786321c9ab01954"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.compress-lzf.txt",
+    "file": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd.txt",
+    "sha256": "95eab05f6010cc64dedb668523c01fc9f48665cded448de86404b14a7a557ddd"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.dnsinfo.txt",
+    "file": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f.txt",
+    "sha256": "f0bdf5682bf317b1f85c80ed32cb4c7bf77b5a231dee485aa92d983673b7c58f"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.harmony.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.hyper-hpack.txt",
+    "file": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed.txt",
+    "sha256": "763a9342a04df62046c9dc748a5287934eb0a5331c6863b3ca0aee20e18cb4ed"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jbzip2.txt",
+    "file": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9.txt",
+    "sha256": "77edfb9953d4a58f573c40280f9703df301b1f28e68b556914a561b03559c5e9"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.jctools.txt",
+    "file": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e.txt",
+    "sha256": "3e4af21da9cb8a50d6a8f32225d7630fbf94a263e89945489d4863585f4aca4e"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.libdivsufsort.txt",
+    "file": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541.txt",
+    "sha256": "a801f489b279d91b8afc67d41e3769ec4df476fda218d63f4326c005db881541"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.lz4.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.mvn-wrapper.txt",
+    "file": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/LICENSE.quiche.txt",
+    "file": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84.txt",
+    "sha256": "2ef4b5abfce387a83933bda738e72467a79d15c1c17679143ec55011dae66b84"
+  },
+  {
+    "component": "pkg:maven/io.netty/netty-codec-native-quic@4.2.19.Final?classifier=windows-x86_64&type=jar",
+    "source": "BOOT-INF/lib/netty-codec-native-quic-4.2.19.Final-windows-x86_64.jar:META-INF/license/NOTICE.harmony.txt",
+    "file": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a.txt",
+    "sha256": "9cea0d3fe0550735946cec78eaf6cfccce153ae06bdcdf17fa3b9f8d9b22196a"
+  },
+  {
+    "component": "pkg:maven/io.projectreactor.netty/reactor-netty-core@1.3.8?type=jar",
+    "source": "BOOT-INF/lib/reactor-netty-core-1.3.8.jar:META-INF/LICENSE",
+    "file": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt",
+    "sha256": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-netty@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-netty-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-netty@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-netty-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-reactor@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-reactor-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-reactor@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-reactor-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-context-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-context-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/io.projectreactor/reactor-core@3.8.8?type=jar",
+    "source": "BOOT-INF/lib/reactor-core-3.8.8.jar:META-INF/LICENSE",
+    "file": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4.txt",
+    "sha256": "6b9522191b8cb7126b2d214edd7f782d2ccd83c467e9c03b8af9e0bf903b49b4"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-webflux@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-webflux-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-webflux@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-webflux-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-http-codec@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-http-codec-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-http-codec@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-http-codec-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-webflux@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-webflux-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-webflux@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-webflux-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-beans-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-beans-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-web-server@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-web-server-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-web-server@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-web-server-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-core-11.0.29.jar:META-INF/LICENSE",
+    "file": "8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724.txt",
+    "sha256": "8c39166d578175fb936229613e48de47d9e494b8c7c2fda6da717a1be29c8724"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-core-11.0.29.jar:META-INF/NOTICE",
+    "file": "234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790.txt",
+    "sha256": "234d3234bb332895157270092fa2a11e80aa0b3d70d59e13de0eed4c2adb1790"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-el-11.0.29.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-el-11.0.29.jar:META-INF/NOTICE",
+    "file": "0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt",
+    "sha256": "0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-websocket-11.0.29.jar:META-INF/LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar",
+    "source": "BOOT-INF/lib/tomcat-embed-websocket-11.0.29.jar:META-INF/NOTICE",
+    "file": "0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96.txt",
+    "sha256": "0317acaa42a5e48bec061cf009cb5c8b4b8ff845f3c6ba548f67c5c22c29fc96"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-tomcat-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-tomcat-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-http-converter-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-http-converter-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-web-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-web-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-webmvc@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-webmvc-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-webmvc@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-webmvc-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-servlet@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-servlet-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-servlet@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-servlet-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-webmvc@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-webmvc-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-webmvc@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-webmvc-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-aop-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-aop-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-expression-7.0.10.jar:META-INF/notice.txt",
+    "file": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b.txt",
+    "sha256": "dd0c7dcb434e06953bcf6677e8b67922f09bf79f1b477cd16868da59b68b928b"
+  },
+  {
+    "component": "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+    "source": "BOOT-INF/lib/spring-expression-7.0.10.jar:META-INF/license.txt",
+    "file": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38.txt",
+    "sha256": "222dd5e84501f80ca9e334f843659471001c40762073efc29f351e2d53e57e38"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-micrometer-metrics@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-micrometer-metrics-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-micrometer-metrics@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-micrometer-metrics-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-micrometer-observation@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-micrometer-observation-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-micrometer-observation@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-micrometer-observation-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-actuator-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-actuator-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-health@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-health-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-health@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-health-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-observation@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-observation-1.17.2.jar:META-INF/LICENSE",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-observation@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-observation-1.17.2.jar:META-INF/NOTICE",
+    "file": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt",
+    "sha256": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-jakarta9@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-jakarta9-1.17.2.jar:META-INF/LICENSE",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-jakarta9@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-jakarta9-1.17.2.jar:META-INF/NOTICE",
+    "file": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt",
+    "sha256": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-registry-prometheus-1.17.2.jar:META-INF/LICENSE",
+    "file": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3.txt",
+    "sha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3"
+  },
+  {
+    "component": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.17.2?type=jar",
+    "source": "BOOT-INF/lib/micrometer-registry-prometheus-1.17.2.jar:META-INF/NOTICE",
+    "file": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538.txt",
+    "sha256": "df207ca1a2ea3794caf112d7c1f024c87b4ddfe91d3f243977ad1d3cd085d538"
+  },
+  {
+    "component": "pkg:maven/org.apache.commons/commons-pool2@2.13.1?type=jar",
+    "source": "BOOT-INF/lib/commons-pool2-2.13.1.jar:META-INF/LICENSE.txt",
+    "file": "47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080.txt",
+    "sha256": "47703535f53b594eb2d65c913eca64b8682e5633acce087f638cf93b6e457080"
+  },
+  {
+    "component": "pkg:maven/org.apache.commons/commons-pool2@2.13.1?type=jar",
+    "source": "BOOT-INF/lib/commons-pool2-2.13.1.jar:META-INF/NOTICE.txt",
+    "file": "0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28.txt",
+    "sha256": "0d58fd9e38160f55e15b076a1310c8a9667b41acb1be2850982ad47219031c28"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-jarmode-tools-4.1.2.jar:META-INF/LICENSE.txt",
+    "file": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628.txt",
+    "sha256": "7200000367e0e8b47822d563a5ddd2dd3a97cc05b32bd7dbcc7b4eeb92b76628"
+  },
+  {
+    "component": "pkg:maven/org.springframework.boot/spring-boot-jarmode-tools@4.1.2?type=jar",
+    "source": "BOOT-INF/lib/spring-boot-jarmode-tools-4.1.2.jar:META-INF/NOTICE.txt",
+    "file": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca.txt",
+    "sha256": "33ed49a8e57825e3497d5e4ad4ad67815dec123fadff99ffee9705bd1564deca"
+  },
+  {
+    "component": "pkg:maven/io.github.leohou0430/llmgw-app@0.5.1?type=jar",
+    "source": "LICENSE",
+    "file": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "component": "pkg:maven/io.github.leohou0430/llmgw-app@0.5.1?type=jar",
+    "source": "NOTICE",
+    "file": "c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0.txt",
+    "sha256": "c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0"
+  }
+]

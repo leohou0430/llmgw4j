@@ -1,0 +1,44 @@
+COMMAND bash bin/check-module-layout.sh
+--- llmgw-approval ---
+--- llmgw-billing ---
+--- llmgw-catalog ---
+--- llmgw-control ---
+--- llmgw-conversion ---
+--- llmgw-engine ---
+--- llmgw-governance ---
+--- llmgw-idempotency ---
+--- llmgw-identity ---
+--- llmgw-mcp ---
+--- llmgw-persistence ---
+--- llmgw-provider ---
+--- llmgw-recording ---
+--- llmgw-tokenizer ---
+PASS=236 FAIL=0
+EXIT 0
+COMMAND python3 bin/check-native-boundaries.py
+PASS native boundaries: 562 module Java files, 57 modules, 24 descriptors, 37 named extensions
+EXIT 0
+COMMAND python3 -m unittest discover -s bin -p test_*.py
+...................................................usage: python3.15 -m unittest [-h] [--dry-run] [--scenarios SCENARIOS]
+                              [--fixtures FIXTURES] [--out-dir OUT_DIR]
+                              [--base-url BASE_URL] [--model MODEL]
+                              [--route-id ROUTE_ID]
+                              [--gateway-pid GATEWAY_PID]
+                              [--window-seconds WINDOW_SECONDS] [--cap CAP]
+python3.15 -m unittest: error: unrecognized arguments: --api-key sk-FAKE-SECRET-DO-NOT-LEAK-1234567890
+..................................................................
+----------------------------------------------------------------------
+Ran 117 tests in 8.397s
+
+OK
+{"run_id": "9288d8a7b8054401945b49d452a2c6fa", "mode": "dry-run", "scenario_count": 27, "used": 27, "cap": 60, "report_path": "$TMPDIR/tmp31henxyv/report.json", "ledger_path": "$TMPDIR/tmp31henxyv/ledger.jsonl"}
+EXIT 0
+COMMAND python3 bin/check-openapi.py docs/openapi.yaml .github/workflows/ci.yml .github/workflows/release.yml docker-compose.yml docker-compose.redis.yml
+PASS docs/openapi.yaml
+PASS .github/workflows/ci.yml
+PASS .github/workflows/release.yml
+PASS docker-compose.yml
+PASS docker-compose.redis.yml
+EXIT 0
+COMMAND git diff --check
+EXIT 0

@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "file": "pom.xml",
+      "sha256": "f09e0984a8b595d65ef117e5bb8f7cf7f7caaaa1bfa09074286acbf54071394d"
+    },
+    {
+      "file": "bin/check-supply-chain.py",
+      "sha256": "fdf03e966dddedbd58110ae2a739d5aea42edd3a554075956e3cd7243e82298f"
+    },
+    {
+      "file": "bin/install-grype.py",
+      "sha256": "bfe6c034fe60cc7ad34879e8e36c5369442ef6daa691a1c92c24e29ef335633d"
+    },
+    {
+      "file": "bin/test_supply_chain.py",
+      "sha256": "bcc83af08c9fa1c1d49548abd586aafc63946ada1c2dcd1dafdcae42c08e45fe"
+    },
+    {
+      "file": "config/supply-chain/packaging-components.json",
+      "sha256": "6960cd72ec10dbfd9d03806966a033b63f40ad73b87105a8a6e36d099f3eca7a"
+    },
+    {
+      "file": "config/supply-chain/tomcat-cluster.vex.json",
+      "sha256": "e3f394b466a56038e3da38d2a504be394fa5173d404616bf077027ccbc034dd2"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "d57b0ae59a762c3a117ccb81e54f57eae0c8884e62b00683123dfaa2bf358b46"
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "sha256": "7e40ac8d4e123d57a78d3b75d30eb6c7c161e57b8166336a57144037fff3a266"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "sha256": "2350d4dd4841fabb3275b67caa8cab441472e1a651018f9cec93c97ef29c4ecd"
+    },
+    {
+      "file": "SECURITY.md",
+      "sha256": "95b57f43f94edb21ed4695a144a547d3d9e8f5f9edde155665dea15c46ab19eb"
+    },
+    {
+      "file": "NOTICE",
+      "sha256": "c16a5464abc194eaa328ea63398faa3db38635a354a4faa2e6a5ca76a65398f0"
+    }
+  ]
+}

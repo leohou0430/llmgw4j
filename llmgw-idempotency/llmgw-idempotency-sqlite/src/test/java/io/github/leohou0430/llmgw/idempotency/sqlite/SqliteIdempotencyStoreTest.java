@@ -1,7 +1,6 @@
 package io.github.leohou0430.llmgw.idempotency.sqlite;
 
 import io.github.leohou0430.llmgw.idempotency.IdempotencyStore;
-import io.github.leohou0430.llmgw.persistence.sqlite.Migration;
 import io.github.leohou0430.llmgw.persistence.sqlite.Migrations;
 import io.github.leohou0430.llmgw.persistence.sqlite.SchemaMigrator;
 import io.github.leohou0430.llmgw.persistence.sqlite.SqliteContext;

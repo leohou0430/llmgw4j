@@ -13,7 +13,7 @@
 
   <groupId>io.github.leohou0430</groupId>
   <artifactId>llmgw-parent</artifactId>
-  <version>0.5.1</version>
+  <version>0.5.2</version>
   <packaging>pom</packaging>
 
   <name>llmgw4j</name>
@@ -92,12 +92,23 @@
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jedis.version>7.0.0</jedis.version>
+    <!-- Optional Redis/otel runtime dependencies: GHSA-ghc9-756g-vrcv and
+         GHSA-ccrj-gw8r-854m. Keep the OpenTelemetry family aligned via Boot's BOM. -->
+    <json-java.version>20260719</json-java.version>
+    <opentelemetry.version>1.67.0</opentelemetry.version>
     <caffeine.version>3.3.1</caffeine.version>
     <jtokkit.version>1.1.0</jtokkit.version>
     <openai-java.version>4.100.0</openai-java.version>
     <native-buildtools.version>1.1.18</native-buildtools.version>
     <llmgw.native.profile>webflux</llmgw.native.profile>
     <llmgw.native.image>llmgw</llmgw.native.image>
+    <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
+    <!-- Boot 4.1.2/4.1.3 still manage vulnerable Tomcat 11.0.27. Remove this
+         security override when the Boot BOM manages a fixed Tomcat release.
+         https://tomcat.apache.org/security-11.html (11.0.29 fixes, 2026-12-07). -->
+    <tomcat.version>11.0.29</tomcat.version>
+    <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
   </properties>
 
   <dependencyManagement>
@@ -107,6 +118,7 @@
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-tokenizer-heuristic</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-provider-http-jdk</artifactId><version>${project.version}</version></dependency>
       <dependency><groupId>redis.clients</groupId><artifactId>jedis</artifactId><version>${jedis.version}</version></dependency>
+      <dependency><groupId>org.json</groupId><artifactId>json</artifactId><version>${json-java.version}</version></dependency>
       <dependency><groupId>io.github.leohou0430</groupId><artifactId>llmgw-provider-api</artifactId><version>${project.version}</version></dependency>
       <dependency>
         <groupId>com.github.ben-manes.caffeine</groupId>
@@ -199,6 +211,34 @@
 
   <build>
     <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>${maven-checkstyle-plugin.version}</version>
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>${checkstyle.version}</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <configLocation>${maven.multiModuleProjectDirectory}/config/checkstyle/checkstyle.xml</configLocation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
+          <includeResources>false</includeResources>
+          <includeTestResources>false</includeTestResources>
+          <consoleOutput>true</consoleOutput>
+          <failOnViolation>true</failOnViolation>
+          <violationSeverity>error</violationSeverity>
+        </configuration>
+        <executions>
+          <execution>
+            <id>check-java-sources</id>
+            <phase>validate</phase>
+            <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
       <!-- spring-javaformat (https://github.com/spring-io/spring-javaformat):
            enforces the canonical Spring source style on every module. `apply`
            reformats sources on demand; the `validate` goal is bound to the
@@ -250,6 +290,19 @@
 
     <pluginManagement>
       <plugins>
+        <plugin>
+          <groupId>org.cyclonedx</groupId>
+          <artifactId>cyclonedx-maven-plugin</artifactId>
+          <version>${cyclonedx-maven-plugin.version}</version>
+          <configuration>
+            <includeProvidedScope>false</includeProvidedScope>
+            <includeSystemScope>false</includeSystemScope>
+            <includeTestScope>false</includeTestScope>
+            <includeLicenseText>true</includeLicenseText>
+            <outputFormat>json</outputFormat>
+            <skipAttach>true</skipAttach>
+          </configuration>
+        </plugin>
         <plugin>
           <groupId>org.graalvm.buildtools</groupId>
           <artifactId>native-maven-plugin</artifactId>

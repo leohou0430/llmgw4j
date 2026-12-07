@@ -1,0 +1,61 @@
+[
+  {
+    "name": "default",
+    "command": [
+      "mvn",
+      "-B",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 360.86,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-default.jar",
+    "sha256": "55f13dc001aa9e0fea143754f39f141525cbcb8324b79e7c78f7c13f8fcc390a"
+  },
+  {
+    "name": "redis",
+    "command": [
+      "mvn",
+      "-B",
+      "-Predis",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 682.29,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-redis.jar",
+    "sha256": "63b085fc41dd78c7e0b423aa104d7ccbe0e2deda84d73b7cd34ed93d40451539"
+  },
+  {
+    "name": "combined",
+    "command": [
+      "mvn",
+      "-B",
+      "-Predis,jtokkit,otel",
+      "clean",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 584.78,
+    "junit": {
+      "tests": 1511,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifact": "llmgw-app-0.5.1-combined.jar",
+    "sha256": "8f36a6bd7509ca21b08361edb006210fc7ebeeb95abf1311420964c07b8a42ab"
+  }
+]

@@ -3,7 +3,7 @@ package io.github.leohou0430.llmgw.engine;
 import io.github.leohou0430.llmgw.core.governance.GatewayContext;
 import io.github.leohou0430.llmgw.core.protocol.ProtocolKind;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AuthoritativeInputUsageTest {
 

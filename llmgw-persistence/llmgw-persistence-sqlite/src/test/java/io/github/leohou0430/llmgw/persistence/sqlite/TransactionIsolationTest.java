@@ -6,7 +6,10 @@ import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TransactionIsolationTest {
 
@@ -81,6 +84,8 @@ class TransactionIsolationTest {
 					});
 				}
 				catch (IllegalArgumentException expected) {
+					// Deliberately swallow the nested failure to prove the outer
+					// transaction still rolls back.
 				}
 				return null;
 			}));

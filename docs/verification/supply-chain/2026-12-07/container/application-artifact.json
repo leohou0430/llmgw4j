@@ -1,0 +1,7 @@
+{
+  "image_id": "sha256:1b4aedd538a78bb30d19652e10b2e339fdab9c23e7a808ae2f08e5c12bc57207",
+  "image_path": "/app/llmgw.jar",
+  "artifact_sha256": "04a5e1a38dad7e36ddaf90ca996dd9ceaec53bcde663faefcf6d392b7b711215",
+  "extraction": "docker create; docker cp; docker rm (task-owned stopped container removed)",
+  "application_audit": "summary.json"
+}

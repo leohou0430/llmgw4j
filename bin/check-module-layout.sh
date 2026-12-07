@@ -12,6 +12,7 @@
 #   5. No implementation may depend on a sibling implementation.
 #   6. No implementation may declare the bare api Java package (split package).
 #   7. The root POM must list aggregators only, never nested module paths.
+#   8. Every module declared by the root must have a POM (including app/core).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -31,8 +32,21 @@ expect_no_grep() {
   if grep -Eq "$2" "$1" 2>/dev/null; then bad "$3"; else ok; fi
 }
 modules_of() {
-  sed -n 's/.*<module>\([^<]*\)<\/module>.*/\1/p' "$1"
+  python3 - "$1" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+for module in ET.parse(sys.argv[1]).getroot().findall('./{*}modules/{*}module'):
+    print((module.text or '').strip())
+PY
 }
+
+expect_file "$ROOT/pom.xml"
+root_modules="$(modules_of "$ROOT/pom.xml")" || bad 'cannot parse root modules'
+while IFS= read -r module; do
+  [ -z "$module" ] && continue
+  expect_file "$ROOT/$module/pom.xml"
+done <<< "$root_modules"
 
 DOMAINS=()
 for dir in "$ROOT"/llmgw-*/; do

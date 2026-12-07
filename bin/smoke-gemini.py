@@ -200,7 +200,7 @@ def main():
     parser.add_argument("--binary", action="store_true")
     args = parser.parse_args()
     jar = Path(os.environ.get("LLMGW_TEST_JAR")
-               or ROOT / "llmgw-app/target/llmgw-app-0.5.1.jar")
+               or ROOT / "llmgw-app/target/llmgw-app-0.5.2.jar")
     if not jar.exists() and not args.binary:
         raise SystemExit(f"jar not found: {jar}; build llmgw-app first or set LLMGW_TEST_JAR")
     engines = [args.engine] if args.engine else ENGINE_LIST

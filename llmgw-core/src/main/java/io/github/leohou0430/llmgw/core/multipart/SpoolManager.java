@@ -153,11 +153,15 @@ public final class SpoolManager implements AutoCloseable {
 					ownership.release();
 				}
 				catch (IOException ignored) {
+					// Shutdown is best-effort; closing the channel below also releases
+					// its lock.
 				}
 				try {
 					ownershipChannel.close();
 				}
 				catch (IOException ignored) {
+					// No further cleanup is possible once the owner channel has been
+					// closed.
 				}
 			}
 		}

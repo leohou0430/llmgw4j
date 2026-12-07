@@ -1,0 +1,14 @@
+[
+  {
+    "name": "syft",
+    "version": "1.57.2",
+    "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_amd64.tar.gz",
+    "archive_sha256": "73c6100bc43fbcc1c99aed3428d859c6289c4076be7e296dde7e427324c15908"
+  },
+  {
+    "name": "grype",
+    "version": "0.122.1",
+    "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_darwin_amd64.tar.gz",
+    "archive_sha256": "8063aef11b52e6da342068aa6980e92f40b28849eff990c8375a0a8e6b6dfbc5"
+  }
+]

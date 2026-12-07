@@ -2,7 +2,6 @@ package io.github.leohou0430.llmgw.persistence.sqlite;
 
 import io.github.leohou0430.llmgw.persistence.DatabaseContext;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 

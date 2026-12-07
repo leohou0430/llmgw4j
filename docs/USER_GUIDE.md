@@ -10,7 +10,7 @@ JDK 25 的 LLM HTTP 网关。一个 JVM JAR 可选择 WebFlux/Netty 或 Servlet/
 
 ```bash
 mvn -B clean verify
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux --server.port=8080
 ```
 
@@ -33,7 +33,7 @@ curl -N http://127.0.0.1:8080/v1/chat/completions \
 关闭 mock，替换上游及路由基址，并通过环境或密钥系统注入凭据：
 
 ```bash
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux \
   --gateway.mock.enabled=false \
   --gateway.upstream.type=openai-compatible \
@@ -102,7 +102,7 @@ JSON 模型别名、工具调用及扩展字段可保留；multipart 内的模�
 
 ```bash
 mvn -B -Predis clean verify
-java -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux \
   --gateway.redis.enabled=true \
   --gateway.redis.host=127.0.0.1 --gateway.redis.port=6379

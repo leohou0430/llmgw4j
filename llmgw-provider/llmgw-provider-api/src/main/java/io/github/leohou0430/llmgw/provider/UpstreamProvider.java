@@ -1,6 +1,8 @@
 package io.github.leohou0430.llmgw.provider;
 
-import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.core.upstream.ChunkSink;
+import io.github.leohou0430.llmgw.core.upstream.HeaderListener;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
 import java.nio.ByteBuffer;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;

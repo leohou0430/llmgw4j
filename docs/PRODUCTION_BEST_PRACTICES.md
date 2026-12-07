@@ -2,13 +2,13 @@
 
 > v0.5.0 使用项目内原生 SPI。内部 API、模块及 Redis 配置升级方式见 [扩展与迁移说明](EXTENSIONS.md)。
 
-适用版本：**0.5.0**。更新：2026-11-20。配置字段以 [配置说明](CONFIGURATION.md)和源码为准，完整端点见 [OpenAPI](openapi.yaml)。
+适用版本：**0.5.2**。更新：2026-12-07。配置字段以 [配置说明](CONFIGURATION.md)和源码为准，完整端点见 [OpenAPI](openapi.yaml)。历史性能与验收记录保持各自原产物归属。
 
 ## 部署边界
 
 llmgw4j 提供 Java 模型数据面、协议透传和可替换治理 SPI。默认配置是本地 mock 演示。账号/项目RBAC与文件/批任务目录已内建；企业OIDC/JWKS、财务硬预算及多网关副本配置发布不在当前范围，不能把参考实现直接当作完整多租户计费平台。
 
-推荐由 Nginx/Envoy/LB 终止 TLS、隔离管理入口。JVM 默认包支持 WebFlux 和 VT；native 必须按引擎构建。v0.5.0 Release 提供 Linux amd64 WebFlux native，其他平台自行编译。目标 OS、CPU、GC 和启动参数均需单独验证，历史 macOS 冷启动/RSS 数字不能推广到生产。
+推荐由 Nginx/Envoy/LB 终止 TLS、隔离管理入口。JVM 默认包支持 WebFlux 和 VT；native 必须按引擎构建。发布工作流分别构建并验收 Linux amd64 WebFlux 和 VT native，其他平台自行编译。目标 OS、CPU、GC 和启动参数均需单独验证，历史 macOS 冷启动/RSS 数字不能推广到生产。
 
 首次设置`LLMGW_ADMIN_USERNAME`、`LLMGW_ADMIN_PASSWORD`和`LLMGW_ROOT_KEY`，为本实例独占数据库与暂存目录，按[控制面部署操作](control-plane-operations.md)备份、建立项目和额度。生产仍需`LLMGW_ADMIN_TOKEN`满足启动校验，保持旧token模式disabled；不要以迁移模式代替新控制面授权。
 
@@ -51,7 +51,7 @@ gateway:
 
 ```sh
 java -XX:MaxGCPauseMillis=10 -Xms256m -Xmx1024m \
-  -jar llmgw-app/target/llmgw-app-0.5.1.jar \
+  -jar llmgw-app/target/llmgw-app-0.5.2.jar \
   --spring.profiles.active=webflux \
   --spring.config.additional-location=file:./application-prod.yml
 ```
@@ -68,7 +68,7 @@ java -XX:MaxGCPauseMillis=10 -Xms256m -Xmx1024m \
 
 ## 配额、缓存和多副本
 
-token 配额使用估算预留和实际结算，估算误差可使最终用量略超配额。金额账本是本地演示估算；生产模式不能开启金额预算。需要财务硬控时应先实现持久共享预留、崩溃恢复、未知状态对账和价格覆盖。
+token 配额以 SQLite 为权威，使用原子估算预留和实际结算；未知结果跨重启保守占额，估算误差可使最终用量超过预留。租户预付费金额账本也持久化在 SQLite，支持价格版本、预留、结算、未知挂账与审计对账，见[控制面操作](control-plane-operations.md)。旧 `api-keys[].budget-micro-usd` / `group-budgets[]` 估算预算仍在生产模式下禁用；持久账本不等于供应商账单硬封顶，真实价格与 usage 覆盖、未知费用对账和恢复仍需验收。
 
 Redis用`-Predis`构建并显式启用，提供限流、熔断、响应缓存和sticky等实现；当前应用的Key、累计token账本和已发布路由仍由SQLite持久化，不能以此部署多个网关共享SQLite。JSON仅作为旧密钥导入源及观测导出，不作为分布式数据库。
 

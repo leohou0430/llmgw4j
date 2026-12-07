@@ -12,7 +12,6 @@ import io.github.leohou0430.llmgw.conversion.TextPart;
 import io.github.leohou0430.llmgw.conversion.ThinkingPart;
 import io.github.leohou0430.llmgw.conversion.ToolSpec;
 import io.github.leohou0430.llmgw.conversion.TerminalEvent;
-import io.github.leohou0430.llmgw.conversion.Usage;
 import io.github.leohou0430.llmgw.conversion.ImagePart;
 import io.github.leohou0430.llmgw.conversion.ToolCallDelta;
 import io.github.leohou0430.llmgw.conversion.ToolResultPart;

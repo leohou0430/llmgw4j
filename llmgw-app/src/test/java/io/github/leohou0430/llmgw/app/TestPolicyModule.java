@@ -1,6 +1,7 @@
 package io.github.leohou0430.llmgw.app;
 
-import io.github.leohou0430.llmgw.core.extension.*;
+import io.github.leohou0430.llmgw.core.extension.ExtensionContext;
+import io.github.leohou0430.llmgw.core.extension.ExtensionModule;
 import io.github.leohou0430.llmgw.core.governance.TokenLimiter;
 
 public final class TestPolicyModule implements ExtensionModule {

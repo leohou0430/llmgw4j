@@ -2,17 +2,27 @@ package io.github.leohou0430.llmgw.provider.http.jdk;
 
 import com.sun.net.httpserver.HttpServer;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
-import io.github.leohou0430.llmgw.core.upstream.*;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamMethod;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamRequest;
+import io.github.leohou0430.llmgw.core.upstream.UpstreamTimeoutException;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Flow;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * T2.8 seam: the streaming download ({@code fetchStream}) must harden its per-read idle
