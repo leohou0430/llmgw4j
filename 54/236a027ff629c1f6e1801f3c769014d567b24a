@@ -1,0 +1,358 @@
+llmgw-recording/llmgw-recording-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-control/llmgw-control-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-multi-protocol.sh
+  s_11b8357d8ac64f::t_def2044de716af 9
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/RetentionWorker.java
+  s_11b8357d8ac64f::t_945dc4a2027059 12-66
+  s_11b8357d8ac64f::t_0aa163cf95a695 1-11,67
+bin/smoke-redis-recovery.py
+  s_11b8357d8ac64f::t_def2044de716af 12
+llmgw-recording/llmgw-recording-local/src/test/java/io/github/leohou0430/llmgw/recording/local/LocalRecordingStoreTest.java
+  s_11b8357d8ac64f::t_0aa163cf95a695 230
+  s_11b8357d8ac64f::t_945dc4a2027059 231-232
+llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/BillableCall.java
+  s_11b8357d8ac64f::t_393c7e9aa39ff3 92-96,109-112
+llmgw-approval/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+.github/workflows/release.yml
+  s_11b8357d8ac64f::t_def2044de716af 39,72,76,79,84,106,109,114,116,119-120,191-192,199
+llmgw-mcp/llmgw-mcp-default/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-core/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-conversion/llmgw-conversion-openai-chat/src/test/java/io/github/leohou0430/llmgw/conversion/openaichat/ChatUpstreamCodecTest.java
+  s_11b8357d8ac64f::t_4c3d0325f1668c 56
+  s_2fe8fe3fcf6d71::t_081d61af51d56e 93-94,98
+llmgw-engine/llmgw-engine-vt/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-recording/llmgw-recording-local/src/main/java/io/github/leohou0430/llmgw/recording/local/RecordingModule.java
+  s_11b8357d8ac64f::t_945dc4a2027059 24-30
+llmgw-billing/llmgw-billing-sqlite/src/test/java/io/github/leohou0430/llmgw/billing/sqlite/SqliteBillingLedgerTest.java
+  s_11b8357d8ac64f::t_1c5f2fa03b0cd7 55-72
+  s_11b8357d8ac64f::t_a8ebf8dc68f477 54
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ExtensionRuntimeHintsTest.java
+  s_11b8357d8ac64f::t_32fb37af9d4d0e 21-23
+llmgw-tokenizer/llmgw-tokenizer-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+docs/CONFIGURATION.md
+  s_11b8357d8ac64f::t_762aac551e9ae7 263,316
+  s_11b8357d8ac64f::t_def2044de716af 543
+llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/IdempotencyGate.java
+  s_11b8357d8ac64f::t_393c7e9aa39ff3 60-61
+  s_11b8357d8ac64f::t_2de854405e0fcb 75-79
+  s_2fe8fe3fcf6d71::t_f6362de1293ff2 80
+bin/smoke-v13-extensions.sh
+  s_11b8357d8ac64f::t_def2044de716af 8
+docs/PRODUCTION_BEST_PRACTICES.md
+  s_11b8357d8ac64f::t_def2044de716af 54
+llmgw-engine/llmgw-engine-vt/src/main/java/io/github/leohou0430/llmgw/engine/vt/VirtualThreadGatewayController.java
+  s_11b8357d8ac64f::t_aff3872cde0f44 453,455-460,462,465-467,516,542,555,558,616-617,624,649-652,665-666,760,786-791,793,796-797
+  s_11b8357d8ac64f::t_80e2f7845432d4 798
+llmgw-catalog/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-provider/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 4
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ControlPlaneControllerTest.java
+  s_11b8357d8ac64f::t_945dc4a2027059 81,104-133,135-143
+  s_11b8357d8ac64f::t_def2044de716af 134,144
+  s_11b8357d8ac64f::t_1c5f2fa03b0cd7 82-103
+llmgw-provider/llmgw-provider-openai/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-recording/llmgw-recording-api/src/main/java/io/github/leohou0430/llmgw/recording/RecordingStore.java
+  s_11b8357d8ac64f::t_945dc4a2027059 39-41
+  s_11b8357d8ac64f::t_0aa163cf95a695 42
+llmgw-provider/llmgw-provider-http-jdk/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+llmgw-engine/llmgw-engine-webflux/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-billing/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-approval/llmgw-approval-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-governance/llmgw-governance-default/src/main/java/io/github/leohou0430/llmgw/governance/inmemory/DefaultGovernanceChain.java
+  s_11b8357d8ac64f::t_0827a0e3393178 471-476,732-738
+  s_11b8357d8ac64f::t_f180fcf109ddf9 467-470
+llmgw-mcp/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+CHANGELOG.md
+  s_11b8357d8ac64f::t_76fda84e8ab7ff 9-12
+  s_11b8357d8ac64f::t_762aac551e9ae7 13-17
+bin/smoke-redis-cluster.sh
+  s_11b8357d8ac64f::t_def2044de716af 9
+bin/stress-files-container.py
+  s_11b8357d8ac64f::t_def2044de716af 162
+bin/smoke-mcp.py
+  s_11b8357d8ac64f::t_def2044de716af 261
+llmgw-tokenizer/llmgw-tokenizer-jtokkit/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-idempotency/llmgw-idempotency-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+docker-compose.yml
+  s_11b8357d8ac64f::t_def2044de716af 16-17,33
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlBillingController.java
+  s_11b8357d8ac64f::t_1c5f2fa03b0cd7 77-78
+  s_11b8357d8ac64f::t_cc5422f897ff09 214-216,230-238,246
+  s_11b8357d8ac64f::t_fe1dec6472913d 39-41,43-44,48-53,72-76,79-85
+  s_11b8357d8ac64f::t_8690a582f47a16 86
+bin/run-webflux.sh
+  s_11b8357d8ac64f::t_def2044de716af 4
+llmgw-identity/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 16
+bin/smoke-sse-line-limit.py
+  s_11b8357d8ac64f::t_def2044de716af 163
+llmgw-engine/llmgw-engine-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-billing.py
+  s_11b8357d8ac64f::t_def2044de716af 303
+bin/smoke-v13-hardening.sh
+  s_11b8357d8ac64f::t_def2044de716af 9
+llmgw-identity/llmgw-identity-default/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+docs/USER_GUIDE.md
+  s_11b8357d8ac64f::t_def2044de716af 13,36,105
+bin/bench-paired-ab.sh
+  s_11b8357d8ac64f::t_f54c6b3ff907ce 27,29
+llmgw-engine/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+docs/releases/v0.5.3.md
+  s_11b8357d8ac64f::t_762aac551e9ae7 1-15
+llmgw-conversion/llmgw-conversion-gemini/src/main/java/io/github/leohou0430/llmgw/conversion/gemini/GeminiEntryCodec.java
+  s_11b8357d8ac64f::t_4482ad37ff4f27 81-82,96-98,129,136,139,142
+  s_11b8357d8ac64f::t_4c3d0325f1668c 73,76-79,83
+  s_2fe8fe3fcf6d71::t_2102ee3af73f66 84,88,99-101,113,130,135,137-138,140-141,143-146
+llmgw-billing/llmgw-billing-api/src/main/java/io/github/leohou0430/llmgw/billing/BillingLedger.java
+  s_11b8357d8ac64f::t_393c7e9aa39ff3 21-26
+  s_11b8357d8ac64f::t_fe1dec6472913d 76-83
+llmgw-conversion/llmgw-conversion-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 4
+llmgw-conversion/llmgw-conversion-openai-chat/src/main/java/io/github/leohou0430/llmgw/conversion/openaichat/ChatUpstreamCodec.java
+  s_11b8357d8ac64f::t_4c3d0325f1668c 87-89,124
+  s_11b8357d8ac64f::t_4482ad37ff4f27 71,75-79,99-105,123
+  s_2fe8fe3fcf6d71::t_b3d184f6ea796e 80,90
+llmgw-provider/llmgw-provider-anthropic/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-v13-provider.sh
+  s_11b8357d8ac64f::t_def2044de716af 9
+bin/smoke-admin-auth.py
+  s_11b8357d8ac64f::t_def2044de716af 94
+llmgw-governance/llmgw-governance-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-hot-reload.sh
+  s_11b8357d8ac64f::t_def2044de716af 9
+llmgw-persistence/llmgw-persistence-sqlite/src/main/java/io/github/leohou0430/llmgw/persistence/sqlite/SqlitePayloadRecordStore.java
+  s_11b8357d8ac64f::t_c365fd06cf789e 30-42
+  s_11b8357d8ac64f::t_4bc11314760df6 26,138
+  s_11b8357d8ac64f::t_945dc4a2027059 21-22,24-25,27,29,78-79,81,102-103,110,115,118-137,139-156,159,161-163,167
+docs/reviews/2026-12-12-gateway-review.md
+  s_11b8357d8ac64f::t_7f624e0421a591 66
+  s_11b8357d8ac64f::t_a3ed5b27c06721 1-65,67-68
+llmgw-billing/llmgw-billing-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-observability.sh
+  s_11b8357d8ac64f::t_def2044de716af 10
+llmgw-conversion/llmgw-conversion-messages/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+llmgw-idempotency/llmgw-idempotency-api/src/main/java/io/github/leohou0430/llmgw/idempotency/IdempotencyStore.java
+  s_11b8357d8ac64f::t_4c3d0325f1668c 43-45,83,86-90
+  s_11b8357d8ac64f::t_fe1dec6472913d 124-130
+  s_11b8357d8ac64f::t_a6a3b6dee7d116 84-85
+  s_11b8357d8ac64f::t_27c2096e8d4ced 91
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayRuntimeConfiguration.java
+  s_11b8357d8ac64f::t_945dc4a2027059 70-75,79
+  s_11b8357d8ac64f::t_bbfea74794f745 84
+  s_11b8357d8ac64f::t_0165d691108efd 42,83
+Dockerfile
+  s_11b8357d8ac64f::t_def2044de716af 16
+docs/verification/2026-12-13-gateway-fixes.md
+  s_11b8357d8ac64f::t_9c24f3359f2b5c 62-65
+  s_11b8357d8ac64f::t_fb678574e24516 1-15
+  s_11b8357d8ac64f::t_4e9ae78b898195 16-44
+  s_11b8357d8ac64f::t_5c70da7a1af9f1 45-61
+llmgw-conversion/llmgw-conversion-deepseek/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+docs/verification/2026-12-14-v0.5.3.md
+  s_11b8357d8ac64f::t_2df648613c2413 1-26,36-38
+  s_11b8357d8ac64f::t_7818cae8690b89 27-35
+llmgw-recording/llmgw-recording-local/src/main/java/io/github/leohou0430/llmgw/recording/local/LocalRecordingStore.java
+  s_11b8357d8ac64f::t_0aa163cf95a695 25,79,444,503,648
+  s_11b8357d8ac64f::t_945dc4a2027059 78,80-81,107-111,395-397,432-434,649-665,667-670,673-694
+llmgw-persistence/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-jwt-auth.py
+  s_11b8357d8ac64f::t_def2044de716af 189
+llmgw-persistence/llmgw-persistence-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-approval/llmgw-approval-sqlite/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-tokenizer/llmgw-tokenizer-heuristic/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+llmgw-conversion/llmgw-conversion-module/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 4
+bin/bench-matrix.sh
+  s_11b8357d8ac64f::t_def2044de716af 5
+llmgw-control/llmgw-control-default/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-governance/llmgw-governance-redis/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-governance/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-identity/llmgw-identity-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ReactiveSpanFilter.java
+  s_11b8357d8ac64f::t_bbfea74794f745 1-55
+bin/smoke-control-plane.py
+  s_11b8357d8ac64f::t_def2044de716af 300
+llmgw-catalog/llmgw-catalog-default/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/run-vt.sh
+  s_11b8357d8ac64f::t_def2044de716af 4
+llmgw-conversion/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 4
+bin/smoke-stream-errors.sh
+  s_11b8357d8ac64f::t_def2044de716af 7
+llmgw-idempotency/llmgw-idempotency-sqlite/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-gemini.py
+  s_11b8357d8ac64f::t_def2044de716af 203
+llmgw-engine/llmgw-engine-api/src/main/java/io/github/leohou0430/llmgw/engine/RequestAdmission.java
+  s_11b8357d8ac64f::t_2de854405e0fcb 1-2,5-23,40-49,53,55-63,66-71,73-77,85-86,91-111
+  s_11b8357d8ac64f::t_aff3872cde0f44 3-4,24-39,50-52,54,64-65
+  s_11b8357d8ac64f::t_5336ed7c2bc6c5 72,78-84,87-90
+bin/build.sh
+  s_11b8357d8ac64f::t_def2044de716af 5
+llmgw-recording/llmgw-recording-local/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+README.en.md
+  s_11b8357d8ac64f::t_76fda84e8ab7ff 18
+.github/workflows/ci.yml
+  s_11b8357d8ac64f::t_def2044de716af 73,100,104,125,128,135,145
+  s_11b8357d8ac64f::t_005cfa67c18605 140-141
+bin/smoke-heartbeat-deadline.py
+  s_11b8357d8ac64f::t_def2044de716af 132
+CONTEXT.md
+  s_11b8357d8ac64f::t_a3ed5b27c06721 100
+llmgw-conversion/llmgw-conversion-gemini/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-conversion/llmgw-conversion-responses/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+bin/smoke-otlp.py
+  s_11b8357d8ac64f::t_e66ac8b5154be0 22-23,34-81
+  s_11b8357d8ac64f::t_0827a0e3393178 31
+  s_11b8357d8ac64f::t_005cfa67c18605 32-33
+  s_11b8357d8ac64f::t_3a635c27115e82 1-21,24-30,82-95
+bin/smoke-v13-platform.sh
+  s_11b8357d8ac64f::t_def2044de716af 8
+llmgw-engine/llmgw-engine-api/src/test/java/io/github/leohou0430/llmgw/engine/IdempotencyGateTest.java
+  s_11b8357d8ac64f::t_1c5f2fa03b0cd7 50-55
+  s_11b8357d8ac64f::t_aff3872cde0f44 3-5,20-49,89-90,108
+llmgw-persistence/llmgw-persistence-sqlite/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-engine/llmgw-engine-webflux/src/main/java/io/github/leohou0430/llmgw/engine/webflux/WebfluxGatewayController.java
+  s_11b8357d8ac64f::t_0827a0e3393178 393-396,401,403-408,412-413,442-444
+  s_11b8357d8ac64f::t_aff3872cde0f44 1579-1584,1586,1588,1590
+  s_11b8357d8ac64f::t_6b120f4ab90eb4 449,451-456,458,460-462
+  s_11b8357d8ac64f::t_62e8cd0d012857 402
+  s_11b8357d8ac64f::t_83e2eaea0ea704 1589
+llmgw-conversion/llmgw-conversion-gemini/src/test/java/io/github/leohou0430/llmgw/conversion/gemini/GeminiCodecTest.java
+  s_11b8357d8ac64f::t_4482ad37ff4f27 26-47
+  s_2fe8fe3fcf6d71::t_b0963eadf91a62 48-51
+llmgw-app/src/test/java/io/github/leohou0430/llmgw/app/ControlBillingAccessTest.java
+  s_11b8357d8ac64f::t_c365fd06cf789e 171-172,218-219,256-257,267-268
+bin/smoke-conversion-sdk.py
+  s_11b8357d8ac64f::t_def2044de716af 20,184
+llmgw-idempotency/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-provider/llmgw-provider-openai-sdk/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+llmgw-core/src/main/java/io/github/leohou0430/llmgw/core/config/GatewayProperties.java
+  s_11b8357d8ac64f::t_945dc4a2027059 1077-1109
+  s_11b8357d8ac64f::t_3639c4395f8b99 1110
+llmgw-control/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-retry-deadline.py
+  s_11b8357d8ac64f::t_def2044de716af 133
+llmgw-app/pom.xml
+  s_11b8357d8ac64f::t_def2044de716af 57
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-tokenizer/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+llmgw-governance/llmgw-governance-default/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-billing/llmgw-billing-sqlite/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-persistence/llmgw-persistence-api/src/main/java/io/github/leohou0430/llmgw/persistence/PayloadRecordStore.java
+  s_11b8357d8ac64f::t_945dc4a2027059 33-35,37-38,40-43
+  s_11b8357d8ac64f::t_4bc11314760df6 36,39,44
+llmgw-conversion/llmgw-conversion-chat/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 3
+docs/verification/2026-12-14-v0.6.0-admission.md
+  s_11b8357d8ac64f::t_76fda84e8ab7ff 1-23
+README.md
+  s_11b8357d8ac64f::t_76fda84e8ab7ff 21
+  s_11b8357d8ac64f::t_def2044de716af 286
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GenAiSpanBridge.java
+  s_11b8357d8ac64f::t_0827a0e3393178 20,36-39
+llmgw-provider/llmgw-provider-gemini/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+bin/smoke-billing-recovery.py
+  s_11b8357d8ac64f::t_def2044de716af 56
+  s_11b8357d8ac64f::t_f54c6b3ff907ce 159,179-190,288,293-294,410-425
+  s_11b8357d8ac64f::t_56ae5776651bfd 52-53,60-64,70-75,210-232,234-250,252-272
+llmgw-catalog/llmgw-catalog-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-mcp/llmgw-mcp-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-recording/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-billing/llmgw-billing-sqlite/src/main/java/io/github/leohou0430/llmgw/billing/sqlite/SqliteBillingLedger.java
+  s_11b8357d8ac64f::t_393c7e9aa39ff3 54-62
+  s_11b8357d8ac64f::t_fe1dec6472913d 494-512
+llmgw-provider/llmgw-provider-api/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 4
+llmgw-conversion/llmgw-conversion-openai-chat/pom.xml
+  s_11b8357d8ac64f::t_aff3872cde0f44 9
+llmgw-idempotency/llmgw-idempotency-sqlite/src/main/java/io/github/leohou0430/llmgw/idempotency/sqlite/SqliteIdempotencyStore.java
+  s_11b8357d8ac64f::t_fe1dec6472913d 35-37,171-191
+  s_11b8357d8ac64f::t_393c7e9aa39ff3 49-54,73-75,107-108,214,217,221-225
+  s_11b8357d8ac64f::t_324e857c4c2197 109-110
+llmgw-idempotency/llmgw-idempotency-sqlite/src/test/java/io/github/leohou0430/llmgw/idempotency/sqlite/SqliteIdempotencyStoreTest.java
+  s_11b8357d8ac64f::t_cc5422f897ff09 187-196
+  s_2fe8fe3fcf6d71::t_fee27b009a9ebc 186
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/ControlPlaneController.java
+  s_11b8357d8ac64f::t_945dc4a2027059 145-150,153-155,157-161,164-218
+  s_11b8357d8ac64f::t_4bc11314760df6 25,27
+bin/smoke-tenant-isolation.py
+  s_11b8357d8ac64f::t_def2044de716af 18
+docs/recording-storage.md
+  s_11b8357d8ac64f::t_8bb11954948ee1 18-21
+llmgw-app/src/main/java/io/github/leohou0430/llmgw/app/GatewayRuntimeHints.java
+  s_11b8357d8ac64f::t_79a89859fa6cb4 46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54236a027ff629c1f6e1801f3c769014d567b24a",
+  "prompts": {},
+  "sessions": {
+    "s_11b8357d8ac64f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26af0-235e-78d3-bff3-9a911a635b00",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    },
+    "s_2fe8fe3fcf6d71": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26af0-0c26-7a92-98f4-7365344e9843",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "leohou0430 <leohou0430@users.noreply.github.com>"
+    }
+  }
+}
