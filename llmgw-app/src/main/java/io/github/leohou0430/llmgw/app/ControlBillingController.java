@@ -36,12 +36,21 @@ public class ControlBillingController {
 
 	private final AuditLog audit;
 
+	private final io.github.leohou0430.llmgw.idempotency.IdempotencyStore store;
+
+	@org.springframework.beans.factory.annotation.Autowired
 	public ControlBillingController(org.springframework.beans.factory.ObjectProvider<BillingLedger> ledgerProvider,
-			RequestAuthorizer authorizer, AuditLog audit) {
-		// billing pack 缺席（demo）时控制器保留但端点返回 501，绝不阻断启动。
+			RequestAuthorizer authorizer, AuditLog audit,
+			io.github.leohou0430.llmgw.idempotency.IdempotencyStore store) {
 		this.ledger = ledgerProvider.getIfAvailable();
 		this.authorizer = authorizer;
 		this.audit = audit;
+		this.store = store;
+	}
+
+	public ControlBillingController(org.springframework.beans.factory.ObjectProvider<BillingLedger> ledgerProvider,
+			RequestAuthorizer authorizer, AuditLog audit) {
+		this(ledgerProvider, authorizer, audit, null);
 	}
 
 	private BillingLedger ledgerOr501() {
@@ -58,6 +67,21 @@ public class ControlBillingController {
 
 	private void require(String sid, Action action, Target target) {
 		ControlAccess.require(authorizer, sid, null, false, action, target);
+	}
+
+	@GetMapping("/calls/{callId}")
+	public Map<String, Object> call(@PathVariable("callId") String callId,
+			@CookieValue(name = "llmgw_sid", required = false) String sid) {
+		ControlAccess.platform(authorizer, sid);
+		var result = new LinkedHashMap<String, Object>();
+		if (store != null)
+			store.lookup(callId).ifPresent(claim -> result.put("claim", claim));
+		if (ledger != null)
+			ledger.disposition(callId).ifPresent(disposition -> result.put("reservation", disposition));
+		if (result.isEmpty())
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "call not found");
+		result.put("callId", callId);
+		return result;
 	}
 
 	@GetMapping("/accounts/{tenantId}")
@@ -187,8 +211,9 @@ public class ControlBillingController {
 					.isPresent()) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "actualNano requires verified manual evidence");
 		}
-		String reason = String.valueOf(body.getOrDefault("reason", "manual verification"));
-		String detail = "settle-pending " + reservationId + (manual ? " actual=" + actualNano : " original-evidence");
+		String reason = manual ? evidence(body) : String.valueOf(body.getOrDefault("reason", "original evidence"));
+		String detail = "settle-pending " + reservationId
+				+ (manual ? " actual=" + actualNano + " " + reason : " original-evidence");
 		Map<String, Object> result = audit.change(account.id(), "", "", "BILLING_MANAGE", detail, () -> {
 			if (manual) {
 				var settled = current.settlePending(reservationId, actualNano, reason, account.id());
@@ -202,6 +227,15 @@ public class ControlBillingController {
 		return result;
 	}
 
+	static String evidence(Map<String, Object> body) {
+		if (!(body.get("reason") instanceof String reason) || reason.isBlank() || reason.length() > 512
+				|| !(body.get("evidenceRef") instanceof String ref) || ref.isBlank() || ref.length() > 256
+				|| reason.chars().anyMatch(Character::isISOControl) || ref.chars().anyMatch(Character::isISOControl)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "reason and evidenceRef are required");
+		}
+		return "evidence=" + ref.strip() + " reason=" + reason.strip();
+	}
+
 	/** 待核验确认失败不收费：释放预留。 */
 	@PostMapping("/reservations/{reservationId}/release-pending")
 	public Map<String, Object> releasePending(@PathVariable("reservationId") String reservationId,
@@ -209,7 +243,7 @@ public class ControlBillingController {
 			@RequestHeader(name = "X-CSRF-Token", required = false) String csrf) {
 		var account = account(sid);
 		ControlAccess.require(authorizer, sid, csrf, true, Action.BILLING_MANAGE, new Target("", ""));
-		String reason = String.valueOf(body.getOrDefault("reason", "verified failure"));
+		String reason = evidence(body);
 		String detail = "release-pending " + reservationId + " reason=" + reason;
 		audit.change(account.id(), "", "", "BILLING_MANAGE", detail, () -> {
 			ledgerOr501().releasePending(reservationId, reason, account.id());

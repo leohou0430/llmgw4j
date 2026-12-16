@@ -464,6 +464,16 @@ public class DefaultGovernanceChain implements GovernanceChain {
 		if (!properties.isGovernanceEnabled()) {
 			return;
 		}
+		// Capture the current HTTP observation before switching to the accounting worker.
+		io.github.leohou0430.llmgw.core.governance.GenAiSpanSink sink = genAiSink;
+		if (sink != null) {
+			try {
+				sink.accept(spanSnapshot(context, success));
+			}
+			catch (RuntimeException observationFailure) {
+				// 观测失败不影响结算与审计（观测是旁路，不是账本的一部分）。
+			}
+		}
 		sideCar.submit(() -> {
 			int reserved = context.reservedTokens();
 			int prompt = context.promptTokens();
@@ -585,17 +595,6 @@ public class DefaultGovernanceChain implements GovernanceChain {
 			// Chapter-9 §9.6.3: usage provenance as a first-class, bounded tag
 			// (reported | estimated | unknown) — never a zero for missing usage.
 			metrics.count("llmgw.usage", "source", usageSource(context, success), "engine", engineLabel());
-			io.github.leohou0430.llmgw.core.governance.GenAiSpanSink sink = genAiSink;
-			if (sink != null) {
-				try {
-					sink.accept(new io.github.leohou0430.llmgw.core.governance.GenAiSpanSink.GenAiSpan(context.model(),
-							Math.max(0, prompt), Math.max(0, completion), usageSource(context, success),
-							context.stream(), success));
-				}
-				catch (RuntimeException observationFailure) {
-					// 观测失败不影响结算与审计（观测是旁路，不是账本的一部分）。
-				}
-			}
 			metrics.latency("llmgw.latency", context.latencyMs());
 			// v10: the three AI-gateway timings are recorded off the hot path.
 			// Upstream time is a full body for JSON and time-to-first-byte for SSE.
@@ -730,6 +729,13 @@ public class DefaultGovernanceChain implements GovernanceChain {
 	 * authoritative; missing usage never books as zero — it stays estimated (served) or
 	 * unknown (submitted, outcome unverified).
 	 */
+	public static io.github.leohou0430.llmgw.core.governance.GenAiSpanSink.GenAiSpan spanSnapshot(
+			GatewayContext context, boolean success) {
+		return new io.github.leohou0430.llmgw.core.governance.GenAiSpanSink.GenAiSpan(context.model(),
+				Math.max(0, context.promptTokens()), Math.max(0, context.completionTokens()),
+				usageSource(context, success), context.stream(), success);
+	}
+
 	private static String usageSource(GatewayContext context, boolean success) {
 		boolean reported = context.reportedPromptTokensRaw() >= 0 && context.reportedCompletionTokensRaw() >= 0;
 		if (reported) {

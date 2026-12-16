@@ -40,9 +40,9 @@ public interface IdempotencyStore {
 	}
 
 	/**
-	 * begin 判读结果。{@code billingCallId}/{@code requestId} 为已存原标识： FRESH 时为
-	 * {@code null}（空句柄）；在途记录在原调用完成前可能尚无标识， 也为 {@code null}；MISMATCH 时返回已有记录的标识（可为
-	 * {@code null}）， 供调用方在冲突响应中引用原调用。
+	 * begin 判读结果。{@code billingCallId}/{@code requestId} 为已存原标识： 使用 claim 时可在占位时返回关联标识，旧
+	 * begin 调用为 {@code null}（空句柄）；在途记录在原调用完成前可能尚无标识， 也为 {@code null}；MISMATCH
+	 * 时返回已有记录的标识（可为 {@code null}）， 供调用方在冲突响应中引用原调用。
 	 */
 	record BeginResult(Status status, String billingCallId, String requestId, long expiresAtEpochMs,
 			String beginToken) {
@@ -81,6 +81,15 @@ public interface IdempotencyStore {
 	BeginResult begin(String scopeKey, String idempotencyKey, String requestDigest, long ttlMs, long nowEpochMs);
 
 	/**
+	 * Persist a gateway-generated correlation ID with the claim, before reservation or
+	 * dispatch.
+	 */
+	default BeginResult claim(String scope, String key, String digest, long ttl, long now, String callId,
+			String requestId) {
+		return begin(scope, key, digest, ttl, now);
+	}
+
+	/**
 	 * 终态推进：把在途占位推进到确定终态。{@code outcomeKnown=false} 记结果未知
 	 * （EXISTING_UNKNOWN：结果未知不失效、不自动重发，跨重启保留待对账）； {@code outcomeKnown=true} 记已完成并保存原
 	 * billingCallId/requestId 供重放查询。
@@ -111,5 +120,12 @@ public interface IdempotencyStore {
 	 * @return 本次删除的行数
 	 */
 	int purgeExpired(long nowEpochMs);
+
+	record Claim(String scope, String state, String requestId) {
+	}
+
+	default java.util.Optional<Claim> lookup(String id) {
+		return java.util.Optional.empty();
+	}
 
 }

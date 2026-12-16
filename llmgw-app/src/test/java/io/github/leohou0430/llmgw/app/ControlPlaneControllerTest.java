@@ -79,6 +79,70 @@ class ControlPlaneControllerTest {
 	}
 
 	@Test
+	void maintenanceStopsWithItsOwnerAndNeverPurgesAnotherInstance() throws Exception {
+		try (var first = new SqliteContext(directory.resolve("a.db"), 1000);
+				var second = new SqliteContext(directory.resolve("b.db"), 1000)) {
+			new SchemaMigrator(first).migrate(Migrations.all());
+			new SchemaMigrator(second).migrate(Migrations.all());
+			var a = new SqlitePayloadRecordStore(first);
+			var b = new SqlitePayloadRecordStore(second);
+			for (var store : List.of(a, b))
+				store.put("old", "t", "p", "text", "", "", 1, 2, false);
+			var registry = new io.micrometer.core.instrument.simple.SimpleMeterRegistry();
+			try (var worker = new RetentionWorker(a, null, registry)) {
+				worker.run();
+				assertEquals(0, a.count());
+				assertEquals(1, b.count());
+				assertEquals(1.0, registry.get("llmgw.retention.deleted").counter().count());
+			}
+			registry.close();
+		}
+	}
+
+	@Test
+	void exportUsesCompositeCursorAndNeverReturnsExpiredRows() throws Exception {
+		try (var fixture = fixture()) {
+			var store = new SqlitePayloadRecordStore(fixture.database());
+			store.put("expired", "t", "p", "secret", "", "", 50, 1, false);
+			assertEquals(true, store.get("expired").isEmpty());
+			for (int i = 0; i < 1001; i++)
+				store.put("row-" + i, "t", "p", "body", "", "", 10, Long.MAX_VALUE, false);
+			String sid = fixture.sessions().get("platform");
+			var controller = fixture.controller();
+			var first = controller.exportPayloads(sid, null, null, 1000, 1048576);
+			var mapper = tools.jackson.databind.json.JsonMapper.builder().build();
+			var rows = mapper.readTree(first.getBody());
+			assertEquals(1000, rows.size());
+			assertEquals("false", first.getHeaders().getFirst("X-LLMGW-EOF"));
+			var second = controller.exportPayloads(sid, 10L, first.getHeaders().getFirst("X-LLMGW-Next-Id"), 1000,
+					1048576);
+			var rest = mapper.readTree(second.getBody());
+			assertEquals(4, rest.size());
+			var ids = new java.util.HashSet<String>();
+			for (var page : List.of(rows, rest))
+				for (var row : page)
+					ids.add(row.get("id").asText());
+			assertEquals(1004, ids.size());
+			assertEquals(false, ids.contains("expired"));
+			assertEquals(413,
+					assertThrows(ResponseStatusException.class, () -> controller.exportPayloads(sid, null, null, 10, 2))
+						.getStatusCode()
+						.value());
+			assertEquals(1, store.purgeExpired(System.currentTimeMillis()));
+		}
+	}
+
+	@Test
+	void manualSettlementRequiresEvidence() {
+		assertThrows(ResponseStatusException.class,
+				() -> ControlBillingController.evidence(Map.of("reason", "verified")));
+		assertThrows(ResponseStatusException.class,
+				() -> ControlBillingController.evidence(Map.of("reason", " ", "evidenceRef", "ticket")));
+		assertEquals("evidence=ticket reason=checked",
+				ControlBillingController.evidence(Map.of("reason", "checked", "evidenceRef", "ticket")));
+	}
+
+	@Test
 	void payloadReadUsesPersistedOwnerForAuthorization() throws Exception {
 		try (var fixture = fixture()) {
 			String viewer = fixture.sessions().get("viewer");

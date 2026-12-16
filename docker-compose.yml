@@ -13,6 +13,8 @@ services:
       SPRING_PROFILES_ACTIVE: ${LLMGW_ENGINE:-webflux}
       LLMGW_ADMIN_TOKEN: ${LLMGW_ADMIN_TOKEN:-}
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      SPRING_LIFECYCLE_TIMEOUT_PER_SHUTDOWN_PHASE: 70s
+      GATEWAY_RECORDING_DIRECTORY: /app/data/recordings
       LLMGW_CONTROL_DB: /app/data/llmgw-control.db
       LLMGW_ADMIN_USERNAME: ${LLMGW_ADMIN_USERNAME:-}
       LLMGW_ADMIN_PASSWORD: ${LLMGW_ADMIN_PASSWORD:-}
@@ -28,7 +30,7 @@ services:
       interval: 10s
       timeout: 3s
       start_period: 20s
-    stop_grace_period: 35s
+    stop_grace_period: 90s
 
 volumes:
   llmgw-data:

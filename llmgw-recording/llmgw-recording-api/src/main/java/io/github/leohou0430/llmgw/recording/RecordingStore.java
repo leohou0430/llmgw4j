@@ -36,4 +36,8 @@ public interface RecordingStore {
 	/** 保留策略清理：只删过期正文，不触碰账务/审计/未知预留。 */
 	int purgeExpired();
 
+	default long droppedEvents() {
+		return 0;
+	}
+
 }

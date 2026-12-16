@@ -70,7 +70,7 @@ jobs:
       - name: Audit packaged default dependencies and license evidence
         run: |
           mvn -B -pl llmgw-app -am org.cyclonedx:cyclonedx-maven-plugin:makeBom
-          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app.jar \
             --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/default" \
             --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
       - name: Prove production and test Java style violations block the build
@@ -97,11 +97,11 @@ jobs:
           bash bin/smoke-hot-reload.sh vt
       - name: Verify billing lifecycle against the default artifact
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.2.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app.jar
         run: python3 bin/smoke-billing.py
       - name: Verify cross-device billing recovery on both engines
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.2.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app.jar
         run: |
           python3 -m unittest discover -s bin -p 'test_control_recovery.py'
           BACKUP_DIR="/dev/shm/llmgw-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -122,25 +122,27 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/sdk-venv"
           "$RUNNER_TEMP/sdk-venv/bin/pip" install -r bin/requirements-sdk.txt
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
-            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --jar llmgw-app/target/llmgw-app.jar \
             --out "$RUNNER_TEMP/sdk-contracts"
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
-            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --jar llmgw-app/target/llmgw-app.jar \
             --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify optional Redis profile (including JUnit)
         run: mvn -B -Predis clean verify
       - name: Audit packaged Redis dependencies and license evidence
         run: |
           mvn -B -pl llmgw-app -am -Predis org.cyclonedx:cyclonedx-maven-plugin:makeBom
-          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app.jar \
             --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/redis" \
             --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
       - name: Verify combined optional profiles
         run: mvn -B -Predis,jtokkit,otel clean verify
+      - name: Verify OTLP chat trace delivery on both engines
+        run: python3 bin/smoke-otlp.py
       - name: Audit packaged combined dependencies and license evidence
         run: |
           mvn -B -pl llmgw-app -am -Predis,jtokkit,otel org.cyclonedx:cyclonedx-maven-plugin:makeBom
-          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app.jar \
             --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/combined" \
             --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
       - uses: actions/upload-artifact@v4

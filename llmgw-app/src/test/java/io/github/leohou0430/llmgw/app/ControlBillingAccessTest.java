@@ -168,7 +168,8 @@ class ControlBillingAccessTest {
 		assertEquals(HttpStatus.BAD_REQUEST, malformedAmount.getStatusCode());
 		assertTrue(ledger.events.isEmpty());
 
-		var manual = controller.settlePending("r1", Map.of("actualNano", "2500"), sid, token);
+		var manual = controller.settlePending("r1",
+				Map.of("actualNano", "2500", "reason", "reviewed", "evidenceRef", "ticket-1"), sid, token);
 		assertEquals("settled", manual.get("status"));
 		assertEquals(List.of("settlePending:2500"), ledger.events);
 	}
@@ -214,7 +215,8 @@ class ControlBillingAccessTest {
 				() -> controller.settlePending("r1", Map.of(), sid, token));
 		assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
 		assertTrue(ledger.events.isEmpty());
-		var manual = controller.settlePending("r1", Map.of("actualNano", "2500"), sid, token);
+		var manual = controller.settlePending("r1",
+				Map.of("actualNano", "2500", "reason", "reviewed", "evidenceRef", "ticket-1"), sid, token);
 		assertEquals("settled", manual.get("status"));
 		assertEquals(List.of("settlePending:2500"), ledger.events);
 	}
@@ -251,8 +253,8 @@ class ControlBillingAccessTest {
 				return null;
 			});
 
-			assertThrows(IllegalStateException.class,
-					() -> controller.settlePending(reservation.id(), Map.of("actualNano", "2500"), sid, token));
+			assertThrows(IllegalStateException.class, () -> controller.settlePending(reservation.id(),
+					Map.of("actualNano", "2500", "reason", "reviewed", "evidenceRef", "ticket-1"), sid, token));
 			assertEquals(1_000_000, ledger.account("t1").orElseThrow().balanceNano());
 			assertTrue(ledger.terminalEvidence(reservation.id()).isPresent());
 
@@ -262,7 +264,8 @@ class ControlBillingAccessTest {
 				}
 				return null;
 			});
-			var recovered = controller.settlePending(reservation.id(), Map.of("actualNano", "2500"), sid, token);
+			var recovered = controller.settlePending(reservation.id(),
+					Map.of("actualNano", "2500", "reason", "reviewed", "evidenceRef", "ticket-1"), sid, token);
 			assertEquals("settled", recovered.get("status"));
 			assertEquals(2_000L, recovered.get("postedNano"));
 			assertEquals(998_000, ledger.account("t1").orElseThrow().balanceNano());

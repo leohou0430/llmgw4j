@@ -52,6 +52,25 @@ class SqliteBillingLedgerTest {
 	}
 
 	@Test
+	void preallocatedIdSurvivesCrashAndManualSettlement() throws Exception {
+		Path db = directory.resolve("preallocated.db");
+		var before = ledger(db);
+		before.recharge("t", 100000, "voucher", "ops");
+		var reservation = before.reserveLinked("res-claim", "t", "p", "m", 7, 5000);
+		assertEquals("res-claim", reservation.id());
+		var after = ledger(db);
+		assertEquals("pendingVerify", after.disposition("res-claim").orElseThrow().status());
+		after.settlePending("res-claim", 3000, "evidence=ticket-1 reason=verified", "ops");
+		var result = after.disposition("res-claim").orElseThrow();
+		assertEquals("settled", result.status());
+		assertEquals(7, result.priceVersion());
+		assertEquals("ops", result.operatorId());
+		assertEquals(3000L, result.settledNano());
+		assertThrows(IllegalStateException.class, () -> after.settlePending("res-claim", 3000, "duplicate", "ops"));
+		assertEquals(97000, after.account("t").orElseThrow().balanceNano());
+	}
+
+	@Test
 	void accountReadDoesNotCreateAnAccount() throws Exception {
 		var ledger = ledger(directory.resolve("read-only.db"));
 		assertTrue(ledger.account("absent").isEmpty());

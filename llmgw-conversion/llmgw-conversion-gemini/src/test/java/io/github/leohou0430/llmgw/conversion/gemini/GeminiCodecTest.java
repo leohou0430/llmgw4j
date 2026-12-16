@@ -23,6 +23,32 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Gemini 编解码骨架合同：contents↔语义消息、candidates/usageMetadata、拒绝多模态。 */
 class GeminiCodecTest {
 
+	@Test
+	void interleavedImagesKeepTheirPosition() {
+		var parts = codec
+			.decode("""
+					{"contents":[{"parts":[{"text":"A"},{"inlineData":{"mimeType":"image/png","data":"aGVsbG8="}},{"inlineData":{"mimeType":"image/png","data":"aGVsbG8="}},{"text":"B"}]}]}
+					""",
+					ctx())
+			.messages()
+			.getFirst()
+			.parts();
+		assertEquals(new TextPart("A"), parts.getFirst());
+		assertTrue(parts.get(1) instanceof ImagePart);
+		assertTrue(parts.get(2) instanceof ImagePart);
+		assertEquals(new TextPart("B"), parts.getLast());
+	}
+
+	@Test
+	void rejectsAmbiguousToolOrderOrDuplicateIds() {
+		for (String second : List.of("{\"text\":\"B\"}", "{\"functionCall\":{\"name\":\"x\"}}")) {
+			String body = """
+					{"contents":[{"role":"model","parts":[{"functionCall":{"name":"x"}},%s]}]}
+					""".formatted(second);
+			assertThrows(CapabilityException.class, () -> codec.decode(body, ctx()));
+		}
+	}
+
 	private final GeminiEntryCodec codec = new GeminiEntryCodec();
 
 	private static final io.github.leohou0430.llmgw.conversion.ContinuationEnvelope ENVELOPE = new io.github.leohou0430.llmgw.conversion.ContinuationEnvelope(

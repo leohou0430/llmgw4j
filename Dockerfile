@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && groupadd --gid 10001 llmgw \
     && useradd --uid 10001 --gid llmgw --no-create-home --shell /usr/sbin/nologin llmgw \
     && install -d -o llmgw -g llmgw -m 0700 /app/data
-COPY --from=build /src/llmgw-app/target/llmgw-app-0.5.2.jar /app/llmgw.jar
+COPY --from=build /src/llmgw-app/target/llmgw-app.jar /app/llmgw.jar
 ENV SPRING_PROFILES_ACTIVE=webflux \
     JAVA_OPTS="-XX:MaxGCPauseMillis=10"
 EXPOSE 8080

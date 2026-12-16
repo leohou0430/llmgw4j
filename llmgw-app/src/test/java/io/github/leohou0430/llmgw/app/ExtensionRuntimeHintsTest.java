@@ -18,7 +18,9 @@ class ExtensionRuntimeHintsTest {
 		new GatewayRuntimeHints.Registrar().registerHints(hints, getClass().getClassLoader());
 		for (var type : new Class<?>[] { DefaultProtocols.Chat.class, DefaultGovernanceModule.class,
 				JdkHttpModule.class, OpenAiAuthenticator.class, GatewayProperties.Redis.class,
-				ControlRecoveryController.OpenBody.class }) {
+				ControlRecoveryController.OpenBody.class,
+				io.github.leohou0430.llmgw.idempotency.IdempotencyStore.Claim.class,
+				io.github.leohou0430.llmgw.billing.BillingLedger.Disposition.class }) {
 			assertNotNull(hints.reflection().getTypeHint(type), type.getName());
 		}
 		assertNull(hints.reflection()

@@ -1,5 +1,8 @@
 package io.github.leohou0430.llmgw.engine;
 
+import io.github.leohou0430.llmgw.core.governance.GatewayDecision;
+import io.github.leohou0430.llmgw.core.protocol.ParsedRequest;
+import io.github.leohou0430.llmgw.core.protocol.ProtocolKind;
 import io.github.leohou0430.llmgw.idempotency.IdempotencyStore;
 import org.junit.jupiter.api.Test;
 
@@ -13,6 +16,42 @@ class IdempotencyGateTest {
 	private static final String KEY = "request-1";
 
 	private static final String DIGEST = "digest-1";
+
+	private RequestAdmission transcription(FlakyStore store) {
+		var parsed = new ParsedRequest("", ProtocolKind.TRANSCRIPTIONS, "audio", false, "", 1, 0, null);
+		return RequestAdmission.transcription(GatewayDecision.allow(SCOPE, parsed, null), DIGEST, 4096, true, KEY, "id",
+				store, null, null, null, false);
+	}
+
+	@Test
+	void unknownTranscriptionPrecedesConversionRejectionAndKeepsClaim() {
+		var store = new FlakyStore();
+		store.status = IdempotencyStore.Status.EXISTING_UNKNOWN;
+		assertEquals(409, transcription(store).rejection().status());
+		assertEquals(0, store.aborts);
+	}
+
+	@Test
+	void unsupportedConversionReleasesOnlyFreshClaim() {
+		var store = new FlakyStore();
+		store.failNext = false;
+		assertEquals(400, transcription(store).rejection().status());
+		assertEquals(1, store.aborts);
+	}
+
+	@Test
+	void uncertainAbortFailsClosedWithoutResubmission() {
+		var store = new FlakyStore();
+		assertEquals(503, transcription(store).rejection().status());
+		assertEquals(0, store.aborts);
+	}
+
+	@Test
+	void fileDenialPrecedesEvenAClaimWithABrokenStore() {
+		var result = RequestAdmission.enter(false, null, null, null, KEY, "id", new FlakyStore(), null, null, null,
+				false);
+		assertEquals(404, result.rejection().status());
+	}
 
 	@Test
 	void completeCanRetryAfterStoreFailureAndThenClosesOnce() {
@@ -47,6 +86,8 @@ class IdempotencyGateTest {
 
 	private static final class FlakyStore implements IdempotencyStore {
 
+		private Status status = Status.FRESH;
+
 		private boolean failNext = true;
 
 		private int completions;
@@ -64,7 +105,7 @@ class IdempotencyGateTest {
 		@Override
 		public BeginResult begin(String scopeKey, String idempotencyKey, String requestDigest, long ttlMs,
 				long nowEpochMs) {
-			return new BeginResult(Status.FRESH, null, null, nowEpochMs + ttlMs, "token-1");
+			return new BeginResult(status, null, null, nowEpochMs + ttlMs, "token-1");
 		}
 
 		@Override

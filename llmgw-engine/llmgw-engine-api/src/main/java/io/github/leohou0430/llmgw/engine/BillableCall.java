@@ -89,6 +89,11 @@ public final class BillableCall {
 	 */
 	public static BillableCall open(BillingLedger ledger, PriceBook prices, BillingMeter meter, BillingInput input,
 			String tenantId, String projectId, String model, boolean strict) {
+		return open(ledger, prices, meter, input, tenantId, projectId, model, strict, null);
+	}
+
+	public static BillableCall open(BillingLedger ledger, PriceBook prices, BillingMeter meter, BillingInput input,
+			String tenantId, String projectId, String model, boolean strict, IdempotencyGate gate) {
 		if (ledger == null || prices == null || meter == null) {
 			return new BillableCall(null, null, null);
 		}
@@ -101,8 +106,10 @@ public final class BillableCall {
 			return null;
 		}
 		long estimateNano = estimate.nano();
-		BillingLedger.Reservation reservation = ledger.reserve(tenantId, projectId, model, frozen.version(),
-				estimateNano);
+		String callId = gate == null ? null : gate.result().billingCallId();
+		BillingLedger.Reservation reservation = callId != null
+				? ledger.reserveLinked(callId, tenantId, projectId, model, frozen.version(), estimateNano)
+				: ledger.reserve(tenantId, projectId, model, frozen.version(), estimateNano);
 		if (reservation == null) {
 			return null; // 金额拒绝：不得发上游
 		}

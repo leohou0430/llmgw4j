@@ -70,13 +70,22 @@ public final class GeminiEntryCodec implements EntryCodec {
 			String role = content.path("role").asText("user");
 			Role semanticRole = "model".equals(role) || "assistant".equals(role) ? Role.ASSISTANT : Role.USER;
 			StringBuilder text = new StringBuilder();
+			var callIds = new java.util.HashSet<String>();
 			List<io.github.leohou0430.llmgw.conversion.ContentPart> partsOut = new ArrayList<>();
 			for (JsonNode part : content.path("parts")) {
+				if (!part.has("text") && !text.isEmpty()) {
+					partsOut.add(new TextPart(text.toString()));
+					text.setLength(0);
+				}
 				if (part.has("text")) {
+					if (!callIds.isEmpty()) {
+						throw new CapabilityException("unsupported_part", 400, "contents.parts",
+								"Chat cannot preserve text after a tool call");
+					}
 					text.append(part.path("text").asText());
 				}
 				else if (part.has("functionCall")) {
-					// Gemini 工具调用没有独立 id：id 与 name 同值（Gemini 按 name 关联）。
+					// 缺少显式 ID 时仅允许按唯一名称关联。
 					JsonNode call = part.path("functionCall");
 					String name = call.path("name").asText("");
 					if (name.isEmpty()) {
@@ -84,7 +93,12 @@ public final class GeminiEntryCodec implements EntryCodec {
 								"functionCall carries no name");
 					}
 					String args = call.path("args").isObject() ? MAPPER.writeValueAsString(call.path("args")) : "{}";
-					partsOut.add(new ToolCallPart(name, name, args));
+					String id = call.path("id").asText(name);
+					if (id.isBlank() || !callIds.add(id)) {
+						throw new CapabilityException("invalid_request", 400, "contents.parts.functionCall.id",
+								"ambiguous tool call id");
+					}
+					partsOut.add(new ToolCallPart(id, name, args));
 				}
 				else if (part.has("functionResponse")) {
 					JsonNode response = part.path("functionResponse");
@@ -96,7 +110,7 @@ public final class GeminiEntryCodec implements EntryCodec {
 					JsonNode payload = response.path("response");
 					String resultJson = payload.isMissingNode() || payload.isNull() ? ""
 							: MAPPER.writeValueAsString(payload);
-					partsOut.add(new ToolResultPart(toolName, resultJson, false));
+					partsOut.add(new ToolResultPart(response.path("id").asText(toolName), resultJson, false));
 				}
 				else if (part.has("inlineData")) {
 					// 图片引用（内联 base64）：媒体类型白名单 + 合法 base64 校验。
@@ -112,14 +126,24 @@ public final class GeminiEntryCodec implements EntryCodec {
 							"unknown gemini part shape (expected text/inlineData/" + "functionCall/functionResponse)");
 				}
 			}
-			// 每个 content 恰一条语义消息：文本与工具部件可共存（文本在前）。
-			if (text.length() > 0) {
-				partsOut.add(0, new TextPart(text.toString()));
+			if (!text.isEmpty()) {
+				partsOut.add(new TextPart(text.toString()));
 			}
 			if (partsOut.isEmpty()) {
 				partsOut.add(new TextPart(""));
 			}
-			messages.add(new SemanticMessage(semanticRole, List.copyOf(partsOut)));
+			if (partsOut.stream().anyMatch(ToolResultPart.class::isInstance)) {
+				if (!partsOut.stream().allMatch(ToolResultPart.class::isInstance)) {
+					throw new CapabilityException("unsupported_part", 400, "contents.parts",
+							"mixed tool results cannot be represented");
+				}
+				for (var result : partsOut) {
+					messages.add(new SemanticMessage(Role.TOOL, List.of(result)));
+				}
+			}
+			else {
+				messages.add(new SemanticMessage(semanticRole, List.copyOf(partsOut)));
+			}
 		}
 		JsonNode config = root.path("generationConfig");
 		List<String> stop = new ArrayList<>();

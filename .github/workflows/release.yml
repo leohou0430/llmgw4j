@@ -36,6 +36,7 @@ jobs:
         run: |
           VERSION=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout)
           test "$GITHUB_REF_NAME" = "v$VERSION"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           python3 bin/check-openapi.py docs/openapi.yaml .github/workflows/ci.yml .github/workflows/release.yml docker-compose.yml docker-compose.redis.yml llmgw-app/src/main/resources/application.yml
           python3 -m unittest discover -s bench/cross-gateway -p 'test_*.py'
           bash bin/check-module-layout.sh
@@ -68,19 +69,19 @@ jobs:
           bash bin/smoke-hot-reload.sh webflux
           bash bin/smoke-hot-reload.sh vt
           mkdir -p dist
-          cp llmgw-app/target/llmgw-app-0.5.2.jar dist/
+          cp llmgw-app/target/llmgw-app.jar "dist/llmgw-app-$VERSION.jar"
       - name: Audit and package default supply-chain evidence
         run: |
           mvn -B -pl llmgw-app -am org.cyclonedx:cyclonedx-maven-plugin:makeBom
-          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app.jar \
             --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/default" \
             --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
-          tar -czf dist/llmgw-supply-chain-0.5.2-default.tar.gz -C "$RUNNER_TEMP/llmgw-supply-chain/default" .
+          tar -czf dist/llmgw-supply-chain-${VERSION}-default.tar.gz -C "$RUNNER_TEMP/llmgw-supply-chain/default" .
       - name: Prove production and test Java style violations block the build
         run: python3 bin/check-java-style-gate.py
       - name: Verify cross-device billing recovery on both engines
         env:
-          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app-0.5.2.jar
+          LLMGW_TEST_JAR: ${{ github.workspace }}/llmgw-app/target/llmgw-app.jar
         run: |
           python3 -m unittest discover -s bin -p 'test_control_recovery.py'
           BACKUP_DIR="/dev/shm/llmgw-release-backup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -102,21 +103,21 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/sdk-venv"
           "$RUNNER_TEMP/sdk-venv/bin/pip" install -r bin/requirements-sdk.txt
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-sdk-compatibility.py \
-            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --jar llmgw-app/target/llmgw-app.jar \
             --out "$RUNNER_TEMP/sdk-contracts"
           "$RUNNER_TEMP/sdk-venv/bin/python" bin/smoke-conversion-sdk.py \
-            --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+            --jar llmgw-app/target/llmgw-app.jar \
             --out "$RUNNER_TEMP/conversion-sdk-contracts"
       - name: Verify and package Redis variant
         run: |
           mvn -B -Predis clean verify
-          cp llmgw-app/target/llmgw-app-0.5.2.jar dist/llmgw-app-0.5.2-redis.jar
+          cp llmgw-app/target/llmgw-app.jar dist/llmgw-app-${VERSION}-redis.jar
           mvn -B -pl llmgw-app -am -Predis org.cyclonedx:cyclonedx-maven-plugin:makeBom
-          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app-0.5.2.jar \
+          python3 bin/check-supply-chain.py --jar llmgw-app/target/llmgw-app.jar \
             --bom llmgw-app/target/bom.json --out "$RUNNER_TEMP/llmgw-supply-chain/redis" \
             --grype "$RUNNER_TEMP/llmgw-grype/grype" --vex config/supply-chain/tomcat-cluster.vex.json
-          tar -czf dist/llmgw-supply-chain-0.5.2-redis.tar.gz -C "$RUNNER_TEMP/llmgw-supply-chain/redis" .
-          tar -czf dist/llmgw-docs-0.5.2.tar.gz README.md README.en.md CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE NOTICE docs bench/cross-gateway bench/jfr bench/micro
+          tar -czf dist/llmgw-supply-chain-${VERSION}-redis.tar.gz -C "$RUNNER_TEMP/llmgw-supply-chain/redis" .
+          tar -czf dist/llmgw-docs-${VERSION}.tar.gz README.md README.en.md CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE NOTICE docs bench/cross-gateway bench/jfr bench/micro
       - uses: actions/upload-artifact@v4
         with:
           name: release-jvm-and-docs
@@ -187,14 +188,14 @@ jobs:
           merge-multiple: true
       - name: Name platform binary and calculate checksums
         run: |
-          mv dist/llmgw-webflux dist/llmgw-webflux-0.5.2-linux-amd64
-          mv dist/llmgw-vt dist/llmgw-vt-0.5.2-linux-amd64
+          mv dist/llmgw-webflux dist/llmgw-webflux-${GITHUB_REF_NAME#v}-linux-amd64
+          mv dist/llmgw-vt dist/llmgw-vt-${GITHUB_REF_NAME#v}-linux-amd64
           cd dist
           sha256sum -- * > SHA256SUMS
       - name: Publish complete release
         uses: softprops/action-gh-release@v2
         with:
           name: llmgw4j ${{ github.ref_name }}
-          body_path: docs/releases/v0.5.2.md
+          body_path: docs/releases/${{ github.ref_name }}.md
           fail_on_unmatched_files: true
           files: dist/*

@@ -21,7 +21,13 @@ public final class RecordingModule implements ExtensionModule {
 	}
 
 	static LocalRecordingStore newStore(ExtensionContext context, Path directory) {
-		return new LocalRecordingStore(directory, 1024, Clock.systemUTC(), 7L * 24 * 60 * 60 * 1000);
+		var type = io.github.leohou0430.llmgw.core.config.GatewayProperties.class;
+		if (!context.contains(type)) {
+			return new LocalRecordingStore(directory, 1024, Clock.systemUTC(), 604800000L);
+		}
+		var config = context.get(type).getRecording();
+		return new LocalRecordingStore(config.getDirectory().isBlank() ? directory : Path.of(config.getDirectory()),
+				1024, Clock.systemUTC(), config.getRetentionMs(), config.getMinFreeBytes());
 	}
 
 }

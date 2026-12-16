@@ -22,7 +22,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFilePermission;
 import java.time.Clock;
-import java.util.List;
+import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -75,6 +75,10 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 
 	private final long retentionMs;
 
+	private long minFreeBytes;
+
+	private Iterator<Path> candidates;
+
 	private final AtomicBoolean healthy = new AtomicBoolean(true);
 
 	private final AtomicBoolean closed = new AtomicBoolean(false);
@@ -98,6 +102,11 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 	}
 
 	private record IndexedRecording(String callId, String requestId, String tenantId, String projectId, String kind) {
+	}
+
+	LocalRecordingStore(Path directory, int queueCapacity, Clock clock, long retentionMs, long minFreeBytes) {
+		this(directory, queueCapacity, clock, retentionMs);
+		this.minFreeBytes = minFreeBytes;
 	}
 
 	public LocalRecordingStore(Path directory, int queueCapacity, Clock clock, long retentionMs) {
@@ -383,6 +392,9 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 		String callId = "rec-" + UUID.randomUUID();
 		Path file = bodyFile(callId);
 		try {
+			if (minFreeBytes > 0 && Files.getFileStore(directory).getUsableSpace() < minFreeBytes) {
+				throw new IllegalStateException("recording disk reserve reached");
+			}
 			Files.createFile(file);
 			writeMetadata(callId, start);
 			recordings.put(callId,
@@ -417,6 +429,9 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 
 	@Override
 	public Optional<RecordingOwner> owner(String callId) {
+		if (!visible(callId)) {
+			return Optional.empty();
+		}
 		IndexedRecording indexed = recordings.get(callId);
 		return Optional.ofNullable(indexed)
 			.map(i -> new RecordingOwner(i.callId(), i.requestId(), i.tenantId(), i.projectId(), i.kind()));
@@ -426,7 +441,7 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 	public Optional<RecordingEntry> find(String callId) {
 		synchronized (writeLock) {
 			IndexedRecording indexed = recordings.get(callId);
-			if (indexed == null) {
+			if (indexed == null || !visible(callId)) {
 				return Optional.empty();
 			}
 			long eventLines = 0;
@@ -485,7 +500,7 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 			throw new IllegalArgumentException("offset >= 0 and maxBytes between 1 and 1048576 required");
 		}
 		synchronized (writeLock) {
-			if (!recordings.containsKey(callId)) {
+			if (!visible(callId)) {
 				return Optional.empty();
 			}
 			try (var channel = FileChannel.open(bodyFile(callId), StandardOpenOption.READ)) {
@@ -630,46 +645,53 @@ public final class LocalRecordingStore implements RecordingStore, AutoCloseable 
 	}
 
 	@Override
-	public int purgeExpired() {
-		synchronized (writeLock) {
-			long threshold = clock.millis() - retentionMs;
-			int purged = 0;
-			try (DirectoryStream<Path> files = Files.newDirectoryStream(directory, "*.jsonl")) {
-				for (Path file : files) {
-					try {
-						if (terminalFiles.contains(file) && Files.getLastModifiedTime(file).toMillis() < threshold) {
-							String name = file.getFileName().toString();
-							String callId = name.substring(0, name.length() - ".jsonl".length());
-							Files.delete(file);
-							purged++;
-							recordings.remove(callId);
-							terminalFiles.remove(file);
-							if (safeCallId(callId)) {
-								Files.deleteIfExists(metadataFile(callId));
-							}
-						}
-					}
-					catch (IOException ignored) {
-						// 单个文件删除失败不中断清理。
-					}
-				}
-			}
-			catch (IOException scanFailed) {
-				healthy.set(false);
-			}
-			for (String callId : List.copyOf(recordings.keySet())) {
-				if (!Files.exists(bodyFile(callId))) {
-					recordings.remove(callId);
-					terminalFiles.remove(bodyFile(callId));
-					try {
+	public synchronized int purgeExpired() {
+		if (closed.get())
+			return 0;
+		if (candidates == null || !candidates.hasNext())
+			candidates = terminalFiles.iterator();
+		int purged = 0;
+		IOException failure = null;
+		for (int i = 0; i < 256 && candidates.hasNext(); i++) {
+			Path file = candidates.next();
+			String name = file.getFileName().toString();
+			String callId = name.substring(0, name.length() - ".jsonl".length());
+			try {
+				if (!expired(file))
+					continue;
+				synchronized (writeLock) {
+					if (!terminalFiles.contains(file) || !expired(file))
+						continue;
+					if (safeCallId(callId))
 						Files.deleteIfExists(metadataFile(callId));
-					}
-					catch (IOException ignored) {
-						// 下轮清理重试。
-					}
+					Files.deleteIfExists(file);
+					recordings.remove(callId);
+					terminalFiles.remove(file);
+					purged++;
 				}
 			}
-			return purged;
+			catch (IOException e) {
+				failure = e;
+			}
+		}
+		if (failure != null)
+			throw new IllegalStateException("recording purge failed", failure);
+		return purged;
+	}
+
+	private boolean expired(Path file) throws IOException {
+		return Files.getLastModifiedTime(file).toMillis() <= clock.millis() - retentionMs;
+	}
+
+	private boolean visible(String id) {
+		if (!recordings.containsKey(id))
+			return false;
+		Path file = bodyFile(id);
+		try {
+			return !terminalFiles.contains(file) || !expired(file);
+		}
+		catch (IOException failure) {
+			return false;
 		}
 	}
 

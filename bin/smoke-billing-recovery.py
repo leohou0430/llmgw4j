@@ -49,26 +49,30 @@ def main() -> int:
     parser.add_argument("--engine", choices=["webflux", "vt"], default="vt")
     parser.add_argument("--backup-dir", default=os.environ.get("LLMGW_BACKUP_DIR"),
                         help="existing parent directory on a different storage device")
+    parser.add_argument("--restart-only", action="store_true",
+                        help="test in-place restart without testing backup or restore")
     args = parser.parse_args()
     jar = Path(os.environ.get("LLMGW_TEST_JAR")
-               or ROOT / "llmgw-app/target/llmgw-app-0.5.2.jar")
+               or ROOT / "llmgw-app/target/llmgw-app.jar")
     if not jar.exists():
         raise SystemExit(f"jar not found: {jar}; build llmgw-app first or set LLMGW_TEST_JAR")
 
-    if not args.backup_dir:
-        parser.error("--backup-dir or LLMGW_BACKUP_DIR must name an independent backup storage domain")
-    backup_parent = Path(args.backup_dir).resolve()
-    backup_parent.mkdir(parents=True, exist_ok=True)
+    if not args.restart_only:
+        if not args.backup_dir:
+            parser.error("--backup-dir or LLMGW_BACKUP_DIR must name an independent backup storage domain")
+        backup_parent = Path(args.backup_dir).resolve()
+        backup_parent.mkdir(parents=True, exist_ok=True)
 
     started = time.time()
     with ExitStack() as stack:
         folder = stack.enter_context(tempfile.TemporaryDirectory(prefix="llmgw-recovery-"))
         root = Path(folder)
-        if root.stat().st_dev == backup_parent.stat().st_dev:
-            print(f"FAIL backup directory must be on another storage device: {backup_parent}", file=sys.stderr)
-            return 3
-        backup_dir = Path(stack.enter_context(
-            tempfile.TemporaryDirectory(prefix="llmgw-recovery-backup-", dir=backup_parent)))
+        if not args.restart_only:
+            if root.stat().st_dev == backup_parent.stat().st_dev:
+                print(f"FAIL backup directory must be on another storage device: {backup_parent}", file=sys.stderr)
+                return 3
+            backup_dir = Path(stack.enter_context(
+                tempfile.TemporaryDirectory(prefix="llmgw-recovery-backup-", dir=backup_parent)))
         work = root / "live"
         work.mkdir()
         live_db = work / "control.db"
@@ -152,7 +156,7 @@ def main() -> int:
                 f"http://127.0.0.1:{gateway_port}/v1beta/models/{MODEL}:generateContent",
                 data=json.dumps({"contents": [{"role": "user",
                                                "parts": [{"text": "hi"}]}]}).encode(),
-                headers={"Content-Type": "application/json",
+                headers={"Content-Type": "application/json", "Idempotency-Key": "settled-key",
                          "Authorization": "Bearer static-smoke-key"})
             response = opener.open(request, timeout=30)
             check("live call settles", response.status == 200)
@@ -172,6 +176,18 @@ def main() -> int:
         check("live ledger holds the debited balance", live_balance == RECHARGE - 1000,
               f"balance={live_balance}")
         with closing(sqlite3.connect(live_db)) as conn, conn:
+            call_id, request_id = conn.execute(
+                "SELECT billing_call_id,request_id FROM idempotency_record WHERE idem_key='settled-key'"
+            ).fetchone()
+            check("real dispatch preallocates the reservation ID", bool(request_id) and
+                  conn.execute("SELECT status FROM billing_reservation WHERE id=?", (call_id,)).fetchone() == ("settled",))
+            # Reconstruct crash boundaries from the actual request digest and authenticated scope.
+            conn.execute("UPDATE idempotency_record SET state='inflight' WHERE idem_key='settled-key'")
+            for key, link in [("claimed-key", "res-claimed"), ("reserved-key", "res-interrupted"),
+                              ("submitted-key", "res-recoverable")]:
+                conn.execute("INSERT INTO idempotency_record SELECT scope_key,?,digest,'inflight',?,request_id,"
+                             "?,created_at,expires_at FROM idempotency_record WHERE idem_key='settled-key'",
+                             (key, link, "token-" + key))
             conn.execute("INSERT INTO billing_reservation (id, tenant_id, project_id, model,"
                          " price_version, amount_nano, status, created_at)"
                          " VALUES ('res-interrupted','static-smoke','recovery',?,1,2000,'reserved',?)",
@@ -191,65 +207,69 @@ def main() -> int:
                          " 1,1000000,2000000,?,0,0,0,'terminal-write',?)",
                          (MODEL, now, int(time.time() * 1000)))
 
-        # --- Phase 2: online backup with manifest ----------------------------
-        settled_at = time.time()
-        same_disk = subprocess.run(
-            [sys.executable, str(ROOT / "bin/backup-control.py"),
-             "--db", str(live_db), "--target", str(work)],
-            capture_output=True, text=True, timeout=120)
-        check("same-disk backup is refused", same_disk.returncode != 0 and "REFUSED" in same_disk.stderr,
-              same_disk.stderr.strip()[:160])
-        backup = subprocess.run(
-            [sys.executable, str(ROOT / "bin/backup-control.py"),
-             "--db", str(live_db), "--target", str(backup_dir)],
-            capture_output=True, text=True, timeout=120)
-        check("backup-control succeeds on a different storage domain",
-              backup.returncode == 0, backup.stderr.strip()[:200])
-        if backup.returncode != 0:
-            return 1
-        backup_info = json.loads(backup.stdout)
-        backup_db = Path(backup_info["backup"])
-        backup_manifest = json.loads(Path(backup_info["manifest"]).read_text())
-        recovery_point_seconds = backup_manifest["createdAtEpochMs"] / 1000 - settled_at
-        check("backup recovery point is within one hour of settled traffic",
-              recovery_point_seconds <= 3600, f"recoveryPoint={recovery_point_seconds:.1f}s")
+        if not args.restart_only:
+            # --- Phase 2: online backup with manifest ----------------------------
+            settled_at = time.time()
+            same_disk = subprocess.run(
+                [sys.executable, str(ROOT / "bin/backup-control.py"),
+                 "--db", str(live_db), "--target", str(work)],
+                capture_output=True, text=True, timeout=120)
+            check("same-disk backup is refused", same_disk.returncode != 0 and "REFUSED" in same_disk.stderr,
+                  same_disk.stderr.strip()[:160])
+            backup = subprocess.run(
+                [sys.executable, str(ROOT / "bin/backup-control.py"),
+                 "--db", str(live_db), "--target", str(backup_dir)],
+                capture_output=True, text=True, timeout=120)
+            check("backup-control succeeds on a different storage domain",
+                  backup.returncode == 0, backup.stderr.strip()[:200])
+            if backup.returncode != 0:
+                return 1
+            backup_info = json.loads(backup.stdout)
+            backup_db = Path(backup_info["backup"])
+            backup_manifest = json.loads(Path(backup_info["manifest"]).read_text())
+            recovery_point_seconds = backup_manifest["createdAtEpochMs"] / 1000 - settled_at
+            check("backup recovery point is within one hour of settled traffic",
+                  recovery_point_seconds <= 3600, f"recoveryPoint={recovery_point_seconds:.1f}s")
 
-        # --- Phase 3: tamper refusal (digest gate stays closed) --------------
-        tampered = work / "tampered.db"
-        shutil.copy2(backup_db, tampered)
-        shutil.copy2(backup_db.with_suffix(backup_db.suffix + ".manifest.json"),
-                     tampered.with_suffix(tampered.suffix + ".manifest.json"))
-        tampered_manifest = tampered.with_suffix(tampered.suffix + ".manifest.json")
-        manifest = json.loads(tampered_manifest.read_text())
-        manifest["file"] = tampered.name
-        tampered_manifest.write_text(json.dumps(manifest))
-        Files_tamper(tampered)
-        refused = subprocess.run(
-            [sys.executable, str(ROOT / "bin/restore-control.py"),
-             "--backup", str(tampered), "--target", str(restore_target)],
-            capture_output=True, text=True, timeout=120)
-        check("tampered backup is refused (gate stays closed)",
-              refused.returncode != 0 and "digest mismatch" in refused.stderr,
-              refused.stderr.strip()[:160])
+            # --- Phase 3: tamper refusal (digest gate stays closed) --------------
+            tampered = work / "tampered.db"
+            shutil.copy2(backup_db, tampered)
+            shutil.copy2(backup_db.with_suffix(backup_db.suffix + ".manifest.json"),
+                         tampered.with_suffix(tampered.suffix + ".manifest.json"))
+            tampered_manifest = tampered.with_suffix(tampered.suffix + ".manifest.json")
+            manifest = json.loads(tampered_manifest.read_text())
+            manifest["file"] = tampered.name
+            tampered_manifest.write_text(json.dumps(manifest))
+            Files_tamper(tampered)
+            refused = subprocess.run(
+                [sys.executable, str(ROOT / "bin/restore-control.py"),
+                 "--backup", str(tampered), "--target", str(restore_target)],
+                capture_output=True, text=True, timeout=120)
+            check("tampered backup is refused (gate stays closed)",
+                  refused.returncode != 0 and "digest mismatch" in refused.stderr,
+                  refused.stderr.strip()[:160])
 
-        # --- Phase 4: verified restore to the independent target -------------
-        restore = subprocess.run(
-            [sys.executable, str(ROOT / "bin/restore-control.py"),
-             "--backup", str(backup_db), "--target", str(restore_target)],
-            capture_output=True, text=True, timeout=120)
-        check("verified restore succeeds", restore.returncode == 0,
-              restore.stderr.strip()[:200])
-        if restore.returncode != 0:
-            return 1
-        restored_info = json.loads(restore.stdout)
-        restored_balance = sqlite3.connect(restore_target).execute(
-            "SELECT balance_nano FROM billing_account WHERE tenant_id='static-smoke'"
-        ).fetchone()[0]
-        check("restored balance equals the live balance",
-              restored_balance == live_balance, f"restored={restored_balance}")
-        # The archive watermark is only set once backups actually archive; this
-        # rehearsal never crosses that threshold, so there is nothing to
-        # assert here (a decorative always-true check would be dishonest).
+            # --- Phase 4: verified restore to the independent target -------------
+            restore = subprocess.run(
+                [sys.executable, str(ROOT / "bin/restore-control.py"),
+                 "--backup", str(backup_db), "--target", str(restore_target)],
+                capture_output=True, text=True, timeout=120)
+            check("verified restore succeeds", restore.returncode == 0,
+                  restore.stderr.strip()[:200])
+            if restore.returncode != 0:
+                return 1
+            restored_info = json.loads(restore.stdout)
+            restored_balance = sqlite3.connect(restore_target).execute(
+                "SELECT balance_nano FROM billing_account WHERE tenant_id='static-smoke'"
+            ).fetchone()[0]
+            check("restored balance equals the live balance",
+                  restored_balance == live_balance, f"restored={restored_balance}")
+            # The archive watermark is only set once backups actually archive; this
+            # rehearsal never crosses that threshold, so there is nothing to
+            # assert here (a decorative always-true check would be dishonest).
+
+        else:
+            restore_target = live_db
 
         # --- Phase 5: restored process stays closed until audited opening ----
         recovery_mock = http.server.ThreadingHTTPServer(("127.0.0.1", mock_port), Gemini)
@@ -265,11 +285,13 @@ def main() -> int:
             "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
                       "io.modelcontextprotocol/clientCapabilities": {}}}}).encode()
 
-        def data_response():
+        def data_response(key=None):
             request = urllib.request.Request(
                 f"http://127.0.0.1:{gateway_port}/v1beta/models/{MODEL}:generateContent",
                 data=payload, headers={"Content-Type": "application/json",
                                        "Authorization": "Bearer static-smoke-key"})
+            if key:
+                request.add_header("Idempotency-Key", key)
             try:
                 return opener.open(request, timeout=30)
             except urllib.error.HTTPError as failure:
@@ -385,6 +407,22 @@ def main() -> int:
             check("audited platform-admin request opens the gate",
                   status == 200 and json.loads(raw).get("maintenance") is False and
                   evidence.encode() not in raw)
+            for key, link in [("claimed-key", "res-claimed"), ("reserved-key", "res-interrupted"),
+                              ("submitted-key", "res-recoverable"), ("settled-key", call_id)]:
+                with data_response(key) as duplicate:
+                    check("restart blocks duplicate " + key,
+                          duplicate.status == 409 and link.encode() in duplicate.read())
+                status, raw = control_request("/control/billing/calls/" + link)
+                check("lookup after restart " + key, status == 200 and
+                      json.loads(raw)["claim"]["state"] == "unknown")
+            status, _ = control_request("/control/billing/reservations/res-interrupted/release-pending",
+                                        {"reason": "confirmed"}, csrf)
+            check("manual release needs evidence", status == 400)
+            status, _ = control_request("/control/billing/reservations/res-interrupted/release-pending",
+                                        {"reason": "confirmed", "evidenceRef": "ticket-1"}, csrf)
+            check("verified release succeeds", status == 200)
+            with data_response("reserved-key") as duplicate:
+                check("manual closure retains duplicate protection", duplicate.status == 409)
             with data_response() as response:
                 resumed_body = response.read()
                 check("data plane resumes after opening", response.status == 200,

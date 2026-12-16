@@ -9,7 +9,7 @@ def free_port():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar',type=Path,default=Path(os.environ.get('LLMGW_TEST_JAR', 'llmgw-app/target/llmgw-app-0.5.2.jar')))
+    parser.add_argument('--jar',type=Path,default=Path(os.environ.get('LLMGW_TEST_JAR', 'llmgw-app/target/llmgw-app.jar')))
     args=parser.parse_args()
     jar=args.jar.resolve();redis_port=free_port();ports=[free_port(),free_port()];requests=[];processes=[];redis=None
     # Both replicas must share one root key: uploaded file payloads are encrypted

@@ -9,8 +9,8 @@
 租户预付费使用独立的 SQLite 持久金额账本，支持预留、结算与未知挂账；启用后未知模型价格不能当作免费，详见[控制面操作](control-plane-operations.md)。
 未知或跨项目资源返回 `404`；文件和批任务列表查询本项目的持久目录，不枚举共享上游的全部资源。
 
-> **适用版本**：`0.5.2`（包名 `io.github.leohou0430.llmgw`）。历史测量与验证记录仍按各自固定产物解释。
-> **维护日期**：2026-12-07。配置字段以 `GatewayProperties.java`、`application*.yml` 和当前装配为准；历史测量保留原日期与产物归属。
+> **适用版本**：`0.6.0`（包名 `io.github.leohou0430.llmgw`）。历史测量与验证记录仍按各自固定产物解释。
+> **维护日期**：2026-12-16。配置字段以 `GatewayProperties.java`、`application*.yml` 和当前装配为准；历史测量保留原日期与产物归属。
 > **配套**：[使用手册](USER_GUIDE.md) · [项目 README](../README.md) · [压测口径](../bench/README.md)
 
 ---
@@ -260,7 +260,7 @@ API key ID 不得使用 `model:` / `group:` 前缀，以免与模型限流、群
 
 - 指标 `llmgw.usage{source=reported|estimated|unknown}`：用量证据来源（上游 usage 帧 / 估算 / 挂账）；基数受控，无用户输入入 tag。
 - `llmgw.requests` / `llmgw.denied` 维持既有口径；审计事件新增结构化字段：`policyVersion`、`tenantId/projectId`、`callId/attemptId/attempts`、`sessionId/turnId/taskId`、`decision/executionStatus/usageStatus`；拒绝判定新增 `admission.denied` 审计事件（deny 不再只进请求日志）。
-- OTel（`-Potel`）span 增加生成式 AI 语义约定属性（Development 状态，属性集固定见 GenAiSpanSink javadoc）：`gen_ai.request.model`、`gen_ai.usage.input_tokens/output_tokens`、`gen_ai.usage.source`（网关扩展）。VT 请求线程内 finish 完整覆盖；WebFlux 异步 finish 侧车无当前 observation 时降级为指标维度（声明未覆盖范围）。
+- OTel（`-Potel`）span 增加生成式 AI 语义约定属性（Development 状态，属性集固定见 GenAiSpanSink javadoc）：`gen_ai.request.model`、`gen_ai.usage.input_tokens/output_tokens`、`gen_ai.usage.source`（网关扩展）。VT 在请求线程写入。WebFlux 的 JSON 入口通过 Reactor 上下文绑定本次请求，在 HTTP 观测结束前写入，异步计费独立执行。
 
 
 | 配置项 | 类型 | 代码默认 | 说明与约束 |
@@ -313,7 +313,7 @@ API key ID 不得使用 `model:` / `group:` 前缀，以免与模型限流、群
 ### 观测（gateway.observability.request-log-capacity / traceparent）
 
 请求环形日志容量（`GET /admin/requests`）；traceparent/tracestate/baggage 默认
-透传上游，全量 span 导出用 `-Potel` profile + OTLP endpoint。
+透传上游，使用 `-Potel` 构建后以 `management.opentelemetry.tracing.export.otlp.endpoint` 指定 OTLP/HTTP 收件地址（包含 /v1/traces），采样率由 `management.tracing.sampling.probability` 控制。执行 `python3 bin/smoke-otlp.py` 在本地检查两个引擎实际导出的普通和 SSE 聊天请求及上述四个字段。
 
 ### 内容治理（gateway.guardrails.*）
 
@@ -540,7 +540,7 @@ gateway:
 
 ```bash
 export DASHSCOPE_API_KEY='<密钥>'
-java -jar llmgw-app/target/llmgw-app-0.5.2.jar \
+java -jar llmgw-app/target/llmgw-app.jar \
   --spring.profiles.active=webflux,real \
   --gateway.upstream.base-url=http://127.0.0.1:8000/v1 \
   --gateway.routes[0].target-url=http://127.0.0.1:8000/v1 \
@@ -744,3 +744,13 @@ management:
 ## 原生扩展选择补充
 
 `gateway.extension-modules` 是在内建模块后加载的 命名模块名列表，默认空。模块在 seal 前显式替换绑定，未知模块失败。`gateway.tokenizer` 默认 `heuristic`；`jtokkit` 需要 `-Pjtokkit`，配置了但未链接时失败。真实 tokenizer 只作用于支持的文本准入估算；authoritative usage 和媒体单位语义不变。基础类 `GatewayProperties.validate()` 在原生治理入口和 Boot 绑定后均执行，基础不再实现 InitializingBean。
+
+## 单机运行与对账
+
+本地 Maven 应用包固定为 `llmgw-app/target/llmgw-app.jar`。发布包保留版本号。切换 profile 前将上一份包复制到独立目录并记录 SHA-256，使用绝对路径设置 `LLMGW_TEST_JAR`。不要并行写入同一构建目录。
+
+Compose 预留 90 秒停机时间，Spring 每阶段 70 秒。普通 JSON 路由可从总时限 60 秒、连接 5 秒、首响应 15 秒、空闲 20 秒开始试验。长推理和音频应分别测量首响应和最大事件间隔，再调整 gateway.upstream 下的 timeout-ms、connect-timeout-ms、first-byte-timeout-ms、idle-read-timeout-ms。总时限增加时同步调整反向代理和排空窗口。多阶段停机可能超过单阶段时限。
+
+收到重复请求的 409 后，用 call 字段查询 `GET /control/billing/calls/{callId}`（仅平台管理员）。claim 是防重记录，reservation 是实际预留和处置。只有 claim 时不能据此认定已扣费。历史记录缺关联时显示 unlinked，须另查原始凭证。人工结算或释放需提供 reason 和 evidenceRef，例如工单编号，勿填密钥或正文。settle-pending 未传 actualNano 时沿用原始终态证据。账务结案不会清除 unknown 防重记录。
+
+正文表查询和导出在读取时排除到期记录。导出沿用数组，检查 X-LLMGW-EOF，未结束时将 X-LLMGW-Next-Time 和已编码的 X-LLMGW-Next-Id 分别传给 beforeTime、beforeId。返回 413 时提高 maxBytes，最多 4 MiB。超出上限的单行需要受控离线处理。

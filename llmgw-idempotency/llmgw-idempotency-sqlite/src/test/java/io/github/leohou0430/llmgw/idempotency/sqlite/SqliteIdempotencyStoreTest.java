@@ -184,6 +184,17 @@ class SqliteIdempotencyStoreTest {
 	}
 
 	@Test
+	void claimSurvivesRestartBeforeCompletion() throws Exception {
+		var db = directory.resolve("claim.db");
+		var first = store(db).claim("p", "k", "d", 10, 1, "res-original", "req-original");
+		var next = store(db).claim("p", "k", "d", 10, 100, "res-other", "req-other");
+		assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN, next.status());
+		assertEquals(first.billingCallId(), next.billingCallId());
+		assertEquals("res-original", next.billingCallId());
+		assertEquals("req-original", next.requestId());
+	}
+
+	@Test
 	void restartTurnsInterruptedInflightIntoUnknownWithoutAllowingReplay() throws Exception {
 		Path file = directory.resolve("i-interrupted.db");
 		var interrupted = store(file);

@@ -51,9 +51,18 @@ public final class SqliteBillingLedger implements BillingLedger, TerminalRecover
 
 	@Override
 	public Reservation reserve(String tenantId, String projectId, String model, long priceVersion, long estimateNano) {
+		return reserveLinked("res-" + UUID.randomUUID(), tenantId, projectId, model, priceVersion, estimateNano);
+	}
+
+	@Override
+	public Reservation reserveLinked(String id, String tenantId, String projectId, String model, long priceVersion,
+			long estimateNano) {
+		if (id == null || id.isBlank()) {
+			throw new IllegalArgumentException("missing reservation id");
+		}
 		// Round the estimate UP to a whole micro (ADR: 预留向上取整).
 		long amount = roundUpToMicro(estimateNano);
-		String id = "res-" + UUID.randomUUID();
+
 		long now = System.currentTimeMillis();
 		Long version = inTx(conn -> {
 			ensureAccount(conn, tenantId, now);
@@ -480,6 +489,25 @@ public final class SqliteBillingLedger implements BillingLedger, TerminalRecover
 		catch (SQLException e) {
 			throw new IllegalStateException("billing read failed", e);
 		}
+	}
+
+	@Override
+	public Optional<Disposition> disposition(String id) {
+		return inRead(conn -> {
+			String columns = "SELECT id,tenant_id,project_id,price_version,status,settled_nano,operator_id,reason FROM ";
+			try (var query = conn.prepareStatement(columns + "billing_reservation WHERE id=? UNION ALL " + columns
+					+ "billing_reservation_archive WHERE id=? LIMIT 1")) {
+				query.setString(1, id);
+				query.setString(2, id);
+				try (var rows = query.executeQuery()) {
+					if (!rows.next())
+						return Optional.empty();
+					return Optional.of(new Disposition(rows.getString(1), rows.getString(2), rows.getString(3),
+							rows.getLong(4), rows.getString(5), rows.getObject(6) == null ? null : rows.getLong(6),
+							rows.getString(7), rows.getString(8)));
+				}
+			}
+		});
 	}
 
 	private record ReservationRow(String id, String tenantId, String projectId, String model, long settledNano,

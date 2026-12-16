@@ -68,17 +68,26 @@ public final class ChatUpstreamCodec implements UpstreamCodec {
 			});
 			// Chat 工具合同：ASSISTANT 的 tool_calls 与 TOOL 角色的结果消息。
 			List<ToolCallPart> calls = new ArrayList<>();
-			List<ImagePart> imageParts = new ArrayList<>();
+			ArrayNode content = node.putArray("content");
 			StringBuilder textBuffer = new StringBuilder();
 			for (ContentPart part : message.parts()) {
 				if (part instanceof TextPart text) {
-					textBuffer.append(text.text());
+					if (message.role() == Role.TOOL) {
+						textBuffer.append(text.text());
+					}
+					else {
+						content.addObject().put("type", "text").put("text", text.text());
+					}
 				}
 				else if (part instanceof ToolCallPart call) {
 					calls.add(call);
 				}
 				else if (part instanceof ToolResultPart result) {
 					// TOOL 角色消息：结果内容即该消息的 content（Chat 合同）。
+					if (message.role() != Role.TOOL || message.parts().size() != 1) {
+						throw new UpstreamException("tool results must be separate tool messages");
+					}
+					node.put("tool_call_id", result.toolCallId());
 					textBuffer.append(result.content() == null ? "" : result.content());
 				}
 				else if (part instanceof ImagePart image) {
@@ -87,7 +96,13 @@ public final class ChatUpstreamCodec implements UpstreamCodec {
 						throw new UpstreamException("images are only allowed in user messages");
 					}
 					validateImage(image, "messages[" + textBuffer.hashCode() + "].image_url");
-					imageParts.add(image);
+					ObjectNode item = content.addObject();
+					item.put("type", "image_url");
+					ObjectNode url = item.putObject("image_url");
+					url.put("url", "data:" + image.mediaType() + ";base64," + image.base64Data());
+					if (image.detail() != null) {
+						url.put("detail", image.detail());
+					}
 				}
 				else if (part instanceof ThinkingPart) {
 					throw new UpstreamException("openai-chat does not accept client-fabricated thinking");
@@ -105,21 +120,8 @@ public final class ChatUpstreamCodec implements UpstreamCodec {
 				}
 				continue;
 			}
-			ArrayNode content = node.putArray("content");
-			if (textBuffer.length() > 0 || (calls.isEmpty() && imageParts.isEmpty())) {
-				ObjectNode item = content.addObject();
-				item.put("type", "text");
-				item.put("text", textBuffer.toString());
-			}
-			for (ImagePart image : imageParts) {
-				ObjectNode item = content.addObject();
-				item.put("type", "image_url");
-				String dataUrl = "data:" + image.mediaType() + ";base64," + image.base64Data();
-				ObjectNode url = item.putObject("image_url");
-				url.put("url", dataUrl);
-				if (image.detail() != null) {
-					url.put("detail", image.detail());
-				}
+			if (content.isEmpty() && calls.isEmpty()) {
+				content.addObject().put("type", "text").put("text", textBuffer.toString());
 			}
 			if (!calls.isEmpty()) {
 				ArrayNode toolCalls = node.putArray("tool_calls");

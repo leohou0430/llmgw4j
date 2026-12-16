@@ -575,21 +575,21 @@ class MockUpstreamDeepSeekTest {
 			.timeout(Duration.ofSeconds(20))
 			.POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8))
 			.build();
-		HttpResponse<InputStream> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofInputStream());
-		assertEquals(200, response.statusCode());
-		StringBuilder received = new StringBuilder();
+		// Record each delivered buffer before the broken HTTP chunk stream signals
+		// onError.
+		// An InputStream subscriber can surface the error ahead of its queued buffers.
+		var received = new java.io.ByteArrayOutputStream();
 		boolean broken = false;
-		try (InputStream in = response.body()) {
-			byte[] buffer = new byte[4096];
-			int read;
-			while ((read = in.read(buffer)) >= 0) {
-				received.append(new String(buffer, 0, read, StandardCharsets.UTF_8));
-			}
+		try {
+			client.send(httpRequest, info -> {
+				assertEquals(200, info.statusCode());
+				return HttpResponse.BodySubscribers.ofByteArrayConsumer(bytes -> bytes.ifPresent(received::writeBytes));
+			});
 		}
-		catch (IOException e) {
+		catch (IOException failure) {
 			broken = true;
 		}
-		return new Received(received.toString(), broken);
+		return new Received(received.toString(StandardCharsets.UTF_8), broken);
 	}
 
 	@Test

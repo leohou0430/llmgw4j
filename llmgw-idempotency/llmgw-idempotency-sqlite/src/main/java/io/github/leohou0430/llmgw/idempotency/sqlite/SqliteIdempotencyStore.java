@@ -32,6 +32,9 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 		this.database = database;
 		// 单进程存储初始化时，崩溃遗留的在途调用只能保守进入待对账，不能继续等待或重放。
 		inTx(conn -> {
+			try (var index = conn.createStatement()) {
+				index.execute("CREATE INDEX IF NOT EXISTS idx_idempotency_call ON idempotency_record(billing_call_id)");
+			}
 			try (var update = conn.prepareStatement("UPDATE idempotency_record SET state='" + STATE_UNKNOWN
 					+ "' WHERE state='" + STATE_INFLIGHT + "'")) {
 				update.executeUpdate();
@@ -43,6 +46,12 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 	@Override
 	public BeginResult begin(String scopeKey, String idempotencyKey, String requestDigest, long ttlMs,
 			long nowEpochMs) {
+		return claim(scopeKey, idempotencyKey, requestDigest, ttlMs, nowEpochMs, null, null);
+	}
+
+	@Override
+	public BeginResult claim(String scopeKey, String idempotencyKey, String requestDigest, long ttlMs, long nowEpochMs,
+			String callId, String requestId) {
 		requireText(scopeKey, "scopeKey");
 		requireText(idempotencyKey, "idempotencyKey");
 		requireText(requestDigest, "requestDigest");
@@ -61,8 +70,9 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 			var row = readRow(conn, scopeKey, idempotencyKey);
 			if (row == null) {
 				String token = "idt-" + UUID.randomUUID();
-				insertInflight(conn, scopeKey, idempotencyKey, requestDigest, token, nowEpochMs, expiresAt);
-				return new BeginResult(Status.FRESH, null, null, expiresAt, token);
+				insertInflight(conn, scopeKey, idempotencyKey, requestDigest, token, nowEpochMs, expiresAt, callId,
+						requestId);
+				return new BeginResult(Status.FRESH, callId, requestId, expiresAt, token);
 			}
 			// 摘要守卫：同键异摘要一律 MISMATCH（调用方 409 拒绝）。
 			if (!row.digest().equals(requestDigest)) {
@@ -94,9 +104,10 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 			// 令牌+摘要双守卫：TTL 后被新调用替换的占位持有新令牌，旧回调
 			// （旧令牌）不匹配即忽略，不能结算新调用。
 			String terminal = outcomeKnown ? STATE_COMPLETED : STATE_UNKNOWN;
-			try (var update = conn.prepareStatement("UPDATE idempotency_record SET state=?, billing_call_id=?,"
-					+ " request_id=? WHERE scope_key=? AND idem_key=? AND state='" + STATE_INFLIGHT
-					+ "' AND digest=? AND token=?")) {
+			try (var update = conn
+				.prepareStatement("UPDATE idempotency_record SET state=?, billing_call_id=COALESCE(billing_call_id,?),"
+						+ " request_id=? WHERE scope_key=? AND idem_key=? AND state='" + STATE_INFLIGHT
+						+ "' AND digest=? AND token=?")) {
 				update.setString(1, terminal);
 				update.setString(2, billingCallId);
 				update.setString(3, requestId);
@@ -157,6 +168,27 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 		}
 	}
 
+	@Override
+	public java.util.Optional<Claim> lookup(String id) {
+		try {
+			return database.read(conn -> {
+				try (var query = conn.prepareStatement(
+						"SELECT scope_key,state,request_id FROM idempotency_record WHERE billing_call_id=?")) {
+					query.setString(1, id);
+					try (var rows = query.executeQuery()) {
+						if (!rows.next())
+							return java.util.Optional.empty();
+						return java.util.Optional
+							.of(new Claim(rows.getString(1), rows.getString(2), rows.getString(3)));
+					}
+				}
+			});
+		}
+		catch (SQLException e) {
+			throw new IllegalStateException("claim lookup failed", e);
+		}
+	}
+
 	private record Row(String digest, String state, String billingCallId, String requestId, long expiresAt) {
 	}
 
@@ -179,18 +211,18 @@ public final class SqliteIdempotencyStore implements IdempotencyStore {
 	}
 
 	private void insertInflight(java.sql.Connection conn, String scopeKey, String idemKey, String digest, String token,
-			long createdAt, long expiresAt) throws SQLException {
-		// 九列六占位：state 与两个 NULL 字面内联；占位符 1..3 为键与摘要，
-		// 4 为推进令牌，5/6 为 created_at/expires_at。
+			long createdAt, long expiresAt, String callId, String requestId) throws SQLException {
 		try (var insert = conn.prepareStatement("INSERT INTO idempotency_record (scope_key, idem_key, digest, state,"
 				+ " billing_call_id, request_id, token, created_at, expires_at)"
-				+ " VALUES (?,?,?,'inflight',NULL,NULL,?,?,?)")) {
+				+ " VALUES (?,?,?,'inflight',?,?,?,?,?)")) {
 			insert.setString(1, scopeKey);
 			insert.setString(2, idemKey);
 			insert.setString(3, digest);
-			insert.setString(4, token);
-			insert.setLong(5, createdAt);
-			insert.setLong(6, expiresAt);
+			insert.setString(4, callId);
+			insert.setString(5, requestId);
+			insert.setString(6, token);
+			insert.setLong(7, createdAt);
+			insert.setLong(8, expiresAt);
 			insert.executeUpdate();
 		}
 	}

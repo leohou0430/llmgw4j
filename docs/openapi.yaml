@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: llmgw4j API
-  version: 0.5.2
+  version: 0.6.0
   description: |
     Java LLM API gateway (llmgw4j). Supported data-plane protocols use pass-through
     parity: each endpoint only routes to upstreams speaking the SAME protocol
@@ -2278,6 +2278,86 @@ paths:
       responses:
         '200': {description: 预留列表}
         '403': {description: 角色、scope或CSRF拒绝}
+  /control/payloads/export:
+    get:
+      summary: 平台管理员按创建时间和 ID 倒序导出未过期正文
+      tags: [control]
+      security: [{controlSession: []}]
+      parameters:
+      - {name: beforeTime, in: query, schema: {type: integer, format: int64}, description: 与 beforeId 同时提供}
+      - {name: beforeId, in: query, schema: {type: string}}
+      - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 1000, default: 1000}}
+      - {name: maxBytes, in: query, schema: {type: integer, minimum: 2, maximum: 4194304, default: 1048576}}
+      responses:
+        '200':
+          description: 本页正文数组
+          headers:
+            X-LLMGW-EOF: {schema: {type: boolean}}
+            X-LLMGW-Next-Time: {schema: {type: integer, format: int64}}
+            X-LLMGW-Next-Id: {description: 已按表单查询参数编码, schema: {type: string}}
+          content:
+            application/json:
+              schema: {type: array, items: {type: object}}
+        '400': {description: 游标或页限制无效}
+        '403': {description: 仅平台管理员}
+        '413': {description: 首条记录超出页字节限制}
+  /control/billing/calls/{callId}:
+    get:
+      summary: 平台管理员查询幂等占位和账务处置
+      tags: [control]
+      security: [{controlSession: []}]
+      parameters:
+      - {name: callId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: 返回 callId 和可查询的 claim、reservation}
+        '403': {description: 仅平台管理员}
+        '404': {description: 未找到调用}
+  /control/billing/reservations/{reservationId}/settle-pending:
+    post:
+      summary: 按原证据重试或凭人工证据结算
+      tags: [control]
+      security: [{controlSession: []}]
+      parameters:
+      - {name: reservationId, in: path, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: 人工处置时 reason 与 evidenceRef 均必填
+              properties:
+                reason: {type: string, maxLength: 512}
+                evidenceRef: {type: string, maxLength: 256}
+                actualNano: {type: integer, format: int64, minimum: 0, description: 提供金额即人工结算}
+      responses:
+        '200': {description: 处置结果}
+        '400': {description: 参数或凭证不完整}
+        '403': {description: 无权限或 CSRF 无效}
+  /control/billing/reservations/{reservationId}/release-pending:
+    post:
+      summary: 凭人工证据释放预留
+      tags: [control]
+      security: [{controlSession: []}]
+      parameters:
+      - {name: reservationId, in: path, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: 人工处置时 reason 与 evidenceRef 均必填
+              properties:
+                reason: {type: string, maxLength: 512}
+                evidenceRef: {type: string, maxLength: 256}
+              required: [reason, evidenceRef]
+      responses:
+        '200': {description: 处置结果}
+        '400': {description: 参数或凭证不完整}
+        '403': {description: 无权限或 CSRF 无效}
   /control/prices/{model}:
     get:
       summary: 该模型全部冻结售价版本（改价不追溯在途）

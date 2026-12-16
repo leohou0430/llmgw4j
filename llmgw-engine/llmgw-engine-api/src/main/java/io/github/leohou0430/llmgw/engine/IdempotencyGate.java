@@ -57,8 +57,8 @@ public final class IdempotencyGate {
 		if (store == null || idempotencyKey == null || idempotencyKey.isBlank()) {
 			return null;
 		}
-		IdempotencyStore.BeginResult result = store.begin(scopeKey, idempotencyKey, digest, DEFAULT_TTL_MS,
-				System.currentTimeMillis());
+		IdempotencyStore.BeginResult result = store.claim(scopeKey, idempotencyKey, digest, DEFAULT_TTL_MS,
+				System.currentTimeMillis(), "res-" + java.util.UUID.randomUUID(), requestId);
 		return new IdempotencyGate(store, scopeKey, idempotencyKey, digest, requestId, result);
 	}
 
@@ -70,6 +70,12 @@ public final class IdempotencyGate {
 	/** 判读结果（供 409 响应携带原调用标识与状态）。 */
 	public IdempotencyStore.BeginResult result() {
 		return result;
+	}
+
+	public String conflict() {
+		return "idempotent_request_exists: state=" + result.status().name() + " call="
+				+ (result.billingCallId() == null ? "unlinked" : result.billingCallId()) + " request="
+				+ (result.requestId() == null ? "unavailable" : result.requestId());
 	}
 
 	/** 请求摘要的规范输入：kind|model|upstreamPath|body。 */

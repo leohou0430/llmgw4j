@@ -668,6 +668,32 @@ class AudioLifecycleTest {
 	}
 
 	@Test
+	void permanentCompletionSettlementFailureKeepsReservationAndReturns502() throws Exception {
+		try (var fixture = new Fixture().enableBilling()) {
+			fixture.prices.current = tokenPrice();
+			fixture.ledger.failSettlement = true;
+			fixture.provider.nonStreamBody = "{\"choices\":[{\"message\":{\"content\":\"hi\"}}],"
+					+ "\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":2}}";
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+
+			Response response = fixture.chat(CHAT_BODY,
+					Map.of("Idempotency-Key", "completion-permanent-settlement-failure"), new Response());
+
+			assertEquals(502, response.status[0]);
+			assertEquals(1, fixture.provider.requests.size());
+			String billingCallId = fixture.ledger.reservations.getFirst().id();
+			assertEquals("reserved", fixture.ledger.states.get(billingCallId));
+			assertTrue(fixture.ledger.events.stream().noneMatch(event -> event.startsWith("pending:")));
+			assertTrue(fixture.ledger.events.stream().noneMatch(event -> event.startsWith("release:")));
+			assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN,
+					fixture.idem.status(PROJECT, "completion-permanent-settlement-failure"));
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
+			assertEquals(List.of(false), fixture.chain.finished);
+		}
+	}
+
+	@Test
 	void streamDoneWriteRecordsCompleteAndSettlesKnownUsage() throws Exception {
 		try (var fixture = new Fixture().enableBilling()) {
 			fixture.prices.current = tokenPrice();
@@ -756,6 +782,81 @@ class AudioLifecycleTest {
 			assertEquals(502, response.status[0]);
 			assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN,
 					fixture.idem.status(PROJECT, "stream-timeout-without-billing"));
+		}
+	}
+
+	@Test
+	void streamClientDisconnectBeforeUsagePendsAndKeepsClaimUnknown() throws Exception {
+		try (var fixture = new Fixture().enableBilling()) {
+			fixture.prices.current = tokenPrice();
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+			fixture.provider.streamLines = List.of("data: {\"choices\":[{\"delta\":{\"content\":\"hi\"}}]}\n\n");
+			var response = new Response();
+			response.failWriteContaining = "choices";
+
+			fixture.chat(CHAT_STREAM_BODY, Map.of("Idempotency-Key", "stream-disconnect-unknown"), response);
+
+			assertEquals(200, response.status[0]);
+			assertEquals(1, fixture.provider.requests.size());
+			String billingCallId = fixture.ledger.reservations.getFirst().id();
+			assertPending(fixture.ledger, billingCallId);
+			assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN,
+					fixture.idem.status(PROJECT, "stream-disconnect-unknown"));
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
+			assertEquals(List.of(false), fixture.chain.finished);
+		}
+	}
+
+	@Test
+	void streamClientDisconnectAfterUsageSettlesKnownUsageAndKeepsRecordingIncomplete() throws Exception {
+		try (var fixture = new Fixture().enableBilling()) {
+			fixture.prices.current = tokenPrice();
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+			fixture.provider.streamLines = List.of("data: {\"choices\":[{\"delta\":{\"content\":\"hi\"}}],"
+					+ "\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":2}}\n\n", "data: [DONE]\n\n");
+			var response = new Response();
+			response.failWriteContaining = "choices";
+
+			fixture.chat(CHAT_STREAM_BODY, Map.of("Idempotency-Key", "stream-disconnect-known"), response);
+
+			assertEquals(200, response.status[0]);
+			assertEquals(1, fixture.provider.requests.size());
+			String billingCallId = fixture.ledger.reservations.getFirst().id();
+			assertEquals("settled", fixture.ledger.states.get(billingCallId));
+			assertEquals(List.of("settleNano:1000"),
+					fixture.ledger.events.stream().filter(event -> event.startsWith("settleNano:")).toList());
+			assertEquals(IdempotencyStore.Status.EXISTING_COMPLETED,
+					fixture.idem.status(PROJECT, "stream-disconnect-known"));
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), recording.outcomes);
+			assertEquals(List.of(false), fixture.chain.finished);
+		}
+	}
+
+	@Test
+	void permanentStreamSettlementFailureKeepsReservationAndCompletesRecording() throws Exception {
+		try (var fixture = new Fixture().enableBilling()) {
+			fixture.prices.current = tokenPrice();
+			fixture.ledger.failSettlement = true;
+			var recording = new RecordingStoreStub();
+			fixture.controller.recordingStore(recording);
+			fixture.provider.streamLines = List.of("data: {\"choices\":[{\"delta\":{\"content\":\"hi\"}}],"
+					+ "\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":2}}\n\n", "data: [DONE]\n\n");
+
+			Response response = fixture.chat(CHAT_STREAM_BODY,
+					Map.of("Idempotency-Key", "stream-permanent-settlement-failure"), new Response());
+
+			assertEquals(200, response.status[0]);
+			assertTrue(response.text().contains("data: [DONE]"));
+			String billingCallId = fixture.ledger.reservations.getFirst().id();
+			assertEquals("reserved", fixture.ledger.states.get(billingCallId));
+			assertTrue(fixture.ledger.events.stream().noneMatch(event -> event.startsWith("pending:")));
+			assertTrue(fixture.ledger.events.stream().noneMatch(event -> event.startsWith("release:")));
+			assertEquals(IdempotencyStore.Status.EXISTING_UNKNOWN,
+					fixture.idem.status(PROJECT, "stream-permanent-settlement-failure"));
+			assertEquals(List.of(RecordingOutcome.COMPLETE), recording.outcomes);
+			assertEquals(List.of(true), fixture.chain.finished);
 		}
 	}
 
@@ -1236,6 +1337,8 @@ class AudioLifecycleTest {
 
 		boolean failSettleOnce;
 
+		boolean failSettlement;
+
 		public BillingLedger.Reservation reserve(String tenantId, String projectId, String model, long priceVersion,
 				long estimateNano) {
 			reserveCalls.add(new ReserveCall(tenantId, projectId, model, priceVersion, estimateNano));
@@ -1252,6 +1355,9 @@ class AudioLifecycleTest {
 
 		public BillingLedger.SettleResult settle(String reservationId, long actualInputTokens, long actualOutputTokens,
 				Price frozen) {
+			if (failSettlement) {
+				throw new IllegalStateException("ledger write failed");
+			}
 			events.add("settle:" + actualInputTokens + ":" + actualOutputTokens);
 			states.put(reservationId, "settled");
 			return new BillingLedger.SettleResult(reservationId, 0, 0);
@@ -1260,6 +1366,9 @@ class AudioLifecycleTest {
 		public BillingLedger.SettleResult settleNano(String reservationId, long actualNano) {
 			if (failSettleOnce) {
 				failSettleOnce = false;
+				throw new IllegalStateException("ledger write failed");
+			}
+			if (failSettlement) {
 				throw new IllegalStateException("ledger write failed");
 			}
 			events.add("settleNano:" + actualNano);

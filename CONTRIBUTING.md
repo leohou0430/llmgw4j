@@ -26,7 +26,7 @@ mvn -B -Predis clean verify                # Redis profile 同样执行 JUnit
 mvn -B -Predis,jtokkit,otel clean verify   # 组合 profile（CI 同样执行）
 ```
 
-默认产物：`llmgw-app/target/llmgw-app-0.5.2.jar`。
+默认产物：`llmgw-app/target/llmgw-app.jar`。
 `-Predis` 只在显式启用时才把 `llmgw-governance/llmgw-governance-redis` 链入 fat jar；
 默认 jar 不含任何 Redis 依赖，这是刻意保持的边界。
 
@@ -90,8 +90,8 @@ HTTP 回归可用 `LLMGW_TEST_JAR=/absolute/path/verified.jar` 固定被测产�
 ## 3. 两个数据面
 
 ```bash
-java -jar llmgw-app/target/llmgw-app-0.5.2.jar --spring.profiles.active=webflux
-java -jar llmgw-app/target/llmgw-app-0.5.2.jar --spring.profiles.active=vt
+java -jar llmgw-app/target/llmgw-app.jar --spring.profiles.active=webflux
+java -jar llmgw-app/target/llmgw-app.jar --spring.profiles.active=vt
 ```
 
 同一套 `llmgw-governance/llmgw-governance-default` 治理层驱动两条数据面。
@@ -180,7 +180,7 @@ java -jar llmgw-app/target/llmgw-app-0.5.2.jar --spring.profiles.active=vt
 python3 bin/install-grype.py --dir /tmp/llmgw-grype-tools
 mvn -B -pl llmgw-app -am org.cyclonedx:cyclonedx-maven-plugin:makeBom
 python3 bin/check-supply-chain.py \
-  --jar llmgw-app/target/llmgw-app-0.5.2.jar --bom llmgw-app/target/bom.json \
+  --jar llmgw-app/target/llmgw-app.jar --bom llmgw-app/target/bom.json \
   --out /tmp/llmgw-supply-chain-default --grype /tmp/llmgw-grype-tools/grype \
   --vex config/supply-chain/tomcat-cluster.vex.json
 ```

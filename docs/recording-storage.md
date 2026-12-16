@@ -15,3 +15,7 @@
 - 原生`RecordingStore.readPage`返回`RecordingPage(content,nextOffset,endOfFile)`。旧`read()`只兼容不超过1MiB的完整记录，超限显式失败，不能将第一页当作完整结果。
 
 每页读取都先解析会话和实际owner授权，再写`BODY_READ`或`BODY_EXPORT`审计；BODY_EXPORT仍仅平台管理员，观察者仍不可读正文。未实现有界分页的自定义`RecordingStore`默认拒绝，不退回无界`read()`。
+
+## 单机保留与磁盘保护
+
+录制默认关闭。可配置 gateway.recording.directory、retention-ms（默认 604800000）与 min-free-bytes（默认 67108864）。Compose 目录为 /app/data/recordings。剩余空间不足时拒绝新录制，硬容量限制需由宿主卷配额提供。终态录制到期后不可读，在途文件不删除。运行时启动 5 秒后开始维护，每轮结束 30 秒后再执行，逐轮检查最多 256 个终态候选，SQLite 正文每轮最多删除 256 行。监测 llmgw.retention.deleted、llmgw.retention.failures、llmgw.payload.oldest.expired.ms 和 llmgw.recording.dropped。到期与磁盘物理回收之间可能有延迟。

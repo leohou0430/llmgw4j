@@ -937,6 +937,32 @@ class AudioLifecycleTest {
 	}
 
 	@Test
+	void permanentCompletionSettlementFailureKeepsReservationAndKeepsRecordingIncomplete() throws Exception {
+		try (var fixture = new Fixture(null)) {
+			fixture.controller.recordingStore(fixture.recordings);
+			fixture.ledger.failSettlement = true;
+			fixture.provider.responseBytes = "{\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":2}}"
+				.getBytes(StandardCharsets.UTF_8);
+			byte[] body = ("{\"model\":\"" + MODEL + "\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}")
+				.getBytes(StandardCharsets.UTF_8);
+
+			var response = fixture.post("/v1/chat/completions", body, MediaType.APPLICATION_JSON, Map.of(),
+					"completion-settlement-failure");
+
+			assertEquals(HttpStatus.BAD_GATEWAY, response.getStatusCode());
+			await(fixture.recordings.closed, "completion settlement failure recording close");
+			String billingCallId = fixture.ledger.reservations.getFirst().id();
+			assertEquals(RecordingLedger.State.RESERVED, fixture.ledger.states.get(billingCallId));
+			assertTrue(fixture.ledger.pendingReasons.isEmpty());
+			assertTrue(fixture.ledger.released.isEmpty());
+			assertEquals(InMemoryIdempotencyStore.State.UNKNOWN,
+					fixture.idempotency.snapshot("completion-settlement-failure").state);
+			assertEquals(List.of(RecordingOutcome.INCOMPLETE), fixture.recordings.outcomes);
+			assertEquals(List.of(false), fixture.chain.finished);
+		}
+	}
+
+	@Test
 	void streamSettlementArithmeticFailureKeepsReservationAndCompletesIdempotencyAndRecording() throws Exception {
 		try (var fixture = new Fixture(null)) {
 			fixture.controller.recordingStore(fixture.recordings);

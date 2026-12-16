@@ -1074,6 +1074,40 @@ public class GatewayProperties {
 	/** Task-5 bounded body recording switch. */
 	public static class Recording {
 
+		private String directory = "";
+
+		private long retentionMs = 604800000L;
+
+		private long minFreeBytes = 67108864L;
+
+		public String getDirectory() {
+			return directory;
+		}
+
+		public void setDirectory(String value) {
+			directory = value;
+		}
+
+		public long getRetentionMs() {
+			return retentionMs;
+		}
+
+		public void setRetentionMs(long value) {
+			if (value <= 0)
+				throw new IllegalArgumentException("positive recording retention required");
+			retentionMs = value;
+		}
+
+		public long getMinFreeBytes() {
+			return minFreeBytes;
+		}
+
+		public void setMinFreeBytes(long value) {
+			if (value < 0)
+				throw new IllegalArgumentException("negative recording disk reserve");
+			minFreeBytes = value;
+		}
+
 		private boolean enabled = false;
 
 		public boolean isEnabled() {

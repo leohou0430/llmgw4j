@@ -39,7 +39,7 @@ public class GatewayRuntimeConfiguration {
 
 	@Bean(destroyMethod = "close")
 	public ExtensionContext gatewayRuntime(GatewayProperties properties, ObjectProvider<MeterRegistry> registries,
-			Environment environment) {
+			Environment environment, ObjectProvider<io.micrometer.observation.ObservationRegistry> observations) {
 		legacyRedisProperties(properties, environment);
 		var context = new ExtensionContext();
 		try {
@@ -67,14 +67,21 @@ public class GatewayRuntimeConfiguration {
 			}
 			for (String module : properties.getExtensionModules())
 				context.loadModule(module);
+			context.bind(RetentionWorker.class,
+					() -> new RetentionWorker(
+							context.get(io.github.leohou0430.llmgw.persistence.PayloadRecordStore.class),
+							properties.getRecording().isEnabled()
+									? context.get(io.github.leohou0430.llmgw.recording.RecordingStore.class) : null,
+							registry));
 			context.seal();
 			context.get(io.github.leohou0430.llmgw.control.local.RouteVersionService.class);
 			context.get(ApiKeyRegistry.class);
+			context.get(RetentionWorker.class);
 			if (properties.getGovernance().isSnapshotAutoRestore())
 				context.get(SnapshotStore.class).load();
 			// Chapter-9 §9.6.3：gen_ai.* span 属性桥（-Potel profile 下有 registry）。
-			MeterRegistry registryBean = registries.getIfAvailable();
-			if (registryBean instanceof io.micrometer.observation.ObservationRegistry observationRegistry) {
+			var observationRegistry = observations.getIfAvailable();
+			if (observationRegistry != null && "vt".equalsIgnoreCase(environment.getProperty("llmgw.engine"))) {
 				var chainInstance = context.get(GovernanceChain.class);
 				if (chainInstance instanceof io.github.leohou0430.llmgw.governance.inmemory.DefaultGovernanceChain chain) {
 					chain.setGenAiSink(new GenAiSpanBridge(observationRegistry));

@@ -18,8 +18,28 @@ public final class SqlitePayloadRecordStore implements PayloadRecordStore {
 
 	private final DatabaseContext database;
 
+	private final java.time.Clock clock;
+
 	public SqlitePayloadRecordStore(DatabaseContext database) {
+		this(database, java.time.Clock.systemUTC());
+	}
+
+	public SqlitePayloadRecordStore(DatabaseContext database, java.time.Clock clock) {
 		this.database = database;
+		this.clock = clock;
+		// An optional access path, independent of the installed migration packs.
+		try {
+			database.transaction(conn -> {
+				try (var statement = conn.createStatement()) {
+					statement.execute(
+							"CREATE INDEX IF NOT EXISTS idx_payload_export ON payload_record(created_at DESC,id DESC)");
+				}
+				return null;
+			});
+		}
+		catch (SQLException e) {
+			throw new PayloadStoreUnavailableException("cannot initialize export index", e);
+		}
 	}
 
 	@Override
@@ -55,8 +75,10 @@ public final class SqlitePayloadRecordStore implements PayloadRecordStore {
 		try {
 			return database.read(conn -> {
 				try (var query = conn.prepareStatement("SELECT id, tenant_id, project_id, request_body, response_body,"
-						+ " structured, created_at, expires_at, truncated" + " FROM payload_record WHERE id = ?")) {
+						+ " structured, created_at, expires_at, truncated"
+						+ " FROM payload_record WHERE id = ? AND expires_at > ?")) {
 					query.setString(1, id);
+					query.setLong(2, clock.millis());
 					try (var rows = query.executeQuery()) {
 						if (!rows.next()) {
 							return Optional.<PayloadRecord>empty();
@@ -77,36 +99,72 @@ public final class SqlitePayloadRecordStore implements PayloadRecordStore {
 	public int purgeExpired(long nowEpochMs) {
 		try {
 			return database.transaction(conn -> {
-				try (var delete = conn.prepareStatement("DELETE FROM payload_record WHERE expires_at <= ?")) {
+				try (var delete = conn.prepareStatement(
+						"DELETE FROM payload_record WHERE rowid IN (SELECT rowid FROM payload_record WHERE expires_at <= ? ORDER BY expires_at LIMIT 256)")) {
 					delete.setLong(1, nowEpochMs);
 					return delete.executeUpdate();
 				}
 			});
 		}
 		catch (SQLException e) {
-			// 清理失败不抛不可用：清理是后台动作，下次到期窗口重试。
-			return 0;
+			throw new PayloadStoreUnavailableException("payload purge failed", e);
+		}
+	}
+
+	@Override
+	public long oldestExpired(long now) {
+		try {
+			return database.read(conn -> {
+				try (var query = conn
+					.prepareStatement("SELECT MIN(expires_at) FROM payload_record WHERE expires_at<=?")) {
+					query.setLong(1, now);
+					try (var rows = query.executeQuery()) {
+						return rows.next() ? rows.getLong(1) : 0L;
+					}
+				}
+			});
+		}
+		catch (SQLException e) {
+			throw new PayloadStoreUnavailableException("payload retention check failed", e);
 		}
 	}
 
 	@Override
 	public List<PayloadRecord> listRecent(int limit) {
+		var out = new ArrayList<PayloadRecord>();
+		visit(null, Math.max(1, limit), out::add);
+		return List.copyOf(out);
+	}
+
+	@Override
+	public void visit(Cursor before, int limit, java.util.function.Predicate<PayloadRecord> visitor) {
+		if (limit < 1) {
+			throw new IllegalArgumentException("positive limit required");
+		}
 		try {
-			return database.read(conn -> {
-				var out = new ArrayList<PayloadRecord>();
-				try (var query = conn.prepareStatement("SELECT id, tenant_id, project_id, request_body, response_body,"
-						+ " structured, created_at, expires_at, truncated"
-						+ " FROM payload_record ORDER BY created_at DESC LIMIT ?")) {
-					query.setInt(1, Math.max(1, limit));
+			database.read(conn -> {
+				String cursor = before == null ? "" : " AND (created_at,id)<(?,?)";
+				try (var query = conn.prepareStatement(
+						"SELECT id, tenant_id, project_id, request_body, response_body, structured, created_at, expires_at, truncated FROM payload_record WHERE expires_at>?"
+								+ cursor + " ORDER BY created_at DESC,id DESC LIMIT ?")) {
+					int index = 1;
+					query.setLong(index++, clock.millis());
+					if (before != null) {
+						query.setLong(index++, before.createdAt());
+						query.setString(index++, before.id());
+					}
+					query.setInt(index, limit);
 					try (var rows = query.executeQuery()) {
 						while (rows.next()) {
-							out.add(new PayloadRecord(rows.getString(1), rows.getString(2), rows.getString(3),
+							if (!visitor.test(new PayloadRecord(rows.getString(1), rows.getString(2), rows.getString(3),
 									rows.getString(4), rows.getString(5), rows.getString(6), rows.getLong(7),
-									rows.getLong(8), rows.getInt(9) != 0));
+									rows.getLong(8), rows.getInt(9) != 0))) {
+								break;
+							}
 						}
 					}
 				}
-				return List.copyOf(out);
+				return null;
 			});
 		}
 		catch (SQLException e) {

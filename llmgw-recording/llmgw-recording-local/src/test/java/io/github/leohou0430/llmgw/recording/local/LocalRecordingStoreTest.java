@@ -227,6 +227,9 @@ class LocalRecordingStoreTest {
 					&& "COMPLETE".equals(store.find(freshId).orElseThrow().outcome()));
 			Files.setLastModifiedTime(body(oldId), FileTime.from(Instant.parse("2026-11-10T00:00:00Z")));
 			Files.setLastModifiedTime(body(freshId), FileTime.from(Instant.parse("2026-11-17T00:00:00Z")));
+			assertTrue(store.owner(oldId).isEmpty());
+			assertTrue(store.read(oldId).isEmpty());
+			assertTrue(Files.exists(body(oldId)));
 			assertEquals(1, store.purgeExpired());
 			assertFalse(Files.exists(body(oldId)));
 			assertFalse(Files.exists(metadata(oldId)));

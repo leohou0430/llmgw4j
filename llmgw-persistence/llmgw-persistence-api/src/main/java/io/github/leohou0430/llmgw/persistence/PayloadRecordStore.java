@@ -30,6 +30,18 @@ public interface PayloadRecordStore {
 	/** 当前正文条数（容量观测）。 */
 	long count();
 
+	default long oldestExpired(long now) {
+		return 0;
+	}
+
+	record Cursor(long createdAt, String id) {
+	}
+
+	/** Visit newest first. Stop immediately when visitor returns false. */
+	default void visit(Cursor before, int limit, java.util.function.Predicate<PayloadRecord> visitor) {
+		throw new UnsupportedOperationException("bounded export unavailable");
+	}
+
 	/**
 	 * B5 导出：按创建时间倒序返回最近正文（上限 limit，不超过存储容量）。 默认空列表：存储无枚举能力时导出受限并文档标注。
 	 */

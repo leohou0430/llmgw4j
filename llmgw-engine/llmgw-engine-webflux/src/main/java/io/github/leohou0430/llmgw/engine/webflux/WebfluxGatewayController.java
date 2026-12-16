@@ -1,9 +1,6 @@
 package io.github.leohou0430.llmgw.engine.webflux;
 
-import io.github.leohou0430.llmgw.billing.BillingInput;
 import io.github.leohou0430.llmgw.billing.BillingMeter;
-import io.github.leohou0430.llmgw.billing.MissingPriceException;
-import io.github.leohou0430.llmgw.billing.StrictBoundRequiredException;
 import io.github.leohou0430.llmgw.billing.UsageEvidence;
 import io.github.leohou0430.llmgw.core.config.GatewayProperties;
 import io.github.leohou0430.llmgw.core.governance.GatewayContext;
@@ -35,8 +32,8 @@ import io.github.leohou0430.llmgw.conversion.DegradationGrant;
 import io.github.leohou0430.llmgw.conversion.PreparedConversion;
 import io.github.leohou0430.llmgw.conversion.StreamTranscoder;
 import io.github.leohou0430.llmgw.conversion.UpstreamException;
-import io.github.leohou0430.llmgw.engine.BillableCall;
 import io.github.leohou0430.llmgw.engine.CallLifecycle;
+import io.github.leohou0430.llmgw.engine.CallTerminal;
 import io.github.leohou0430.llmgw.provider.UpstreamProvider;
 import io.github.leohou0430.llmgw.engine.EngineHeaders;
 import io.github.leohou0430.llmgw.engine.EngineProfiles;
@@ -393,20 +390,27 @@ public class WebfluxGatewayController implements AutoCloseable {
 		})
 			.defaultIfEmpty("{}")
 			.publishOn(reactor.core.scheduler.Schedulers.boundedElastic())
-			.flatMap(raw -> dispatch(kind, forceStream, pathModel, raw, request.getHeaders().getFirst("Authorization"),
-					clientHeaders, response, request.getHeaders().getFirst(EngineHeaders.REQUEST_ID), arrived))
+			.flatMap(raw -> Mono.deferContextual(
+					view -> dispatch(kind, forceStream, pathModel, raw, request.getHeaders().getFirst("Authorization"),
+							clientHeaders, response, request.getHeaders().getFirst(EngineHeaders.REQUEST_ID), arrived,
+							view.getOrDefault(RequestObserver.class, null))))
 			.onErrorResume(DataBufferLimitException.class,
 					e -> writeError(response, GatewayDecision.deny(413, EngineReasons.REQUEST_TOO_LARGE)));
 	}
 
-	private Mono<Void> dispatch(ProtocolKind kind, String rawJson, String auth, Map<String, String> clientHeaders,
-			ServerHttpResponse response, String incomingRequestId, long arrivedNanos) {
-		return dispatch(kind, false, null, rawJson, auth, clientHeaders, response, incomingRequestId, arrivedNanos);
+	/**
+	 * Request-local hook for the server observation, independent of accounting workers.
+	 */
+	@FunctionalInterface
+	public interface RequestObserver {
+
+		void bind(GatewayContext context);
+
 	}
 
 	private Mono<Void> dispatch(ProtocolKind kind, boolean forceStream, String pathModel, String rawJson, String auth,
-			Map<String, String> clientHeaders, ServerHttpResponse response, String incomingRequestId,
-			long arrivedNanos) {
+			Map<String, String> clientHeaders, ServerHttpResponse response, String incomingRequestId, long arrivedNanos,
+			RequestObserver observer) {
 		String requestId = GatewayPipeline.requestId(incomingRequestId);
 		response.getHeaders().set(EngineHeaders.REQUEST_ID, requestId);
 		GatewayDecision admitted;
@@ -435,76 +439,27 @@ public class WebfluxGatewayController implements AutoCloseable {
 		GatewayDecision decision = requestResources == null ? admitted
 				: admitted.withRoute(requestResources.referencedRoute(parsed, admitted.keyId(), admitted.route()));
 		GatewayContext context = GatewayPipeline.context(decision, requestId, arrivedNanos);
+		if (observer != null) {
+			observer.bind(context);
+		}
 		// Chapter-9 §9.4.5 关联头：session/turn 来自调用方权威执行上下文（大小写
 		// 不敏感取第一个值），绑定到已认证主体写入审计，不参与准入与配额。
 		context.setSessionId(firstValueIgnoreCase(clientHeaders, EngineHeaders.SESSION_ID));
 		context.setTurnId(firstValueIgnoreCase(clientHeaders, EngineHeaders.TURN_ID));
-		if (!(requestResources == null
+		boolean ownsFiles = requestResources == null
 				? EngineRoutes.ownsReferencedFiles(parsed, decision.keyId(), decision.route(), taskRoutes)
-				: requestResources.ownsFiles(parsed, decision.keyId(), decision.route()))) {
+				: requestResources.ownsFiles(parsed, decision.keyId(), decision.route());
+		var admission = io.github.leohou0430.llmgw.engine.RequestAdmission.enter(ownsFiles, decision, kind, rawJson,
+				firstValueIgnoreCase(clientHeaders, "Idempotency-Key"), requestId, idempotencyStore, billingLedger,
+				billingPrices, billingMeter,
+				properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget());
+		if (admission.rejection() != null) {
 			GatewayPipeline.finish(chain, context, false);
-			return writeError(response, GatewayDecision.deny(404, "referenced file not found on this route"));
+			return writeError(response, admission.rejection());
 		}
-		// Chapter-9 §9.4.5 / ADR-0007 客户幂等键：认证后、金额预留前判读——
-		// 重复请求不占配额不预留，也不能借幂等键绕过授权。重复 → 409
-		// idempotent_request_exists（流式不重放 SSE，只附原调用标识）。
-		io.github.leohou0430.llmgw.engine.IdempotencyGate idem = io.github.leohou0430.llmgw.engine.IdempotencyGate
-			.enter(idempotencyStore, decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
-					firstValueIgnoreCase(clientHeaders, "Idempotency-Key"),
-					io.github.leohou0430.llmgw.engine.IdempotencyGate.digest(kind.wireName(), decision.model(),
-							kind.upstreamPath(), rawJson),
-					requestId);
-		if (idem != null && idem.isDuplicate()) {
-			GatewayPipeline.finish(chain, context, false);
-			return writeError(response,
-					io.github.leohou0430.llmgw.core.governance.GatewayDecision.deny(409,
-							"idempotent_request_exists: state=" + idem.result().status().name() + " call="
-									+ idem.result().billingCallId() + " request=" + idem.result().requestId()));
-		}
-		// ADR-0007 金额准入：冻结售价、按协议计量单位估算并原子预留；缺计价
-		// 规则或金额拒绝都不发上游（402）。
-		// Chapter-9 §9.2.6（ADR-0009）：token 类协议携带显式输出上界时按上界预留；
-		// 严格预算模式下无上界的 token 调用被 400 拒绝（不可证明的预留即软预算）。
-		boolean strictBilling = properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget();
-		io.github.leohou0430.llmgw.engine.BillableCall billable;
-		try {
-			// Stage-1 scope mapping: blank tenant/project falls back to keyId.
-			billable = io.github.leohou0430.llmgw.engine.BillableCall.open(billingLedger, billingPrices, billingMeter,
-					billingInput(kind, parsed, rawJson),
-					decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-					decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), decision.model(),
-					strictBilling);
-		}
-		catch (MissingPriceException missing) {
-			if (idem != null) {
-				idem.abort();
-			}
-			GatewayPipeline.finish(chain, context, false);
-			return writeError(response, GatewayDecision.deny(402, missing.getMessage()));
-		}
-		catch (StrictBoundRequiredException strict) {
-			if (idem != null) {
-				idem.abort();
-			}
-			GatewayPipeline.finish(chain, context, false);
-			return writeError(response,
-					GatewayDecision.deny(400, "strict_budget_requires_output_bound: " + strict.getMessage()));
-		}
-		catch (ArithmeticException overflow) {
-			if (idem != null) {
-				idem.abort();
-			}
-			GatewayPipeline.finish(chain, context, false);
-			return writeError(response,
-					GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
-		}
-		if (billable == null) {
-			if (idem != null) {
-				idem.abort();
-			}
-			GatewayPipeline.finish(chain, context, false);
-			return writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
-		}
+		var idem = admission.gate();
+		var billable = admission.call();
+		var terminal = CallTerminal.of(billable, idem);
 		context.setBillingCallId(billable.billingCallId());
 		// Task-5 事件旁路：请求正文消毒记录；终态由响应路径推进，doFinally 兜底 INCOMPLETE。
 		AtomicBoolean settled = new AtomicBoolean(false);
@@ -524,16 +479,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 		}
 		catch (RuntimeException failure) {
 			try {
-				boolean released = io.github.leohou0430.llmgw.engine.BillableCall.attemptReleaseUnsubmitted(billable,
-						"recording initialization failed before upstream commit");
-				if (idem != null) {
-					if (released) {
-						idem.abort();
-					}
-					else {
-						idem.complete(false, billable.billingCallId());
-					}
-				}
+				terminal.releasePreSubmit("recording initialization failed before upstream commit");
 				finishOnce(context, settled, false);
 				return writeError(response, errorDecision(failure));
 			}
@@ -580,16 +526,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 							decision.projectId().isBlank() ? decision.keyId() : decision.projectId(), grant);
 				}
 				catch (CapabilityException | UpstreamException error) {
-					boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-						.attemptReleaseUnsubmitted(billable, "conversion rejected before upstream");
-					if (idem != null) {
-						if (released) {
-							idem.abort();
-						}
-						else {
-							idem.complete(false, billable.billingCallId());
-						}
-					}
+					terminal.releasePreSubmit("conversion rejected before upstream");
 					GatewayPipeline.finish(chain, context, false);
 					return writeConversionError(response, kind, error);
 				}
@@ -617,16 +554,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 					context.markCached();
 					bodyMono = Mono.just(cached.get().getBytes(StandardCharsets.UTF_8));
 					// 缓存命中没有上游成本：撤回金额预留（终态后重复撤回是 no-op）。
-					try {
-						billable.releaseUnsubmitted("cache hit");
-						if (idem != null)
-							idem.complete(billable.terminalKnown(), billable.billingCallId());
-					}
-					catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-						if (idem != null)
-							idem.complete(false, billable.billingCallId());
-						throw terminalFailure;
-					}
+					terminal.releaseSuccess("cache hit");
 				}
 				else {
 					bodyMono = completeAttempts(EngineRoutes.forwardPlan(router, route, retry, parsed), 0, rawJson,
@@ -639,30 +567,10 @@ public class WebfluxGatewayController implements AutoCloseable {
 					if (kind == ProtocolKind.SPEECH) {
 						io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
 						if (finalAttempt != null) {
-							try {
-								billWithExtract(billable, finalAttempt, kind, parsed, UsageEvidence.unknown());
-								if (idem != null)
-									idem.complete(
-											!billable.enabled() || (billable.finished() && billable.terminalKnown()),
-											billable.billingCallId());
-							}
-							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-								throw terminalFailure;
-							}
+							terminal.settle(billingMeter, finalAttempt, kind, parsed, UsageEvidence.unknown());
 						}
 						else {
-							try {
-								billable.releaseUnsubmitted("speech finished without a billable attempt");
-								if (idem != null)
-									idem.complete(billable.terminalKnown(), billable.billingCallId());
-							}
-							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-								throw terminalFailure;
-							}
+							terminal.releaseSuccess("speech finished without a billable attempt");
 						}
 						context.markUpstreamEnd();
 						response.getHeaders().set(EngineHeaders.OVERHEAD_MS, EngineTimings.total(context));
@@ -726,36 +634,15 @@ public class WebfluxGatewayController implements AutoCloseable {
 					if (cached.isEmpty()) {
 						io.github.leohou0430.llmgw.engine.BillableAttempt finalAttempt = lastAttempt.get();
 						if (finalAttempt != null) {
-							try {
-								billWithExtract(billable, finalAttempt, kind, parsed,
+							terminal
+								.settle(billingMeter, finalAttempt, kind, parsed,
 										usageKnown
 												? UsageEvidence.known(Math.max(0, context.promptTokens()),
 														Math.max(0, context.completionTokens()))
 												: UsageEvidence.unknown());
-								// 幂等终态：计费关闭时成功响应即已知；启用时仍需权威用量。
-								if (idem != null)
-									idem.complete(
-											!billable.enabled()
-													|| (billable.finished() ? billable.terminalKnown() : usageKnown),
-											billable.billingCallId());
-							}
-							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-								throw terminalFailure;
-							}
 						}
 						else {
-							try {
-								billable.releaseUnsubmitted("upstream finished without a billable attempt");
-								if (idem != null)
-									idem.complete(billable.terminalKnown(), billable.billingCallId());
-							}
-							catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-								throw terminalFailure;
-							}
+							terminal.releaseSuccess("upstream finished without a billable attempt");
 						}
 					}
 					if (record != null) {
@@ -766,59 +653,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 					return writeJson(response, entryBody, context);
 				}).onErrorResume(e -> Mono.defer(() -> {
 					finishOnce(context, settled, false);
-					io.github.leohou0430.llmgw.engine.BillableAttempt submitted = billable.lastSubmittedAttempt();
-					if (!billable.finished() && ForwardingPolicy.provenNotDelivered(e)) {
-						var latest = lastAttempt.get();
-						if (latest != null) {
-							latest.markNotSubmitted();
-						}
-						io.github.leohou0430.llmgw.engine.BillableAttempt earlier = billable.lastSubmittedAttempt();
-						if (earlier != null) {
-							io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> earlier
-								.markUnknown("earlier upstream attempt may have been delivered: " + e.getMessage()));
-						}
-						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-							.attemptReleaseUnsubmitted(billable, "upstream failure proven not delivered");
-						if (idem != null)
-							idem.complete(billable.finished() ? billable.terminalKnown() : released,
-									billable.billingCallId());
-					}
-					else if (!billable.finished() && submitted != null) {
-						io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> submitted
-							.markUnknown("upstream failure, submit state unknown: " + e.getMessage()));
-						if (idem != null)
-							idem.complete(false, billable.billingCallId());
-					}
-					else if (!billable.finished() && e instanceof CircuitOpenException) {
-						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-							.attemptReleaseUnsubmitted(billable, "circuit open before upstream commit");
-						if (idem != null)
-							idem.complete(billable.finished() ? billable.terminalKnown() : released,
-									billable.billingCallId());
-					}
-					else if (!billable.finished() && e instanceof ForwardingPolicy.DeadlineExceededException) {
-						// §9.2.4：预算在真正发起上游尝试前耗尽——证实未提交，
-						// 撤回预留并以可解释的 504 停止计划。
-						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-							.attemptReleaseUnsubmitted(billable, e.getMessage());
-						if (idem != null)
-							idem.complete(billable.finished() ? billable.terminalKnown() : released,
-									billable.billingCallId());
-					}
-					else if (!billable.finished()) {
-						boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-							.attemptReleaseUnsubmitted(billable, "request failed before upstream commit");
-						if (idem != null) {
-							if (released)
-								idem.abort();
-							else
-								idem.complete(billable.finished() ? billable.terminalKnown() : false,
-										billable.billingCallId());
-						}
-					}
-					else if (idem != null) {
-						idem.complete(billable.terminalKnown(), billable.billingCallId());
-					}
+					terminal.fail(e, lastAttempt.get(), CallTerminal.FailureReasons.request());
 					if (e instanceof ConversionFailure failure) {
 						return writeConversionError(response, kind, failure.error());
 					}
@@ -831,23 +666,9 @@ public class WebfluxGatewayController implements AutoCloseable {
 						try {
 							finishOnce(context, settled, signal == SignalType.ON_COMPLETE);
 							// CANCEL 时请求可能已发出：仅已提交句柄挂账，未提交则撤回预留。
-							io.github.leohou0430.llmgw.engine.BillableAttempt cancelled = billable
-								.lastSubmittedAttempt();
-							if (signal == SignalType.CANCEL && !billable.finished() && cancelled != null) {
-								io.github.leohou0430.llmgw.engine.BillableCall
-									.attemptTerminal(() -> cancelled.markUnknown("client cancelled after admission"));
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-							}
-							else if (signal == SignalType.CANCEL) {
-								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-									.attemptReleaseUnsubmitted(billable, "client cancelled before upstream commit");
-								if (idem != null) {
-									if (released)
-										idem.abort();
-									else
-										idem.complete(false, billable.billingCallId());
-								}
+							if (signal == SignalType.CANCEL) {
+								terminal.finishIfPending("client cancelled after admission",
+										"client cancelled before upstream commit");
 							}
 						}
 						finally {
@@ -957,16 +778,8 @@ public class WebfluxGatewayController implements AutoCloseable {
 				// §9.2.4：终态使用整个调用最近一个已提交 attempt，不能被后续未提交回退遮住。
 				.doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
 					try {
-						boolean known;
-						try {
-							known = billStreamTerminal(billable, kind, parsed, doneWritten, context, signal);
-						}
-						catch (BillableCall.PersistenceException | ArithmeticException persistenceFailure) {
-							known = false;
-						}
-						if (idem != null)
-							idem.complete(billable.finished() ? billable.terminalKnown() : known,
-									billable.billingCallId());
+						terminal.finishStream(billingMeter, kind, parsed, context, doneWritten.get(),
+								"stream " + signal + " without a usage frame");
 					}
 					finally {
 						// Task-5：流式只记请求与终态（正文逐帧旁路过重，首版省略）。
@@ -982,28 +795,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 		catch (RuntimeException failure) {
 			try {
 				finishOnce(context, settled, false);
-				io.github.leohou0430.llmgw.engine.BillableAttempt submitted = billable.lastSubmittedAttempt();
-				if (billable.finished()) {
-					if (idem != null)
-						idem.complete(billable.terminalKnown(), billable.billingCallId());
-				}
-				else if (submitted != null) {
-					io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(
-							() -> submitted.markUnknown("response setup failed before upstream completion"));
-					if (idem != null)
-						idem.complete(false, billable.billingCallId());
-				}
-				else {
-					boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-						.attemptReleaseUnsubmitted(billable, "response setup failed before upstream commit");
-					if (idem != null) {
-						if (released)
-							idem.abort();
-						else
-							idem.complete(billable.finished() ? billable.terminalKnown() : false,
-									billable.billingCallId());
-					}
-				}
+				terminal.fail(failure, lastAttempt.get(), CallTerminal.FailureReasons.responseSetup());
 			}
 			finally {
 				try {
@@ -1017,20 +809,6 @@ public class WebfluxGatewayController implements AutoCloseable {
 			}
 			return writeError(response, errorDecision(failure));
 		}
-	}
-
-	private void billWithExtract(BillableCall billable, io.github.leohou0430.llmgw.engine.BillableAttempt attempt,
-			ProtocolKind kind, ParsedRequest parsed, UsageEvidence evidence) {
-		CallLifecycle.completeMeasured(billable, billingMeter, attempt, kind, parsed, evidence);
-	}
-
-	/**
-	 * 流式终态推进（终态幂等）：doneWritten（协议终止帧已写出）→ 按权威 usage 结算或挂账； 已提交但用量未知 → 挂账待核验；从未提交 → 撤回预留。
-	 */
-	private boolean billStreamTerminal(BillableCall billable, ProtocolKind kind, ParsedRequest parsed,
-			AtomicBoolean doneWritten, GatewayContext context, SignalType signal) {
-		return CallLifecycle.finishStream(billable, billingMeter, kind, parsed, context, doneWritten.get(),
-				"stream " + signal + " without a usage frame");
 	}
 
 	private static IllegalStateException truncated(ProtocolKind kind) {
@@ -1143,29 +921,6 @@ public class WebfluxGatewayController implements AutoCloseable {
 				context);
 		lastAttempt.set(handle);
 		return handle;
-	}
-
-	/**
-	 * §9.2.6（ADR-0009）: token-protocol calls WITH an explicit request output bound
-	 * reserve the PROVABLE worst case ({@code tokenCallBounded}); all other shapes keep
-	 * the estimate-based input (1024 default output).
-	 */
-	private static BillingInput billingInput(ProtocolKind kind, ParsedRequest parsed, String rawJson) {
-		java.util.OptionalLong bound = EngineRoutes.outputBoundTokens(parsed);
-		if (isTokenKind(kind) && bound.isPresent()) {
-			return BillingInput.tokenCallBounded(kind.wireName(), Math.max(1, parsed.estimatedTokens()),
-					bound.getAsLong());
-		}
-		boolean audio = kind == ProtocolKind.SPEECH || kind == ProtocolKind.TRANSCRIPTIONS;
-		return new BillingInput(kind.wireName(), Math.max(1, parsed.estimatedTokens()), 1024,
-				audio ? parsed.units() : Math.max(1, parsed.units()),
-				kind == ProtocolKind.SPEECH ? 0 : rawJson.length());
-	}
-
-	/** Metered-by-token protocols subject to the strict output bound. */
-	private static boolean isTokenKind(ProtocolKind kind) {
-		return kind == ProtocolKind.CHAT || kind == ProtocolKind.RESPONSES || kind == ProtocolKind.MESSAGES
-				|| kind == ProtocolKind.EMBEDDINGS || kind == ProtocolKind.RERANK || kind == ProtocolKind.GEMINI;
 	}
 
 	/**
@@ -1821,64 +1576,19 @@ public class WebfluxGatewayController implements AutoCloseable {
 		return Mono.fromCallable(prepared::sha256)
 			.doOnError(e -> finishOnce(context, settled, false))
 			.flatMap(digest -> {
-				var idem = io.github.leohou0430.llmgw.engine.IdempotencyGate.enter(idempotencyStore,
-						decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
-						firstValueIgnoreCase(clientHeaders, "Idempotency-Key"),
-						io.github.leohou0430.llmgw.engine.IdempotencyGate.digest(ProtocolKind.TRANSCRIPTIONS.wireName(),
-								decision.model(), ProtocolKind.TRANSCRIPTIONS.upstreamPath(), digest),
-						requestId);
-				if (idem != null && idem.isDuplicate()) {
+				var admission = io.github.leohou0430.llmgw.engine.RequestAdmission.transcription(decision, digest,
+						prepared.fileBytes(), conversion != null && conversion.applies(decision.route()),
+						firstValueIgnoreCase(clientHeaders, "Idempotency-Key"), requestId, idempotencyStore,
+						billingLedger, billingPrices, billingMeter,
+						properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget());
+				if (admission.rejection() != null) {
 					finishOnce(context, settled, false);
-					return writeError(response,
-							GatewayDecision.deny(409,
-									"idempotent_request_exists: state=" + idem.result().status().name() + " call="
-											+ idem.result().billingCallId() + " request=" + idem.result().requestId()));
+					return writeError(response, admission.rejection());
 				}
+				var idem = admission.gate();
+				var billable = admission.call();
+				var terminal = CallTerminal.of(billable, idem);
 				return Mono.defer(() -> {
-					if (conversion != null && conversion.applies(decision.route())) {
-						if (idem != null)
-							idem.abort();
-						finishOnce(context, settled, false);
-						return writeError(response,
-								GatewayDecision.deny(400, "multipart protocol conversion is unavailable"));
-					}
-					boolean strict = properties.getBilling().isEnabled() && properties.getBilling().isStrictBudget();
-					io.github.leohou0430.llmgw.engine.BillableCall billable;
-					try {
-						billable = io.github.leohou0430.llmgw.engine.BillableCall.open(billingLedger, billingPrices,
-								billingMeter,
-								new BillingInput(ProtocolKind.TRANSCRIPTIONS.wireName(),
-										Math.max(1, parsed.estimatedTokens()), 0, 0, prepared.fileBytes()),
-								decision.tenantId().isBlank() ? decision.keyId() : decision.tenantId(),
-								decision.projectId().isBlank() ? decision.keyId() : decision.projectId(),
-								decision.model(), strict);
-					}
-					catch (MissingPriceException e) {
-						if (idem != null)
-							idem.abort();
-						finishOnce(context, settled, false);
-						return writeError(response, GatewayDecision.deny(402, e.getMessage()));
-					}
-					catch (StrictBoundRequiredException e) {
-						if (idem != null)
-							idem.abort();
-						finishOnce(context, settled, false);
-						return writeError(response,
-								GatewayDecision.deny(400, "strict_budget_requires_duration_bound: " + e.getMessage()));
-					}
-					catch (ArithmeticException overflow) {
-						if (idem != null)
-							idem.abort();
-						finishOnce(context, settled, false);
-						return writeError(response,
-								GatewayDecision.deny(400, "billing_amount_out_of_range: " + overflow.getMessage()));
-					}
-					if (billable == null) {
-						if (idem != null)
-							idem.abort();
-						finishOnce(context, settled, false);
-						return writeError(response, GatewayDecision.deny(402, "billing-insufficient-funds"));
-					}
 					context.setBillingCallId(billable.billingCallId());
 					io.github.leohou0430.llmgw.recording.RecordingHandle opened = null;
 					final io.github.leohou0430.llmgw.recording.RecordingHandle record;
@@ -1898,14 +1608,7 @@ public class WebfluxGatewayController implements AutoCloseable {
 					}
 					catch (RuntimeException failure) {
 						try {
-							boolean released = io.github.leohou0430.llmgw.engine.BillableCall.attemptReleaseUnsubmitted(
-									billable, "recording initialization failed before upstream commit");
-							if (idem != null) {
-								if (released)
-									idem.abort();
-								else
-									idem.complete(false, billable.billingCallId());
-							}
+							terminal.releasePreSubmit("recording initialization failed before upstream commit");
 							finishOnce(context, settled, false);
 							return writeError(response, errorDecision(failure));
 						}
@@ -1948,18 +1651,8 @@ public class WebfluxGatewayController implements AutoCloseable {
 						context.markUpstreamEnd();
 						var attempt = last.get();
 						CallLifecycle.selectFinalAttempt(billable, attempt, decision.route(), context);
-						try {
-							billWithExtract(billable, attempt, ProtocolKind.TRANSCRIPTIONS, parsed,
-									UsageEvidence.unknown());
-							if (idem != null)
-								idem.complete(!billable.enabled() || (billable.finished() && billable.terminalKnown()),
-										billable.billingCallId());
-						}
-						catch (BillableCall.PersistenceException | ArithmeticException terminalFailure) {
-							if (idem != null)
-								idem.complete(false, billable.billingCallId());
-							throw terminalFailure;
-						}
+						terminal.settle(billingMeter, attempt, ProtocolKind.TRANSCRIPTIONS, parsed,
+								UsageEvidence.unknown());
 						if (record != null) {
 							record.append(io.github.leohou0430.llmgw.recording.RecordedEvent.now(
 									io.github.leohou0430.llmgw.recording.RecordedEvent.Direction.RESPONSE,
@@ -1975,81 +1668,13 @@ public class WebfluxGatewayController implements AutoCloseable {
 						successResponse.set(true);
 						return response.writeWith(Mono.just(response.bufferFactory().wrap(bytes)));
 					}).onErrorResume(e -> {
-						var attempt = last.get();
-						if (!billable.finished() && e instanceof CircuitOpenException) {
-							boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-								.attemptReleaseUnsubmitted(billable, "circuit open before upstream");
-							if (idem != null)
-								idem.complete(billable.finished() ? billable.terminalKnown() : released,
-										billable.billingCallId());
-						}
-						else if (!billable.finished() && attempt != null) {
-							if (ForwardingPolicy.provenNotDelivered(e)) {
-								attempt.markNotSubmitted();
-								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-									.attemptReleaseUnsubmitted(billable, "transcription upstream proven not delivered");
-								if (idem != null)
-									idem.complete(billable.finished() ? billable.terminalKnown() : released,
-											billable.billingCallId());
-							}
-							else if (attempt.submitted()) {
-								io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> attempt
-									.markUnknown("transcription upstream outcome unknown: " + e.getMessage()));
-								if (idem != null)
-									idem.complete(false, billable.billingCallId());
-							}
-							else {
-								boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-									.attemptReleaseUnsubmitted(billable,
-											"transcription request setup failed before upstream commit");
-								if (idem != null) {
-									if (released)
-										idem.abort();
-									else
-										idem.complete(false, billable.billingCallId());
-								}
-							}
-						}
-						else if (!billable.finished()) {
-							boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-								.attemptReleaseUnsubmitted(billable, "transcription failed before upstream commit");
-							if (idem != null) {
-								if (released)
-									idem.abort();
-								else
-									idem.complete(false, billable.billingCallId());
-							}
-						}
-						else if (idem != null) {
-							idem.complete(billable.terminalKnown(), billable.billingCallId());
-						}
+						terminal.fail(e, last.get(), CallTerminal.FailureReasons.transcription());
 						finishOnce(context, settled, false);
 						return writeError(response, errorDecision(e));
 					}).doFinally(signal -> reactor.core.scheduler.Schedulers.boundedElastic().schedule(() -> {
 						try {
-							if (!billable.finished()) {
-								var attempt = last.get();
-								if (attempt != null && attempt.submitted()) {
-									io.github.leohou0430.llmgw.engine.BillableCall.attemptTerminal(() -> attempt
-										.markUnknown("transcription " + signal + " without terminal accounting"));
-									if (idem != null)
-										idem.complete(false, billable.billingCallId());
-								}
-								else {
-									boolean released = io.github.leohou0430.llmgw.engine.BillableCall
-										.attemptReleaseUnsubmitted(billable,
-												"transcription ended before upstream commit");
-									if (idem != null) {
-										if (released)
-											idem.abort();
-										else
-											idem.complete(false, billable.billingCallId());
-									}
-								}
-							}
-							else if (idem != null) {
-								idem.complete(billable.terminalKnown(), billable.billingCallId());
-							}
+							terminal.finishIfPending("transcription " + signal + " without terminal accounting",
+									"transcription ended before upstream commit");
 						}
 						finally {
 							try {

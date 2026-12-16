@@ -18,6 +18,12 @@ public interface BillingLedger {
 	 */
 	Reservation reserve(String tenantId, String projectId, String model, long priceVersion, long estimateNano);
 
+	/** An idempotent dispatch requires a ledger that can use the preallocated ID. */
+	default Reservation reserveLinked(String id, String tenantId, String projectId, String model, long priceVersion,
+			long estimateNano) {
+		throw new UnsupportedOperationException("linked reservations unavailable");
+	}
+
 	/**
 	 * 按实际 token 用冻结价结算：合并租户尾数后入账完整单位，预留转 settled。
 	 */
@@ -67,6 +73,14 @@ public interface BillingLedger {
 	Optional<Long> projectSublimit(String projectId);
 
 	/** 预留句柄：准入冻结的价格版本与向上取整后的预留金额。 */
+	record Disposition(String id, String tenantId, String projectId, long priceVersion, String status, Long settledNano,
+			String operatorId, String reason) {
+	}
+
+	default Optional<Disposition> disposition(String id) {
+		return Optional.empty();
+	}
+
 	record Reservation(String id, String tenantId, String projectId, String model, long priceVersion, long amountNano) {
 	}
 

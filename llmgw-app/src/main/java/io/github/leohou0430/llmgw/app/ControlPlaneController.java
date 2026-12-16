@@ -22,9 +22,9 @@ import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
+import org.springframework.web.bind.annotation.RequestParam;
 import java.util.LinkedHashMap;
-import java.util.List;
+import org.springframework.http.ResponseEntity;
 import java.util.Map;
 
 /**
@@ -142,25 +142,80 @@ public class ControlPlaneController {
 		return out;
 	}
 
-	/**
-	 * 正文批量导出（第十九项）：仅平台管理员（BODY_EXPORT，数据离开控制面边界 的动作写入管理审计）。
-	 */
-	@GetMapping("/payloads/export")
-	public List<Map<String, Object>> exportPayloads(@CookieValue(name = "llmgw_sid", required = false) String sid) {
+	@GetMapping(value = "/payloads/export", produces = "application/json")
+	public ResponseEntity<byte[]> exportPayloads(@CookieValue(name = "llmgw_sid", required = false) String sid,
+			@RequestParam(name = "beforeTime", required = false) Long beforeTime,
+			@RequestParam(name = "beforeId", required = false) String beforeId,
+			@RequestParam(name = "limit", defaultValue = "1000") int limit,
+			@RequestParam(name = "maxBytes", defaultValue = "1048576") int maxBytes) {
 		var account = currentAccount(authorizer, sid);
 		requireBodyExport(account);
-		audit.record(account.id(), "", "", "BODY_EXPORT", "platform admin exported call bodies");
-		// 首版导出：返回存储内全部正文（规模受保留期与容量约束控制）。
-		var out = new ArrayList<Map<String, Object>>();
-		for (PayloadRecord r : payloadSnapshot()) {
-			out.add(view(r));
+		if ((beforeTime == null) != (beforeId == null) || limit < 1 || limit > 1000 || maxBytes < 2
+				|| maxBytes > 4194304) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid cursor or export limits");
 		}
-		return out;
+		audit.record(account.id(), "", "", "BODY_EXPORT", "platform admin exported a page of call bodies");
+		var page = new ExportPage(limit, maxBytes);
+		payloads.visit(beforeTime == null ? null : new PayloadRecordStore.Cursor(beforeTime, beforeId), limit + 1,
+				page::append);
+		return page.response();
 	}
 
-	/** 导出走存储的快照列表（SQLite 直读），返回空表时文档标注受限。 */
-	private List<PayloadRecord> payloadSnapshot() {
-		return payloads.listRecent(1000);
+	private static final class ExportPage {
+
+		private final int limit;
+
+		private final int maxBytes;
+
+		private final java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+
+		private final tools.jackson.databind.json.JsonMapper mapper = tools.jackson.databind.json.JsonMapper.builder()
+			.build();
+
+		private int size;
+
+		private PayloadRecord last;
+
+		private boolean more;
+
+		ExportPage(int limit, int maxBytes) {
+			this.limit = limit;
+			this.maxBytes = maxBytes;
+			bytes.write('[');
+		}
+
+		boolean append(PayloadRecord record) {
+			if (size == limit) {
+				more = true;
+				return false;
+			}
+			byte[] row = mapper.writeValueAsBytes(view(record));
+			if (bytes.size() + row.length + (size == 0 ? 1 : 2) > maxBytes) {
+				if (size == 0) {
+					throw new ResponseStatusException(HttpStatus.valueOf(413), "payload exceeds page byte limit");
+				}
+				more = true;
+				return false;
+			}
+			if (size++ > 0) {
+				bytes.write(',');
+			}
+			bytes.writeBytes(row);
+			last = record;
+			return true;
+		}
+
+		ResponseEntity<byte[]> response() {
+			bytes.write(']');
+			var response = ResponseEntity.ok().header("X-LLMGW-EOF", Boolean.toString(!more));
+			if (more) {
+				response.header("X-LLMGW-Next-Time", Long.toString(last.createdAtEpochMs()));
+				response.header("X-LLMGW-Next-Id",
+						java.net.URLEncoder.encode(last.id(), java.nio.charset.StandardCharsets.UTF_8));
+			}
+			return response.body(bytes.toByteArray());
+		}
+
 	}
 
 }

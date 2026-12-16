@@ -2,7 +2,7 @@
 
 > v0.5.0 使用项目内原生 SPI。内部 API、模块及 Redis 配置升级方式见 [扩展与迁移说明](EXTENSIONS.md)。
 
-适用版本：**0.5.2**。更新：2026-12-07。配置字段以 [配置说明](CONFIGURATION.md)和源码为准，完整端点见 [OpenAPI](openapi.yaml)。历史性能与验收记录保持各自原产物归属。
+适用版本：**0.6.0**。更新：2026-12-16。配置字段以 [配置说明](CONFIGURATION.md)和源码为准，完整端点见 [OpenAPI](openapi.yaml)。历史性能与验收记录保持各自原产物归属。
 
 ## 部署边界
 
@@ -51,7 +51,7 @@ gateway:
 
 ```sh
 java -XX:MaxGCPauseMillis=10 -Xms256m -Xmx1024m \
-  -jar llmgw-app/target/llmgw-app-0.5.2.jar \
+  -jar llmgw-app/target/llmgw-app.jar \
   --spring.profiles.active=webflux \
   --spring.config.additional-location=file:./application-prod.yml
 ```

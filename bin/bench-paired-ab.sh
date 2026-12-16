@@ -24,9 +24,9 @@ OUT="$ROOT/bench/results/paired-ab-$TAG.csv"
 run_arm() {
   local arm="$1" jar="$2" round="$3"
   echo "=== round=$round arm=$arm jar=$(basename "$jar") pad=$PAYLOAD_BYTES ===" | tee -a "$LOG"
-  cp "$jar" "$ROOT/llmgw-app/target/llmgw-app-0.5.2.jar"
+  [[ "$jar" = /* ]] || jar="$PWD/$jar"
   local out csv
-  out="$(cd "$ROOT" && PAYLOAD_BYTES="$PAYLOAD_BYTES" ENGINES=webflux GOVS=on \
+  out="$(cd "$ROOT" && LLMGW_TEST_JAR="$jar" PAYLOAD_BYTES="$PAYLOAD_BYTES" ENGINES=webflux GOVS=on \
         RUNTIMES=jvm MODES="$MODES" ROUNDS=1 DURATION="$DURATION" VUS="$VUS" \
         MOCK_DELAY_MS=0 MOCK_CHUNK_INTERVAL_MS=0 ./bin/bench-matrix.sh 2>&1 | tee -a "$LOG")"
   # printf (not echo): zsh's builtin echo would mangle \n in captured output.

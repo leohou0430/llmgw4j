@@ -53,6 +53,7 @@ class ChatUpstreamCodecTest {
 				List.of(new ToolSpec("lookup", "search", "{\"type\":\"object\"}")), null, null, null, false, null, null,
 				null, null, null, null, null);
 		var payload = codec.encodeRequest(req, "gpt-any");
+		assertTrue(payload.rawJson().contains("\"tool_call_id\":\"call_1\""));
 		assertTrue(payload.rawJson().contains("\"tools\""), "工具声明");
 		assertTrue(payload.rawJson().contains("\"tool_calls\""), "assistant 携带 tool_calls");
 		assertTrue(payload.rawJson().contains("\"id\":\"call_1\""));
@@ -89,10 +90,12 @@ class ChatUpstreamCodecTest {
 	void imagePartsRoundTripThroughDataUrlsForUserMessages() {
 		var req = new SemanticRequest("m",
 				List.of(new SemanticMessage(Role.USER,
-						List.of(new TextPart("what is this?"), new ImagePart("image/jpeg", "aGVsbG8=", null, "high")))),
+						List.of(new TextPart("what is this?"), new ImagePart("image/jpeg", "aGVsbG8=", null, "high"),
+								new TextPart("after-image")))),
 				List.of(), null, null, null, false, null, null, null, null, null, null, null);
 		var payload = codec.encodeRequest(req, "gpt-any");
 		assertTrue(payload.rawJson().contains("\"image_url\""));
+		assertTrue(payload.rawJson().indexOf("after-image") > payload.rawJson().indexOf("image_url"));
 		assertTrue(payload.rawJson().contains("data:image/jpeg;base64,aGVsbG8="));
 		assertTrue(payload.rawJson().contains("\"detail\":\"high\""));
 

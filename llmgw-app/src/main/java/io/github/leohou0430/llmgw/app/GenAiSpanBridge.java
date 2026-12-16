@@ -17,10 +17,7 @@ import io.micrometer.observation.ObservationRegistry;
  * <li>{@code gen_ai.usage.source}（本网关扩展）—— reported | estimated | unknown</li>
  * </ul>
  *
- * <p>
- * 边界：WebFlux 的 finish 侧车可能运行在非请求线程——此时无「当前
- * observation」，属性降级为指标维度（llmgw.usage.source），并在文档声明该 未覆盖范围；VT（请求线程内 finish）完整覆盖。
- * </p>
+ * WebFlux 在响应完成前写入请求自身的 observation，避免依赖异步结算线程。
  */
 final class GenAiSpanBridge implements GenAiSpanSink {
 
@@ -36,7 +33,10 @@ final class GenAiSpanBridge implements GenAiSpanSink {
 		if (current == null) {
 			return;
 		}
-		Observation.Context context = current.getContext();
+		tag(current.getContext(), span);
+	}
+
+	static void tag(Observation.Context context, GenAiSpan span) {
 		context.addHighCardinalityKeyValue(KeyValue.of("gen_ai.request.model", span.model()));
 		context
 			.addHighCardinalityKeyValue(KeyValue.of("gen_ai.usage.input_tokens", String.valueOf(span.inputTokens())));

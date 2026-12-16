@@ -43,6 +43,8 @@ public class GatewayRuntimeHints {
 			// (a missing hint is an HTTP 500 in native, found on /control/secrets in vt).
 			hints.reflection().registerType(io.github.leohou0430.llmgw.catalog.ResourceEntry.class, all);
 			hints.reflection().registerType(SecretStore.SecretSummary.class, all);
+			hints.reflection().registerType(io.github.leohou0430.llmgw.idempotency.IdempotencyStore.Claim.class, all);
+			hints.reflection().registerType(io.github.leohou0430.llmgw.billing.BillingLedger.Disposition.class, all);
 			// Found on the Linux AOT binary: /control/audit and /control/tenants returned
 			// 500
 			// because these response rows are serialized as records too.
